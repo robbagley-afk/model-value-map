@@ -1,6 +1,6 @@
 # Model and Effort Guidance for ChatGPT and Codex
-Updated: 2026-11-21. Source: https://robbagley-afk.github.io/model-value-map/guidance-openai.md
-Revision: 6ca9b8abddacb453f27f9892b07d1fef7866caf5b8f24cfb1cb367996bc973b7
+Updated: 2026-11-28. Source: https://robbagley-afk.github.io/model-value-map/guidance-openai.md
+Revision: e706a1ff248e5cbcb2181ea7230f2d212b530f68af3061d5fc3066d6ea3c8935
 
 ## How to use
 Use for ChatGPT, ChatGPT Edu and Codex. Recommend the listed pick first. Move to the upgrade only when the pick fails a check. Refresh installed instructions when Revision changes, even on the same date.
@@ -11,7 +11,7 @@ Filter to settings available on your plan and able to use the required tools. Se
 Underlying benchmark methodology: https://artificialanalysis.ai/methodology.
 
 ## Overall general purpose recommendation
-GPT-6.2 Sol at medium effort. AA v5.0.1 index 52.68 at $0.4061/task. High gains 2.21 points for 1.39x cost, about 4.67 per doubling within the 10% close-call band. Medium takes 3.56 versus 5.16 minutes per AA task. Astra high adds 7.41 points for 5.11x cost, below the guide. Retain Sol6.1 low for factual reliability. API costs do not measure subscription usage.
+GPT-6.2 Sol at medium effort. AA v5.0.2 Sol Medium scores 52.43 at $0.4061 per API task. High gains 2.41 points for 1.39× cost, about 5.11 per doubling within the close-call band. Medium is 4.02 versus 6.08 minutes per same AA Index task and scores 70.28% versus 69.85% on AutomationBench. This general recommendation is for ordinary branching tool work. Check task-specific guidance and actual plan access.
 
 ## When to use GPT-6.1 Terra
 Every number below is already sourced in this guide's task rows and news. API task costs do not measure subscription usage. Terra is available in Work, Codex and the API only, not in ChatGPT Chat.
@@ -28,10 +28,10 @@ Source: https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-medium-vs
 - **Documents from supplied facts** (Drafts, summaries, slides and reports from supplied facts): GPT-6 Luna max ($0.07, 1445  Elo). Upgrade: Sol max GDPval 1608/$0.72 adds163  Elo over Luna max1445/$0.07 for10.29x cost:48.5  Elo per doubling, below75. Upgrade only for a failed workload check, not on this value rule..
 - **People, messages, money, records** (Names, messages, payments and records checked against sources): GPT-6.1 Sol low ($0.16, 38). Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established..
 - **Computer use and browser work** (Clicking through web apps, forms and portals with checked entries): GPT-6 Luna max ($0.22, 49%). Upgrade: No routine upgrade pays in the historical approximate vendor chart. No claim of must-succeed browser reliability.
-- **Agentic coding** (Multi-file changes, debugging and repository work): GPT-6.2 Sol medium ($0.4061, 56.06% Terminal-Bench 4.0). Work/Codex/API availability, with paid plan and account access checked before use.. Upgrade: Upgrade only after a failed workload check. API task cost does not measure subscription usage..
-- **Small, clear coding fixes** (Clear-repro fixes and work to a spec, verified with relevant tests): GPT-6.2 Sol medium ($0.4061, 56.06% Terminal-Bench 4.0). Work/Codex/API availability, with paid plan and account access checked before use.. Upgrade: Upgrade only after a failed workload check. API task cost does not measure subscription usage..
+- **Agentic coding** (Multi-file changes, debugging and repository work): GPT-6.2 Sol high ($0.5636, 58.08% Terminal-Bench 4.1). Verify Work, Codex, or API access.. Upgrade: Astra or higher effort requires task-specific evidence after failed coding checks..
+- **Small, clear coding fixes** (Clear-repro fixes and work to a spec, verified with relevant tests): GPT-6.2 Sol medium ($0.4061, 53.54% Terminal-Bench 4.1). Use a narrow spec, a clear reproducer, and deterministic acceptance checks.. Upgrade: Use GPT-6.2 Sol high if the reproducer or acceptance checks fail, or the fix expands to several components..
 - **Research and reasoning** (Math and analysis with independently checked answers, no automatic factual claims): GPT-6.1 Sol low ($0.13, 47%). Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established..
-- **General agentic judgment** (Branching tool-assisted requests; tool-free writing and facts use their specific rows): GPT-6.2 Sol medium ($0.4061, index 52.68). Work/Codex/API availability, with paid plan and account access checked before use.. Upgrade: Upgrade only after a failed workload check. API task cost does not measure subscription usage..
+- **General agentic judgment** (Branching tool-assisted requests; tool-free writing and facts use their specific rows): GPT-6.2 Sol medium ($0.4061, index 52.43). Verify Work, Codex, or API access.. Upgrade: Use GPT-6.2 Sol high when medium fails a task check or the cost of rework justifies the premium..
 
 ## Team LM Studio server (default loaded model)
 - **Mechanical text work** (Fixed supplied-input classification, parsing and reformatting with code checks): Gemma 4 26B-A4B ($0) for long context, vision, and reformatting. Qwen3-14B 6-bit ($0) on client laptops for strict JSON extraction and triage.
@@ -45,21 +45,11 @@ Source: https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-medium-vs
 - **General agentic judgment** (Branching tool-assisted requests; tool-free writing and facts use their specific rows): Not suitable (historical v4.3.2 index 17).
 
 ## Sources
-- https://artificialanalysis.ai/models/comparisons/gpt-6-1-sol-low-vs-gpt-6-astra-low
-- https://artificialanalysis.ai/models/comparisons/gpt-6-astra-medium-vs-gpt-6-astra-xhigh
-- https://artificialanalysis.ai/models/comparisons/gpt-6-astra-high-vs-gpt-6-astra-xhigh
-- https://artificialanalysis.ai/models/comparisons/gpt-6-luna-vs-gpt-6-astra
-- https://artificialanalysis.ai/models/comparisons/gpt-6-luna-low-vs-gpt-6-1-sol-medium
-- https://artificialanalysis.ai/models/comparisons/gpt-6-luna-medium-vs-gpt-6-1-sol-medium
-- https://artificialanalysis.ai/models/comparisons/gpt-6-luna-high-vs-gpt-6-luna-xhigh
-- https://artificialanalysis.ai/models/comparisons/gpt-6-luna-vs-gpt-6-luna-xhigh
-- https://artificialanalysis.ai/models/gpt-6-1-sol-low
-- https://artificialanalysis.ai/models/comparisons/gpt-6-1-sol-low-vs-gpt-6-1-sol-medium
-- https://artificialanalysis.ai/models/comparisons/gpt-6-1-sol-high-vs-gpt-6-1-sol
-- https://artificialanalysis.ai/models/comparisons/gpt-6-1-sol-xhigh-vs-gpt-6-astra-xhigh
+- https://artificialanalysis.ai/models/gpt-6-astra
+- https://artificialanalysis.ai/models/gpt-6-luna
+- https://artificialanalysis.ai/models/gpt-6-1-sol
 - https://artificialanalysis.ai/models/gemma-4-26b-a4b
 - https://artificialanalysis.ai/models/qwen3-14b-instruct
-- https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-medium-vs-gpt-6-1-sol-medium
 - https://artificialanalysis.ai/models/gpt-6-1-terra
 - https://artificialanalysis.ai/models/gpt-6-2-sol
 - https://artificialanalysis.ai/models/gpt-6-2-astra

@@ -1,6 +1,6 @@
 # Model and Effort Guidance
-Updated: 2026-11-21. Source: https://robbagley-afk.github.io/model-value-map/
-Revision: 9077cf4d89a71aa5f1c17713068bfec79d8dac1e2c13c8df2803d85fa7d1f6aa
+Updated: 2026-11-28. Source: https://robbagley-afk.github.io/model-value-map/
+Revision: 51b4bc70483b8c7cce4929d1cc300feaed3f345dbf3df830e4a540ef15e56f07
 
 ## How to use
 Use the section for the platform you run on. For each kind of task, recommend the listed pick first.
@@ -18,7 +18,7 @@ Live comparison: https://paretonet.dev/. Explore model and effort tradeoffs ther
 Underlying benchmark methodology: https://artificialanalysis.ai/methodology.
 
 ## Overall general purpose recommendation
-GPT-6.2 Sol at medium effort. Reviewed 2026-11-21. AA v5.0.1 index 52.68 at $0.4061/task. High gains 2.21 points for 1.39x cost, about 4.67 per doubling within the 10% close-call band. Medium takes 3.56 versus 5.16 minutes per AA task. Astra high adds 7.41 points for 5.11x cost, below the guide. Retain Sol6.1 low for factual reliability. API costs do not measure subscription usage. This is the maintained general-purpose pick, not a universal benchmark winner. A review is due after seven days. Source: https://artificialanalysis.ai/models/gpt-6-2-sol
+GPT-6.2 Sol at medium effort. Reviewed 2026-11-28. AA v5.0.2 Sol Medium scores 52.43 at $0.4061 per API task. High gains 2.41 points for 1.39× cost, about 5.11 per doubling within the close-call band. Medium is 4.02 versus 6.08 minutes per same AA Index task and scores 70.28% versus 69.85% on AutomationBench. This general recommendation is for ordinary branching tool work. Check task-specific guidance and actual plan access. This is the maintained general-purpose pick, not a universal benchmark winner. A review is due after seven days. Source: https://artificialanalysis.ai/models/gpt-6-2-sol
 
 ## When to use GPT-6.1 Terra
 Every number below is already sourced in this guide's task rows and news. API task costs do not measure subscription usage. Terra is available in Work, Codex and the API only, not in ChatGPT Chat.
@@ -35,8 +35,8 @@ Source: https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-medium-vs
 - **Documents from supplied facts** (Drafts, summaries, slides and reports from supplied facts): Haiku 5.5 max ($0.21, 1628  Elo). Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established..
 - **People, messages, money, records** (Names, messages, payments and records checked against sources): Fable 5.2 low ($3.10, 62.93) AA tested Anthropic's Default Fallback configuration.. Upgrade: Verify consequential claims against primary sources..
 - **Computer use and browser work** (Clicking through web apps, forms and portals with checked entries): Haiku 5.5 xhigh ($0.30, 67.5%). Upgrade: No routine upgrade pays in the historical approximate vendor chart. No claim of must-succeed browser reliability.
-- **Agentic coding** (Multi-file changes, debugging and repository work): Opus 5.5 high ($3.46, 57%). Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established. Reviewed: Fable 5.1 xhigh costs more and scores lower than Opus 5.5 high..
-- **Small, clear coding fixes** (Clear-repro fixes and work to a spec, verified with relevant tests): Opus 5.5 high ($3.46, 57%). Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established. Reviewed: Fable 5.1 xhigh costs more and scores lower than Opus 5.5 high..
+- **Agentic coding** (Multi-file changes, debugging and repository work): Opus 5.5 high ($3.46, 56.06% Terminal-Bench 4.1).. Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established. Reviewed: Fable 5.1 xhigh costs more and scores lower than Opus 5.5 high..
+- **Small, clear coding fixes** (Clear-repro fixes and work to a spec, verified with relevant tests): Opus 5.5 high ($3.46, 56.06% Terminal-Bench 4.1).. Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established. Reviewed: Fable 5.1 xhigh costs more and scores lower than Opus 5.5 high..
 - **Research and reasoning** (Math and analysis with independently checked answers, no automatic factual claims): Haiku 5.5 xhigh ($0.12, 43%) AA-Omniscience 6: independently verify research facts and use the facts row when recall matters.. Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established..
 - **General agentic judgment** (Branching tool-assisted requests; tool-free writing and facts use their specific rows): Haiku 5.5 xhigh ($0.25, index 35), for branching SaaS and tool workflows. It scores higher than Sonnet 5.5 medium at 0.32x the cost. Use Opus low for factual recall.. Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established..
 
@@ -46,21 +46,21 @@ Source: https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-medium-vs
 - **Documents from supplied facts** (Drafts, summaries, slides and reports from supplied facts): GPT-6 Luna max ($0.07, 1445  Elo). Upgrade: Sol max GDPval 1608/$0.72 adds163  Elo over Luna max1445/$0.07 for10.29x cost:48.5  Elo per doubling, below75. Upgrade only for a failed workload check, not on this value rule..
 - **People, messages, money, records** (Names, messages, payments and records checked against sources): GPT-6.1 Sol low ($0.16, 38). Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established..
 - **Computer use and browser work** (Clicking through web apps, forms and portals with checked entries): GPT-6 Luna max ($0.22, 49%). Upgrade: No routine upgrade pays in the historical approximate vendor chart. No claim of must-succeed browser reliability.
-- **Agentic coding** (Multi-file changes, debugging and repository work): GPT-6.2 Sol medium ($0.4061, 56.06% Terminal-Bench 4.0). Work/Codex/API availability, with paid plan and account access checked before use.. Upgrade: Upgrade only after a failed workload check. API task cost does not measure subscription usage..
-- **Small, clear coding fixes** (Clear-repro fixes and work to a spec, verified with relevant tests): GPT-6.2 Sol medium ($0.4061, 56.06% Terminal-Bench 4.0). Work/Codex/API availability, with paid plan and account access checked before use.. Upgrade: Upgrade only after a failed workload check. API task cost does not measure subscription usage..
+- **Agentic coding** (Multi-file changes, debugging and repository work): GPT-6.2 Sol high ($0.5636, 58.08% Terminal-Bench 4.1). Verify Work, Codex, or API access.. Upgrade: Astra or higher effort requires task-specific evidence after failed coding checks..
+- **Small, clear coding fixes** (Clear-repro fixes and work to a spec, verified with relevant tests): GPT-6.2 Sol medium ($0.4061, 53.54% Terminal-Bench 4.1). Use a narrow spec, a clear reproducer, and deterministic acceptance checks.. Upgrade: Use GPT-6.2 Sol high if the reproducer or acceptance checks fail, or the fix expands to several components..
 - **Research and reasoning** (Math and analysis with independently checked answers, no automatic factual claims): GPT-6.1 Sol low ($0.13, 47%). Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established..
-- **General agentic judgment** (Branching tool-assisted requests; tool-free writing and facts use their specific rows): GPT-6.2 Sol medium ($0.4061, index 52.68). Work/Codex/API availability, with paid plan and account access checked before use.. Upgrade: Upgrade only after a failed workload check. API task cost does not measure subscription usage..
+- **General agentic judgment** (Branching tool-assisted requests; tool-free writing and facts use their specific rows): GPT-6.2 Sol medium ($0.4061, index 52.43). Verify Work, Codex, or API access.. Upgrade: Use GPT-6.2 Sol high when medium fails a task check or the cost of rework justifies the premium..
 
 ## Gemini (Google)
 - **Mechanical text work** (Fixed supplied-input classification, parsing and reformatting with code checks): Gemini 3.8 Flash low (index 22; cost per task unavailable), supplied-input deterministic steps only; no priced rank. Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established..
 - **Scripted relays and tool workflows** (Branching connector runs, fixed-step handoffs and queue imports): Gemini 4 Neon low ($0.7452, 75.99% AutomationBench). Gemini API and paid Antigravity Pro/Ultra, verify the selected surface.. Upgrade: Medium adds 1.81 points for 2.56x API task cost. Use a higher effort only after a failed workload check..
-- **Documents from supplied facts** (Drafts, summaries, slides and reports from supplied facts): Gemini 4 Argon high ($1.62, 1631  Elo) Paid Standard API evidence; Antigravity access not verified by this review, so confirm the current product/plan selector. Current v5.0.1 API task estimate: $4.97 through November 30; $9.95/task from December 1 assuming unchanged tokens. Historical benchmark costs stay frozen separately.. Upgrade: For an unavailable Argon surface, select an available measured model and verify output. Flash medium: v5.0.1 index30, Terminal-Bench20%, $6.26/API task. Historical v4.3.2 no-tools HLE high48% uses its separate $3.49 cost. API price does not measure Antigravity plan usage..
+- **Documents from supplied facts** (Drafts, summaries, slides and reports from supplied facts): Gemini 4 Argon high ($1.62, 1631  Elo) Paid Standard API evidence; Antigravity access not verified by this review, so confirm the current product/plan selector. Current v5.0.2 API task estimate: $3.53 through November 30; $7.06/task from December 1 assuming unchanged tokens. Historical benchmark costs stay frozen separately.. Upgrade: For an unavailable Argon surface, select an available measured model and verify output. Flash medium: v5.0.2 index 30.08, Terminal-Bench 4.1 19.70%, $2.61 per API task at the introductory rates. Historical v4.3.2 no-tools HLE high48% uses its separate $3.49 cost. API price does not measure Antigravity plan usage..
 - **People, messages, money, records** (Names, messages, payments and records checked against sources): Gemini 4 Neon low ($0.7452, AA-Omniscience 48.5). Gemini API and paid Antigravity Pro/Ultra, verify selected surface. Independently verify consequential claims.. Upgrade: Medium adds 2.6 AA-Omniscience points for 2.56x cost. Upgrade after a failed workload check, not as a routine default..
 - **Computer use and browser work** (Clicking through web apps, forms and portals with checked entries): Not yet evaluated.
-- **Agentic coding** (Multi-file changes, debugging and repository work): Gemini 4 Neon high ($3.7428, 61.62% Terminal-Bench 4.0). Gemini API and paid Antigravity Pro/Ultra, verify the selected surface.. Upgrade: Xhigh adds 2.02 Terminal-Bench points for 1.72x API task cost, below the upgrade guide. Escalate only after a failed workload check..
-- **Small, clear coding fixes** (Clear-repro fixes and work to a spec, verified with relevant tests): Gemini 4 Neon high ($3.7428, 61.62% Terminal-Bench 4.0). Gemini API and paid Antigravity Pro/Ultra, verify the selected surface.. Upgrade: Xhigh adds 2.02 Terminal-Bench points for 1.72x API task cost, below the upgrade guide. Escalate only after a failed workload check..
-- **Research and reasoning** (Math and analysis with independently checked answers, no automatic factual claims): Gemini 4 Argon high ($1.62, 57%) Paid Standard API evidence; Antigravity access not verified by this review, so confirm the current product/plan selector. Current v5.0.1 API task estimate: $4.97 through November 30; $9.95/task from December 1 assuming unchanged tokens. Historical benchmark costs stay frozen separately.. Upgrade: For an unavailable Argon surface, select an available measured model and verify output. Flash medium: v5.0.1 index30, Terminal-Bench20%, $6.26/API task. Historical v4.3.2 no-tools HLE high48% uses its separate $3.49 cost. API price does not measure Antigravity plan usage..
-- **General agentic judgment** (Branching tool-assisted requests; tool-free writing and facts use their specific rows): Gemini 4 Neon medium ($1.9046, index 54.86). Gemini API and paid Antigravity Pro/Ultra, verify the selected surface.. Upgrade: High adds 4.76 index points for 1.97x cost, about 4.89 per doubling within the 10% close-call band. Prefer medium and its 8.40 versus 14.35 minutes per AA index task when both pass..
+- **Agentic coding** (Multi-file changes, debugging and repository work): Gemini 4 Neon high ($3.7428, 63.64% Terminal-Bench 4.1). Gemini API and paid Antigravity Pro/Ultra, verify the selected surface.. Upgrade: Xhigh adds 1.52 points for 1.72× API task cost. Escalate only after a failed task check..
+- **Small, clear coding fixes** (Clear-repro fixes and work to a spec, verified with relevant tests): Gemini 4 Neon high ($3.7428, 63.64% Terminal-Bench 4.1). Gemini API and paid Antigravity Pro/Ultra, verify the selected surface.. Upgrade: Xhigh adds 1.52 points for 1.72× API task cost. Escalate only after a failed task check..
+- **Research and reasoning** (Math and analysis with independently checked answers, no automatic factual claims): Gemini 4 Argon high ($1.62, 57%) Paid Standard API evidence; Antigravity access not verified by this review, so confirm the current product/plan selector. Current v5.0.2 API task estimate: $3.53 through November 30; $7.06/task from December 1 assuming unchanged tokens. Historical benchmark costs stay frozen separately.. Upgrade: For an unavailable Argon surface, select an available measured model and verify output. Flash medium: v5.0.2 index 30.08, Terminal-Bench 4.1 19.70%, $2.61 per API task at the introductory rates. Historical v4.3.2 no-tools HLE high48% uses its separate $3.49 cost. API price does not measure Antigravity plan usage..
+- **General agentic judgment** (Branching tool-assisted requests; tool-free writing and facts use their specific rows): Gemini 4 Neon medium ($1.9046, index 54.91). Verify Gemini API or paid Antigravity access.. Upgrade: Use Neon high if a failed check or the task cost of rework justifies the premium..
 
 ## Grok (xAI)
 - **Mechanical text work** (Fixed supplied-input classification, parsing and reformatting with code checks): Grok 4.7 low ($2.92, 31). Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established..
@@ -68,8 +68,8 @@ Source: https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-medium-vs
 - **Documents from supplied facts** (Drafts, summaries, slides and reports from supplied facts): Grok 4.7 high ($2.36, 1717  Elo). Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established..
 - **People, messages, money, records** (Names, messages, payments and records checked against sources): Grok 4.7 low ($2.92, 27). Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established..
 - **Computer use and browser work** (Clicking through web apps, forms and portals with checked entries): Not yet evaluated.
-- **Agentic coding** (Multi-file changes, debugging and repository work): Grok 4.7 high ($6.18, 25%). Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established..
-- **Small, clear coding fixes** (Clear-repro fixes and work to a spec, verified with relevant tests): Grok 4.7 high ($6.18, 25%). Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established..
+- **Agentic coding** (Multi-file changes, debugging and repository work): Grok 4.7 high ($6.18, 24.75% Terminal-Bench 4.1).. Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established..
+- **Small, clear coding fixes** (Clear-repro fixes and work to a spec, verified with relevant tests): Grok 4.7 high ($6.18, 24.75% Terminal-Bench 4.1).. Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established..
 - **Research and reasoning** (Math and analysis with independently checked answers, no automatic factual claims): Grok 4.6 medium ($1.14, 42%) Historical no-tools HLE score and v4.3.2 cost. AA marks this generation deprecated. Verify access on the intended endpoint.. Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established..
 - **General agentic judgment** (Branching tool-assisted requests; tool-free writing and facts use their specific rows): Grok 4.7 low ($2.92, 31). Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established..
 
@@ -90,10 +90,10 @@ Source: https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-medium-vs
 - **Documents from supplied facts**: GPT-6 Luna max ($0.07, 1445  Elo); task-specific benchmark value, not a universal best model.. Not worth it: Do not infer subscription usage or real-workload success from API benchmark cost. Use the facts row when names, dates or money must be correct..
 - **People, messages, money, records**: GPT-6.1 Sol low ($0.16, 38); task-specific benchmark value, not a universal best model.. Not worth it: Do not infer subscription usage or real-workload success from API benchmark cost. Use the facts row when names, dates or money must be correct..
 - **Computer use and browser work**: Haiku 5.5 xhigh (vendor-reported OSWorld 67.5%, approximately $0.30 per attempt). Only Anthropic and Luna appear in the historical vendor chart. Not worth it: Vendor attempt costs are not AA Intelligence Index task costs. Haiku max (72.4%) is 4.9 points better for 2.07x cost, below the upgrade threshold. Sonnet xhigh (81%, $2.30) is also below threshold directly from Haiku xhigh. Verify sensitive form entries. Other vendors remain unevaluated.
-- **Agentic coding**: GPT-6.2 Sol medium ($0.4061, 56.06% Terminal-Bench 4.0). Work/Codex/API availability, with paid plan and account access checked before use.. Not worth it: Do not infer subscription usage or real-workload success from API benchmark cost. Use the facts row when names, dates or money must be correct..
-- **Small, clear coding fixes**: GPT-6.2 Sol medium ($0.4061, 56.06% Terminal-Bench 4.0). Work/Codex/API availability, with paid plan and account access checked before use.. Not worth it: Do not infer subscription usage or real-workload success from API benchmark cost. Use the facts row when names, dates or money must be correct..
+- **Agentic coding**: GPT-6.2 Sol high ($0.5636, 58.08% Terminal-Bench 4.1). Verify Work, Codex, or API access.. Not worth it: Do not infer subscription usage or real-workload success from API benchmark cost. Use the facts row when names, dates or money must be correct..
+- **Small, clear coding fixes**: GPT-6.2 Sol medium ($0.4061, 53.54% Terminal-Bench 4.1). Use a narrow spec, a clear reproducer, and deterministic acceptance checks.. Not worth it: Do not infer subscription usage or real-workload success from API benchmark cost. Use the facts row when names, dates or money must be correct..
 - **Research and reasoning**: GPT-6.1 Sol low ($0.13, 47%); task-specific benchmark value, not a universal best model.. Not worth it: Do not infer subscription usage or real-workload success from API benchmark cost. Use the facts row when names, dates or money must be correct..
-- **General agentic judgment**: GPT-6.2 Sol medium ($0.4061, index 52.68). Work/Codex/API availability, with paid plan and account access checked before use.. Not worth it: Do not infer subscription usage or real-workload success from API benchmark cost. Use the facts row when names, dates or money must be correct. GPT-6.2 Astra is reviewed as a premium escalation after failures. High adds 7.41 index points over Sol medium for 5.11x API task cost, about 3.15 points per doubling, below the guide. Max adds only 0.58 points above Astra xhigh for 1.59x cost. New models have no matched legacy GDPval or no-tools HLE evidence..
+- **General agentic judgment**: GPT-6.2 Sol medium ($0.4061, index 52.43). Verify Work, Codex, or API access.. Not worth it: Do not infer subscription usage or real-workload success from API benchmark cost. Use the facts row when names, dates or money must be correct. GPT-6.2 Astra is reviewed as a premium escalation after failures. High adds 7.41 index points over Sol medium for 5.11x API task cost, about 3.15 points per doubling, below the guide. Max adds only 0.58 points above Astra xhigh for 1.59x cost. New models have no matched legacy GDPval or no-tools HLE evidence..
 
 ## Latest news
 Dated news is a snapshot. Ignore an item after its expiry; offers do not establish subscription savings.
@@ -105,14 +105,14 @@ Dated news is a snapshot. Ignore an item after its expiry; offers do not establi
 Expired offer notices disappear within seven days on live pages; new guidance omits expired recommendations immediately. Historical pricing rules remain only for cost calculations. Prices are date-dependent. Read the promotion end time before using a copied price. The live maps recheck the clock on load, once daily, and when a tab becomes visible. Static guidance is a dated snapshot; after a boundary, use the standard estimates below until the maintainer reviews recommendations. No subscription allowance or account-specific credits are assumed.
 - **Gemini 3.8 Flash**: 50% introductory API pricing through 2026-12-31; expires 2027-01-01T00:00:00Z. Scope: Google AI Studio / Gemini Developer API paid Standard tier; not a subscription-plan discount. Checked 2026-11-14.
   USD per million input/output/cached-input tokens: 0.75 / 3.75 / 0.075; standard from 2027-01-01: 1.5 / 7.5 / 0.15.
-  Conservative UTC cutoff: vendor lists dates but does not specify a timezone. Use January 1 at 00:00 UTC as a conservative display cutoff; billing follows vendor terms. AA v5.0.1 reported Gemini 3.8 Flash Medium cost $6.26 and High cost $7.77 already use introductory rates. Post-expiry task costs $12.52 and $15.54 assume identical token usage and are estimates, not fresh benchmark measurements. Input, output, and cache rates all scale uniformly by 2x. Historical v4.3.2 costs stay frozen separately. Source: https://ai.google.dev/gemini-api/docs/pricing
-  medium: reported cost $6.26/task at 50% of standard token rates; introductory estimate $6.26/task; standard estimate $12.52/task. Apply the token-rate ratio once.
-  high: reported cost $7.77/task at 50% of standard token rates; introductory estimate $7.77/task; standard estimate $15.54/task. Apply the token-rate ratio once.
+  Conservative UTC cutoff: vendor lists dates but does not specify a timezone. Use January 1 at 00:00 UTC as a conservative display cutoff; billing follows vendor terms. AA v5.0.2 reported Gemini 3.8 Flash Medium at $2.61 and High at $3.02 per task using introductory rates. Post-expiry estimates are $5.21 and $6.04 per task using unchanged tokens. Input, output, and cached input all scale by 2x. Source: https://ai.google.dev/gemini-api/docs/pricing
+  medium: reported cost $2.61/task at 50% of standard token rates; introductory estimate $2.61/task; standard estimate $5.21/task. Apply the token-rate ratio once.
+  high: reported cost $3.02/task at 50% of standard token rates; introductory estimate $3.02/task; standard estimate $6.04/task. Apply the token-rate ratio once.
 - **Gemini 4 Argon**: 50% introductory API pricing through 2026-11-30; expires 2026-12-01T00:00:00Z. Scope: Gemini Developer API paid Standard tier. No free tier. Subscription eligibility and Antigravity allowances are separate.. Checked 2026-11-14.
   USD per million input/output/cached-input tokens: 2 / 10 / 0.1; standard from 2026-12-01: 4 / 20 / 0.2.
-  Conservative UTC display cutoff because the vendor states December 1 without a timezone; vendor billing terms remain authoritative. Exact offer start timestamp is not specified. AA v5.0.1 reported Gemini 4 Argon High cost $9.95 uses standard $4 input/$20 output/$0.20 cached input per million tokens. Uniform introductory rates are 50% of those rates, so the current unchanged-token estimate is $4.97 through November 30 and $9.95 from December 1. These are task-cost estimates, not fresh benchmark measurements or subscription savings. Historical v4.3.2 costs stay frozen separately. Source: https://ai.google.dev/gemini-api/docs/pricing?hl=en
-  high: reported cost $9.95/task at 100% of standard token rates; introductory estimate $4.97/task; standard estimate $9.95/task. Apply the token-rate ratio once.
-  medium: reported cost $8.63/task at 100% of standard token rates; introductory estimate $4.32/task; standard estimate $8.63/task. Apply the token-rate ratio once.
+  Conservative UTC display cutoff because the vendor states December 1 without a timezone; vendor billing terms remain authoritative. Exact offer start timestamp is not specified. AA v5.0.2 reported Gemini 4 Argon High at $7.06 and Medium at $8.63 per task at standard rates. The uniform 50% introductory rates give unchanged-token estimates of $3.53 and $4.31. At expiry the unchanged-token estimates return to $7.06 and $8.63. Source: https://ai.google.dev/gemini-api/docs/pricing?hl=en
+  high: reported cost $7.06/task at 100% of standard token rates; introductory estimate $3.53/task; standard estimate $7.06/task. Apply the token-rate ratio once.
+  medium: reported cost $8.63/task at 100% of standard token rates; introductory estimate $4.31/task; standard estimate $8.63/task. Apply the token-rate ratio once.
 
 ## Subscription usage offers (not API discounts)*
 Goal: maximize useful completed work within the applicable usage limit. API cost per benchmark task is not a measurement of subscription allowance. A 50% allowance increase corresponds to about 33% lower effective cost per equal unit; 50% less counted usage can double eligible capacity. Weekly caps, eligibility and task quality still constrain value.
@@ -122,48 +122,30 @@ Billing credits do not change benchmark costs, token prices or subscription usag
 - Monthly Claude Platform API credits: Max 5x: $100, Max 20x: $200, Team Standard seat: $20, Team Premium seat: $100 monthly; Team pool cap $500. Eligible Max/Team plan active for seven days; subscriber or Team Owner links one Console organization. Free/Pro/Enterprise excluded. Unused credits expire each billing cycle; no rollover. Recurring benefit has no published global end date. Claude Platform API billing credits. They do not lower token rates or change ChatGPT/Claude subscription allowances, chart costs, or interactive Claude Code/Cowork limits. Checked 2026-10-27. Source: https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-and-team-plans
 
 ## Sources
-- https://artificialanalysis.ai/models/comparisons/claude-fable-5-1-low-vs-claude-fable-5-1-medium
-- https://artificialanalysis.ai/models/comparisons/claude-fable-5-1-high-vs-claude-fable-5-1-xhigh
-- https://artificialanalysis.ai/models/comparisons/claude-fable-5-1-vs-claude-fable-5-1-xhigh
-- https://artificialanalysis.ai/models/comparisons/claude-haiku-5-5-low-vs-claude-4-5-haiku
-- https://artificialanalysis.ai/models/comparisons/claude-haiku-5-5-medium-vs-gpt-6-1-sol-medium
-- https://artificialanalysis.ai/models/comparisons/claude-haiku-5-5-high-vs-claude-sonnet-5-5-xhigh
-- https://artificialanalysis.ai/models/comparisons/claude-haiku-5-5-xhigh-vs-claude-sonnet-5-5-low
-- https://artificialanalysis.ai/models/comparisons/claude-haiku-5-5-vs-claude-opus-5-5-low
-- https://artificialanalysis.ai/models/comparisons/claude-sonnet-5-5-medium-vs-claude-opus-5-5-low
-- https://artificialanalysis.ai/models/comparisons/claude-sonnet-5-5-high-vs-claude-opus-5-5-medium
-- https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-high-vs-claude-opus-5-5-xhigh
-- https://artificialanalysis.ai/models/comparisons/claude-sonnet-5-5-vs-claude-opus-5-5
-- https://artificialanalysis.ai/models/comparisons/gpt-6-1-sol-low-vs-gpt-6-astra-low
-- https://artificialanalysis.ai/models/comparisons/gpt-6-astra-medium-vs-gpt-6-astra-xhigh
-- https://artificialanalysis.ai/models/comparisons/gpt-6-astra-high-vs-gpt-6-astra-xhigh
-- https://artificialanalysis.ai/models/comparisons/gpt-6-luna-vs-gpt-6-astra
-- https://artificialanalysis.ai/models/comparisons/gpt-6-luna-low-vs-gpt-6-1-sol-medium
-- https://artificialanalysis.ai/models/comparisons/gpt-6-luna-medium-vs-gpt-6-1-sol-medium
-- https://artificialanalysis.ai/models/comparisons/gpt-6-luna-high-vs-gpt-6-luna-xhigh
-- https://artificialanalysis.ai/models/comparisons/gpt-6-luna-vs-gpt-6-luna-xhigh
-- https://artificialanalysis.ai/models/comparisons/gpt-6-1-sol-low-vs-claude-sonnet-5-5-low
-- https://artificialanalysis.ai/models/comparisons/gpt-6-1-sol-low-vs-gpt-6-1-sol-medium
-- https://artificialanalysis.ai/models/comparisons/gpt-6-1-sol-high-vs-gpt-6-1-sol
-- https://artificialanalysis.ai/models/comparisons/gpt-6-1-sol-xhigh-vs-gpt-6-astra-xhigh
+- https://artificialanalysis.ai/models/claude-fable-5-1
+- https://artificialanalysis.ai/models/claude-haiku-5-5
+- https://artificialanalysis.ai/models/claude-opus-5-5
+- https://artificialanalysis.ai/models/claude-sonnet-5-5
+- https://artificialanalysis.ai/models/gpt-6-astra
+- https://artificialanalysis.ai/models/gpt-6-luna
+- https://artificialanalysis.ai/models/gpt-6-1-sol
 - https://artificialanalysis.ai/models/comparisons/gemini-3-8-flash-low-vs-gemini-3-8-flash-medium
-- https://artificialanalysis.ai/models/comparisons/gemini-3-8-flash-vs-gemini-3-8-flash-medium
+- https://artificialanalysis.ai/models/gemini-3-8-flash
 - https://artificialanalysis.ai/models/comparisons/grok-4-6-low-vs-grok-4-6-xhigh
 - https://artificialanalysis.ai/models/comparisons/grok-4-6-medium-vs-grok-4-6-xhigh
 - https://artificialanalysis.ai/models/comparisons/grok-4-7-vs-grok-4-6
-- https://artificialanalysis.ai/models/comparisons/grok-4-7-high-vs-grok-4-7-low
+- https://artificialanalysis.ai/models/grok-4-6
+- https://artificialanalysis.ai/models/grok-4-7
 - https://artificialanalysis.ai/models/comparisons/gemma-4-26b-a4b-vs-gemini-3-8-flash-low
 - https://artificialanalysis.ai/models/qwen3-14b-instruct
-- https://artificialanalysis.ai/models/comparisons/gemini-4-argon-vs-gpt-6-1-sol-medium
 - https://artificialanalysis.ai/models/gemini-4-argon
-- https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-medium-vs-gpt-6-1-sol-medium
+- https://artificialanalysis.ai/models/gpt-6-1-terra
 - https://artificialanalysis.ai/models/claude-fable-5-2
 - https://artificialanalysis.ai/models/gemini-4-hydrogen
-- https://artificialanalysis.ai/models/gpt-6-1-terra
 - https://artificialanalysis.ai/models/gemini-4-neon
 - https://artificialanalysis.ai/models/gpt-6-2-sol
 - https://artificialanalysis.ai/models/gpt-6-2-astra
 
 ## Review status
-Reviewed 71 exact-effort AA records. Fourteen new efforts added. Existing frozen rows and dates are preserved byte-for-byte because v5.0.1 baseline has no rebase signal. New placements use comparable current benchmarks; legacy GDPval/SciCode/no-tools HLE remain paired with legacy costs. Ten source gaps are accounted for in private evidence, including deliberately frozen local checks. No LM Studio access.
+Seventeen direct Artificial Analysis releases provide 73 comparable v5.0.2 points, including two non-reasoning settings. Four cloud settings and both local rows keep their historical results and checked dates. GDPval, SciCode and no-tools HLE retain their historical costs.
 Pending source refresh: Google|Gemini 3.8 Flash|low, xAI|Grok 4.6|low, xAI|Grok 4.6|medium, xAI|Grok 4.6|high, Local|Gemma 4 26B-A4B|reasoning, Local|Qwen3 14B|none
