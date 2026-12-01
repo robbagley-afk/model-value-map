@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-28",
- "revision": "51b4bc70483b8c7cce4929d1cc300feaed3f345dbf3df830e4a540ef15e56f07",
+ "updated": "2026-11-30",
+ "revision": "70aa7c58468d561c0082ba3a65d3dad093bc21ec428d3364f43cf16b67ab92b6",
  "news": [
   {
    "id": "terra-release",
@@ -426,7 +426,6 @@
     "callouts": [
      "Rule exception: Supplied-input transforms have independent schema and content checks. Luna low costs $0.01 and scores 10 on the general index. Sol low scores 35 at $0.16, or 6.25 points per doubling on that general index. Raise effort when the actual transform fails a check.",
      "New model not yet placed: GPT-6 Astra max ($6.24, 56.853856) is tracked but not yet reviewed for this row.",
-     "New model not yet placed: GPT-6.1 Terra max ($0.96, 51.390787) is tracked but not yet reviewed for this row.",
      "New model not yet placed: GPT-6.2 Astra max ($4.00, 62.189304) is tracked but not yet reviewed for this row."
     ]
    },
@@ -437,7 +436,6 @@
     "budget": "GPT-6.2 Sol low ($0.18, 63.23411367%)",
     "callouts": [
      "New model not yet placed: GPT-6 Astra max ($6.24, 68.49174807%) is tracked but not yet reviewed for this row.",
-     "New model not yet placed: GPT-6.1 Terra max ($0.96, 60.16762327%) is tracked but not yet reviewed for this row.",
      "New model not yet placed: GPT-6.2 Astra max ($4.00, 77.24838304%) is tracked but not yet reviewed for this row."
     ]
    },
@@ -447,28 +445,23 @@
     "upgrade": "Sol max GDPval 1608/$0.72 adds163  Elo over Luna max1445/$0.07 for10.29x cost:48.5  Elo per doubling, below75. Upgrade only for a failed workload check, not on this value rule.",
     "budget": "GPT-6 Luna xhigh ($0.04, 1373)",
     "callouts": [
-     "New model not yet placed: GPT-6 Astra max ($3.26, 1584) is tracked but not yet reviewed for this row.",
-     "New model not yet placed: GPT-6.1 Terra max ($0.96, 1476) is tracked but not yet reviewed for this row."
+     "New model not yet placed: GPT-6 Astra max ($3.26, 1584) is tracked but not yet reviewed for this row."
     ]
    },
    {
     "task": "People, messages, money, records",
     "pick": "GPT-6.1 Sol low ($0.16, 38)",
     "upgrade": "Use a higher effort only after a failed task check; no universal retry or subscription saving is established.",
+    "budget": "GPT-6.1 Terra low ($0.07, 22.933333)",
     "callouts": [
      "New model not yet placed: GPT-6 Astra high ($3.24, 44.566667) is tracked but not yet reviewed for this row.",
-     "New model not yet placed: GPT-6.1 Terra max ($0.96, 29.566667) is tracked but not yet reviewed for this row.",
      "New model not yet placed: GPT-6.2 Astra max ($4.00, 50) is tracked but not yet reviewed for this row."
     ]
    },
    {
     "task": "Computer use and browser work",
-    "pick": "GPT-6 Luna max ($0.22, 49%)",
-    "upgrade": "No routine upgrade pays in the historical approximate vendor chart. No claim of must-succeed browser reliability",
-    "budget": "GPT-6 Luna medium ($0.13, 37%)",
-    "callouts": [
-     "Cheaper elsewhere: Anthropic Haiku 5.5 medium scores 53.5% vs 49% at $0.13 per task, 59% of the cost. API cost, not subscription usage."
-    ]
+    "pick": "GPT-6.1 Terra low ($0.07, 56.25% AutomationBench) in Work/Codex/API, or GPT-6.2 Sol low ($0.18, 63.23% AutomationBench) where Terra is unavailable. OSWorld is unmeasured for Terra and Sol, and both beat historical GPT-6 Luna max ($0.15 AA / $0.22 OSWorld 49%) on AA v5.0.2.",
+    "upgrade": "GPT-6.2 Sol medium ($0.41, 70.28% AutomationBench) or GPT-6.1 Sol low ($0.16, +38 Omniscience) for consequential live edits. No claim of must-succeed browser reliability."
    },
    {
     "task": "Agentic coding",
@@ -478,7 +471,6 @@
     "budget": "GPT-6.2 Sol low ($0.18, 37.87878788%)",
     "callouts": [
      "New model not yet placed: GPT-6 Astra xhigh ($3.66, 60.1010101%) is tracked but not yet reviewed for this row.",
-     "New model not yet placed: GPT-6.1 Terra max ($0.96, 56.56565657%) is tracked but not yet reviewed for this row.",
      "New model not yet placed: GPT-6.2 Astra xhigh ($2.52, 66.16161616%) is tracked but not yet reviewed for this row."
     ]
    },
@@ -486,12 +478,12 @@
     "task": "Small, clear coding fixes",
     "pick": "GPT-6.2 Sol medium ($0.4061, 53.54% Terminal-Bench 4.1). Use a narrow spec, a clear reproducer, and deterministic acceptance checks.",
     "upgrade": "Use GPT-6.2 Sol high if the reproducer or acceptance checks fail, or the fix expands to several components.",
+    "mid": "GPT-6.1 Terra high ($0.26, 42.92929293%)",
     "budget": "GPT-6.2 Sol low ($0.18, 37.87878788%)",
     "exception": "Sol high adds 4.55 Terminal-Bench 4.1 points at 1.39\u00d7 the API cost. That favors high for broad agentic coding. This row is limited to a small change with a reliable reproducer and explicit tests, where the general benchmark does not establish a verified first-pass gain. Medium is 4.02 versus 6.08 minutes on the same AA Index task workload.",
     "callouts": [
      "Rule exception: Sol high adds 4.55 Terminal-Bench 4.1 points at 1.39\u00d7 the API cost. That favors high for broad agentic coding. This row is limited to a small change with a reliable reproducer and explicit tests, where the general benchmark does not establish a verified first-pass gain. Medium is 4.02 versus 6.08 minutes on the same AA Index task workload.",
      "New model not yet placed: GPT-6 Astra xhigh ($3.66, 60.1010101%) is tracked but not yet reviewed for this row.",
-     "New model not yet placed: GPT-6.1 Terra max ($0.96, 56.56565657%) is tracked but not yet reviewed for this row.",
      "New model not yet placed: GPT-6.2 Astra xhigh ($2.52, 66.16161616%) is tracked but not yet reviewed for this row."
     ]
    },
@@ -501,8 +493,7 @@
     "upgrade": "Use a higher effort only after a failed task check; no universal retry or subscription saving is established.",
     "budget": "GPT-6 Luna max ($0.07, 39%)",
     "callouts": [
-     "New model not yet placed: GPT-6 Astra xhigh ($2.31, 55%) is tracked but not yet reviewed for this row.",
-     "New model not yet placed: GPT-6.1 Terra max ($0.96, 46%) is tracked but not yet reviewed for this row."
+     "New model not yet placed: GPT-6 Astra xhigh ($2.31, 55%) is tracked but not yet reviewed for this row."
     ]
    },
    {
@@ -514,7 +505,6 @@
     "callouts": [
      "Rule exception: Sol high gains 2.41 overall index points for 1.39\u00d7 API cost, about 5.11 points per doubling in the close-call band. Medium is 4.02 versus 6.08 minutes per AA Index task. On AutomationBench medium also scores 70.28% versus 69.85% for high. Start with medium for ordinary branching tool work and verify output.",
      "New model not yet placed: GPT-6 Astra max ($6.24, 56.853856) is tracked but not yet reviewed for this row.",
-     "New model not yet placed: GPT-6.1 Terra max ($0.96, 51.390787) is tracked but not yet reviewed for this row.",
      "New model not yet placed: GPT-6.2 Astra max ($4.00, 62.189304) is tracked but not yet reviewed for this row."
     ]
    }

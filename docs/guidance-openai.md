@@ -1,6 +1,6 @@
 # Model and Effort Guidance for ChatGPT and Codex
-Updated: 2026-11-28. Source: https://robbagley-afk.github.io/model-value-map/guidance-openai.md
-Revision: e706a1ff248e5cbcb2181ea7230f2d212b530f68af3061d5fc3066d6ea3c8935
+Updated: 2026-11-30. Source: https://robbagley-afk.github.io/model-value-map/guidance-openai.md
+Revision: 675830bde080efc94210356d475125985626c4bbd8835fa5fb7dacbb202efb62
 
 ## How to use
 Use for ChatGPT, ChatGPT Edu and Codex. Recommend the listed pick first. Move to the upgrade only when the pick fails a check. Refresh installed instructions when Revision changes, even on the same date.
@@ -27,7 +27,7 @@ Source: https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-medium-vs
 - **Scripted relays and tool workflows** (Branching connector runs, fixed-step handoffs and queue imports): GPT-6.2 Sol medium ($0.4061, 70.28% AutomationBench). Work/Codex/API availability, with paid plan and account access checked before use.. Upgrade: Upgrade only after a failed workload check. API task cost does not measure subscription usage..
 - **Documents from supplied facts** (Drafts, summaries, slides and reports from supplied facts): GPT-6 Luna max ($0.07, 1445  Elo). Upgrade: Sol max GDPval 1608/$0.72 adds163  Elo over Luna max1445/$0.07 for10.29x cost:48.5  Elo per doubling, below75. Upgrade only for a failed workload check, not on this value rule..
 - **People, messages, money, records** (Names, messages, payments and records checked against sources): GPT-6.1 Sol low ($0.16, 38). Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established..
-- **Computer use and browser work** (Clicking through web apps, forms and portals with checked entries): GPT-6 Luna max ($0.22, 49%). Upgrade: No routine upgrade pays in the historical approximate vendor chart. No claim of must-succeed browser reliability.
+- **Computer use and browser work** (Clicking through web apps, forms and portals with checked entries): GPT-6.1 Terra low ($0.07, 56.25% AutomationBench) in Work/Codex/API, or GPT-6.2 Sol low ($0.18, 63.23% AutomationBench) where Terra is unavailable. OSWorld is unmeasured for Terra and Sol, and both beat historical GPT-6 Luna max ($0.15 AA / $0.22 OSWorld 49%) on AA v5.0.2.. Upgrade: GPT-6.2 Sol medium ($0.41, 70.28% AutomationBench) or GPT-6.1 Sol low ($0.16, +38 Omniscience) for consequential live edits. No claim of must-succeed browser reliability..
 - **Agentic coding** (Multi-file changes, debugging and repository work): GPT-6.2 Sol high ($0.5636, 58.08% Terminal-Bench 4.1). Verify Work, Codex, or API access.. Upgrade: Astra or higher effort requires task-specific evidence after failed coding checks..
 - **Small, clear coding fixes** (Clear-repro fixes and work to a spec, verified with relevant tests): GPT-6.2 Sol medium ($0.4061, 53.54% Terminal-Bench 4.1). Use a narrow spec, a clear reproducer, and deterministic acceptance checks.. Upgrade: Use GPT-6.2 Sol high if the reproducer or acceptance checks fail, or the fix expands to several components..
 - **Research and reasoning** (Math and analysis with independently checked answers, no automatic factual claims): GPT-6.1 Sol low ($0.13, 47%). Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established..

@@ -1,6 +1,6 @@
 # Model and Effort Guidance
-Updated: 2026-11-28. Source: https://robbagley-afk.github.io/model-value-map/
-Revision: 51b4bc70483b8c7cce4929d1cc300feaed3f345dbf3df830e4a540ef15e56f07
+Updated: 2026-11-30. Source: https://robbagley-afk.github.io/model-value-map/
+Revision: 70aa7c58468d561c0082ba3a65d3dad093bc21ec428d3364f43cf16b67ab92b6
 
 ## How to use
 Use the section for the platform you run on. For each kind of task, recommend the listed pick first.
@@ -45,7 +45,7 @@ Source: https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-medium-vs
 - **Scripted relays and tool workflows** (Branching connector runs, fixed-step handoffs and queue imports): GPT-6.2 Sol medium ($0.4061, 70.28% AutomationBench). Work/Codex/API availability, with paid plan and account access checked before use.. Upgrade: Upgrade only after a failed workload check. API task cost does not measure subscription usage..
 - **Documents from supplied facts** (Drafts, summaries, slides and reports from supplied facts): GPT-6 Luna max ($0.07, 1445  Elo). Upgrade: Sol max GDPval 1608/$0.72 adds163  Elo over Luna max1445/$0.07 for10.29x cost:48.5  Elo per doubling, below75. Upgrade only for a failed workload check, not on this value rule..
 - **People, messages, money, records** (Names, messages, payments and records checked against sources): GPT-6.1 Sol low ($0.16, 38). Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established..
-- **Computer use and browser work** (Clicking through web apps, forms and portals with checked entries): GPT-6 Luna max ($0.22, 49%). Upgrade: No routine upgrade pays in the historical approximate vendor chart. No claim of must-succeed browser reliability.
+- **Computer use and browser work** (Clicking through web apps, forms and portals with checked entries): GPT-6.1 Terra low ($0.07, 56.25% AutomationBench) in Work/Codex/API, or GPT-6.2 Sol low ($0.18, 63.23% AutomationBench) where Terra is unavailable. OSWorld is unmeasured for Terra and Sol, and both beat historical GPT-6 Luna max ($0.15 AA / $0.22 OSWorld 49%) on AA v5.0.2.. Upgrade: GPT-6.2 Sol medium ($0.41, 70.28% AutomationBench) or GPT-6.1 Sol low ($0.16, +38 Omniscience) for consequential live edits. No claim of must-succeed browser reliability..
 - **Agentic coding** (Multi-file changes, debugging and repository work): GPT-6.2 Sol high ($0.5636, 58.08% Terminal-Bench 4.1). Verify Work, Codex, or API access.. Upgrade: Astra or higher effort requires task-specific evidence after failed coding checks..
 - **Small, clear coding fixes** (Clear-repro fixes and work to a spec, verified with relevant tests): GPT-6.2 Sol medium ($0.4061, 53.54% Terminal-Bench 4.1). Use a narrow spec, a clear reproducer, and deterministic acceptance checks.. Upgrade: Use GPT-6.2 Sol high if the reproducer or acceptance checks fail, or the fix expands to several components..
 - **Research and reasoning** (Math and analysis with independently checked answers, no automatic factual claims): GPT-6.1 Sol low ($0.13, 47%). Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established..
@@ -108,11 +108,6 @@ Expired offer notices disappear within seven days on live pages; new guidance om
   Conservative UTC cutoff: vendor lists dates but does not specify a timezone. Use January 1 at 00:00 UTC as a conservative display cutoff; billing follows vendor terms. AA v5.0.2 reported Gemini 3.8 Flash Medium at $2.61 and High at $3.02 per task using introductory rates. Post-expiry estimates are $5.21 and $6.04 per task using unchanged tokens. Input, output, and cached input all scale by 2x. Source: https://ai.google.dev/gemini-api/docs/pricing
   medium: reported cost $2.61/task at 50% of standard token rates; introductory estimate $2.61/task; standard estimate $5.21/task. Apply the token-rate ratio once.
   high: reported cost $3.02/task at 50% of standard token rates; introductory estimate $3.02/task; standard estimate $6.04/task. Apply the token-rate ratio once.
-- **Gemini 4 Argon**: 50% introductory API pricing through 2026-11-30; expires 2026-12-01T00:00:00Z. Scope: Gemini Developer API paid Standard tier. No free tier. Subscription eligibility and Antigravity allowances are separate.. Checked 2026-11-14.
-  USD per million input/output/cached-input tokens: 2 / 10 / 0.1; standard from 2026-12-01: 4 / 20 / 0.2.
-  Conservative UTC display cutoff because the vendor states December 1 without a timezone; vendor billing terms remain authoritative. Exact offer start timestamp is not specified. AA v5.0.2 reported Gemini 4 Argon High at $7.06 and Medium at $8.63 per task at standard rates. The uniform 50% introductory rates give unchanged-token estimates of $3.53 and $4.31. At expiry the unchanged-token estimates return to $7.06 and $8.63. Source: https://ai.google.dev/gemini-api/docs/pricing?hl=en
-  high: reported cost $7.06/task at 100% of standard token rates; introductory estimate $3.53/task; standard estimate $7.06/task. Apply the token-rate ratio once.
-  medium: reported cost $8.63/task at 100% of standard token rates; introductory estimate $4.31/task; standard estimate $8.63/task. Apply the token-rate ratio once.
 
 ## Subscription usage offers (not API discounts)*
 Goal: maximize useful completed work within the applicable usage limit. API cost per benchmark task is not a measurement of subscription allowance. A 50% allowance increase corresponds to about 33% lower effective cost per equal unit; 50% less counted usage can double eligible capacity. Weekly caps, eligibility and task quality still constrain value.
