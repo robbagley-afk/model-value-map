@@ -53,6 +53,8 @@ button.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2)}
 .legend span{display:inline-flex;gap:6px;align-items:center}
 .fctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px}
+.fsep{color:var(--rule);user-select:none;padding:0 2px}
+.fgrp{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
 .fcap{flex:1 1 260px;font-size:13px;line-height:1.45;color:var(--ink-2)}
 button.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .chartbox{position:relative;width:100%;min-width:0}
@@ -182,10 +184,22 @@ button.chip{border-width:2px;font-weight:600}
 
 <section class="card" aria-live="polite">
   <div class="cardhead"><h3 id="ctitle"></h3><span class="meta" id="cmeta">Score vs. cost</span></div>
-  <div class="fctl" id="fctl" role="group" aria-label="Frontier line options">
+  <div class="fctl" id="fctl" role="group" aria-label="Chart frontier and speed filters">
     <button type="button" class="chip" id="fline" aria-pressed="true">Frontier line</button>
     <button type="button" class="chip" id="flabels" aria-pressed="false">Frontier labels only</button>
-    <span class="fcap" id="fcap">The dashed frontier line joins the best score at each price. A model below or to the right of it is beaten on both cost and score by a model on the line. &ldquo;Frontier labels only&rdquo; shows names just for models on the line.</span>
+    <span class="fsep" aria-hidden="true">|</span>
+    <span class="fgrp" id="scopectl" role="group" aria-label="Frontier visibility">
+      <button type="button" class="chip" data-scope="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-scope="near" aria-pressed="false">Near frontier</button>
+      <button type="button" class="chip" data-scope="frontier" aria-pressed="false">Frontier only</button>
+    </span>
+    <span class="fgrp" id="speedctl" role="group" aria-label="Speed filter">
+      <span class="fsep" aria-hidden="true">|</span>
+      <button type="button" class="chip" data-max-time="" aria-pressed="true">Any speed</button>
+      <button type="button" class="chip" data-max-time="3" aria-pressed="false">Fast (&lt;3m)</button>
+      <button type="button" class="chip" data-max-time="6" aria-pressed="false">Medium (&lt;6m)</button>
+    </span>
+    <span class="fcap" id="fcap">The dashed staircase marks the best setting at each price, and the shaded area marks beaten settings. Filter to Frontier or Near frontier to hide clutter, or cap task time with Speed.</span>
   </div>
   <div class="legend" id="legend"></div>
   <div class="chartbox" id="chartbox"><svg id="chart" role="img" aria-labelledby="ctitle"></svg><div class="tip" id="tip" hidden></div></div>
@@ -287,9 +301,9 @@ const VCOL={Anthropic:"--v-anthropic",OpenAI:"--v-openai",Google:"--v-google",xA
 const TIER={"GPT-6.2 Sol":"mid","GPT-6.2 Astra":"flag","Gemini 4 Neon":"mid","GPT-6.1 Terra":"mid","Gemini 4 Argon":"flag","Gemini 4 Hydrogen":"mid","Fable 5.1":"flag","Fable 5.2":"flag","Opus 5.5":"flag","GPT-6 Astra":"flag","Sonnet 5.5":"mid","GPT-6.1 Sol":"mid","Gemini 3.8 Flash":"mid","Grok 4.7":"flag","Grok 4.6":"mid","Haiku 5.5":"small","GPT-6 Luna":"small","Gemma 4 26B-A4B":"small","Haiku 4.5":"small"};
 const MODEL_SLOT={"GPT-6.2 Sol":"--m4","GPT-6.2 Astra":"--m4","Gemini 4 Neon":"--m4","GPT-6.1 Terra":"--m2","Gemini 4 Argon":"--m2","Gemini 4 Hydrogen":"--m3","Fable 5.1":"--m4","Fable 5.2":"--m4","Sonnet 5.5":"--m1","Opus 5.5":"--m2","Haiku 5.5":"--m3","Haiku 4.5":"--m4","GPT-6.1 Sol":"--m1","GPT-6 Astra":"--m2","GPT-6 Luna":"--m3","Gemini 3.8 Flash":"--m1","Grok 4.7":"--m2","Grok 4.6":"--m1","Gemma 4 26B-A4B":"--m4"};
 const EFF=["none","reasoning","low","medium","high","xhigh","max"];
-const st={bench:"index",vendors:new Set(DEFAULT_VENDORS),src:"aa",task:null,fline:true,flabels:false};
-try{const s=JSON.parse(localStorage.getItem("mvm")||"null");if(s){st.bench=s.bench||st.bench;st.src=s.src||st.src;st.task=s.task||null}}catch(e){}
-function save(){try{localStorage.setItem("mvm",JSON.stringify({bench:st.bench,src:st.src,task:st.task,vendors:[...st.vendors]}))}catch(e){}}
+const st={bench:"index",vendors:new Set(DEFAULT_VENDORS),src:"aa",task:null,fline:true,flabels:false,scope:"all",maxTime:null};
+try{const s=JSON.parse(localStorage.getItem("mvm")||"null");if(s){st.bench=s.bench||st.bench;st.src=s.src||st.src;st.task=s.task||null;if(["all","near","frontier"].includes(s.scope))st.scope=s.scope;if(s.maxTime===3||s.maxTime===6)st.maxTime=s.maxTime}}catch(e){}
+function save(){try{localStorage.setItem("mvm",JSON.stringify({bench:st.bench,src:st.src,task:st.task,vendors:[...st.vendors],scope:st.scope,maxTime:st.maxTime}))}catch(e){}}
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const $=id=>document.getElementById(id);
 $("upd").textContent=DATA.updated;
@@ -407,7 +421,7 @@ const Ladder=(()=>{
 function ladderContext(){const b=BENCH[st.bench];return {src:b.src,key:b.key||st.bench,name:b.name,unit:b.unit}}
 function points(){
   const b=BENCH[st.bench];
-  if(b.src==="aa") return DATA.aa.filter(p=>["gdp","sci","hle"].includes(st.bench)||!((DATA.aa_current_version_withheld||{}).rows||[]).includes(`${p.vendor}|${p.model}|${p.effort}`)).map(p=>({vendor:p.vendor,model:p.model,effort:p.effort,cost:(["gdp","sci","hle"].includes(st.bench)&&p.legacy_cost!==undefined?p.legacy_cost:p.cost),score:p[st.bench],src:p.src,note:p.note})).filter(p=>p.score!=null);
+  if(b.src==="aa") return DATA.aa.filter(p=>["gdp","sci","hle"].includes(st.bench)||!((DATA.aa_current_version_withheld||{}).rows||[]).includes(`${p.vendor}|${p.model}|${p.effort}`)).map(p=>({vendor:p.vendor,model:p.model,effort:p.effort,cost:(["gdp","sci","hle"].includes(st.bench)&&p.legacy_cost!==undefined?p.legacy_cost:p.cost),score:p[st.bench],time:p.time,src:p.src,note:p.note})).filter(p=>p.score!=null);
   const vc=DATA.vendor_charts[b.key||st.bench];
   return vc.points.map(a=>({vendor:a[0],model:a[1],effort:a[2],cost:a[3],score:a[4],src:vc.src}));
 }
@@ -426,6 +440,29 @@ function frontier(ps){
   const s=ps.filter(p=>p.cost>0).sort((a,b)=>a.cost-b.cost||k*(b.score-a.score));const f=[];let best=-1e9;
   for(const p of s){if(k*p.score>best){f.push(p);best=k*p.score}}return f;
 }
+function pareto3d(ps){
+  const lo=BENCH[st.bench].lower,pts=ps.filter(p=>p.cost>0&&p.time!=null);
+  const better=(a,b)=>{
+    const sA=lo?-a.score:a.score,sB=lo?-b.score:b.score;
+    return sA>=sB&&a.cost<=b.cost&&a.time<=b.time&&(sA>sB||a.cost<b.cost||a.time<b.time);
+  };
+  return new Set(pts.filter(p=>!pts.some(o=>o!==p&&better(o,p))));
+}
+function nearFrontierSet(paid,f,p3){
+  const keep=new Set([...f,...p3]);
+  const lo=BENCH[st.bench].lower,rest=paid.filter(p=>!keep.has(p));
+  if(!f.length||!rest.length)return keep;
+  const gapOf=p=>{
+    let ref=null;
+    for(const q of f){if(q.cost<=p.cost)ref=q.score;else break}
+    if(ref==null)ref=lo?Math.max(...paid.map(x=>x.score)):Math.min(...paid.map(x=>x.score));
+    return Math.max(0,lo?(p.score-ref):(ref-p.score));
+  };
+  rest.sort((a,b)=>gapOf(a)-gapOf(b));
+  const n=Math.ceil(rest.length*0.5);
+  for(let i=0;i<n;i++)keep.add(rest[i]);
+  return keep;
+}
 // The task shown on the chart: the one picked with "Show on chart", else the first task on this test.
 function chartTask(){return SPOTS.tasks.find(t=>t.id===st.task&&t.bench===st.bench)||SPOTS.tasks.find(t=>t.bench===st.bench)||null}
 // Tier marks come from sweetspots.json (written by tiers.py), so the chart and the task rows never disagree.
@@ -435,7 +472,9 @@ const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"
 function fmt$(c){return c==null?"n/a":c===0?"$0":c<0.01?"$"+c.toFixed(4):c<1?"$"+c.toFixed(2):"$"+c.toFixed(2)}
 
 function draw(){
-  Ladder.close();const b=BENCH[st.bench];const every=points().filter(p=>p.cost!=null);const raw=points().filter(p=>st.vendors.has(p.vendor));const all=raw.filter(p=>p.cost!=null);const nocost=raw.filter(p=>p.cost==null);const ghosts=every.filter(p=>!st.vendors.has(p.vendor));
+  Ladder.close();const b=BENCH[st.bench];const rawAll=points();const every=rawAll.filter(p=>p.cost!=null);const raw=rawAll.filter(p=>st.vendors.has(p.vendor));const all=raw.filter(p=>p.cost!=null);const nocost=raw.filter(p=>p.cost==null);const ghosts=every.filter(p=>!st.vendors.has(p.vendor));
+  const canSpeed=b.src==="aa"&&st.bench!=="time";
+  if($("speedctl"))$("speedctl").hidden=!canSpeed;
   const single=st.vendors.size===1;
   const missing=b.src==="aa"?DATA.aa.filter(p=>st.vendors.has(p.vendor)&&p[st.bench]==null):[];
   $("ctitle").textContent=`${b.task}: ${b.name}`;
@@ -464,16 +503,33 @@ function draw(){
   add("text",{x:(m.l+lane+W-m.r)/2,y:H-8,"text-anchor":"middle",class:"axl"},"Cost per task, USD (log scale)");
   if(lane){add("rect",{x:m.l+2,y:m.t,width:lane-8,height:H-m.t-m.b,fill:css("--grid"),opacity:.6});add("text",{x:m.l+lane/2-2,y:H-m.b+18,"text-anchor":"middle",class:"tick"},"local $0")}
   ghosts.forEach(p=>{const x=p.cost>0?X(p.cost):m.l+lane/2-2;const c=add("circle",{cx:x,cy:Y(p.score),r:4,fill:css("--grid"),stroke:css("--ink-3"),"stroke-width":1,opacity:.8});const ti=document.createElementNS(ns,"title");ti.textContent=`${p.model} ${p.effort}: ${p.score}${b.unit} at ${fmt$(p.cost)} (filtered out)`;c.appendChild(ti)});
-  // frontier
-  const f=frontier(paid),task=chartTask();
-  if(st.fline&&f.length>1)add("polyline",{points:f.map(p=>`${X(p.cost)},${Y(p.score)}`).join(" "),fill:"none",stroke:css("--ink-3"),"stroke-width":1.5,"stroke-dasharray":"4 4"});
+  // speed + frontier visibility
+  const paidSpeed=(canSpeed&&st.maxTime!=null)?paid.filter(p=>p.time!=null&&p.time<=st.maxTime):paid;
+  const hiddenBySpeed=paid.length-paidSpeed.length;
+  const f=frontier(paidSpeed),task=chartTask();
+  const p3=canSpeed?pareto3d(paidSpeed):new Set();
+  let shownPaid=paidSpeed;
+  if(st.scope==="frontier")shownPaid=paidSpeed.filter(p=>f.includes(p));
+  else if(st.scope==="near"){const keep=nearFrontierSet(paidSpeed,f,p3);shownPaid=paidSpeed.filter(p=>keep.has(p))}
+  const hiddenByScope=paidSpeed.length-shownPaid.length;
+  const shownAll=[...all.filter(p=>p.cost===0),...shownPaid];
+  // staircase frontier + shaded dominated region
+  if(st.fline&&f.length){
+    let dLine=`M${X(f[0].cost).toFixed(1)} ${Y(f[0].score).toFixed(1)}`;
+    for(let i=1;i<f.length;i++)dLine+=`H${X(f[i].cost).toFixed(1)} V${Y(f[i].score).toFixed(1)}`;
+    dLine+=`H${(W-m.r).toFixed(1)}`;
+    const yEdge=(b.lower?m.t:H-m.b).toFixed(1);
+    const dShade=dLine+`V${yEdge} H${X(f[0].cost).toFixed(1)} Z`;
+    add("path",{d:dShade,class:"fshade",fill:css("--ink-3"),opacity:.06,"pointer-events":"none"});
+    add("path",{d:dLine,class:"fstep",fill:"none",stroke:css("--ink-3"),"stroke-width":1.5,"stroke-dasharray":"4 4"});
+  }
   // series
-  const models=[...new Set(all.map(p=>p.model))];const onF=new Set(f.map(p=>p.model));
+  const models=[...new Set(shownAll.map(p=>p.model))];const onF=new Set(f.map(p=>p.model));
   // Same vendor and size class share color and shape, so every model after the first in that group is drawn hollow.
-  const kind=mo=>{const p=all.find(q=>q.model===mo);return p.vendor+"|"+(p.vendor==="Local"?"local":TIER[mo]||"mid")};
+  const kind=mo=>{const p=shownAll.find(q=>q.model===mo);return p.vendor+"|"+(p.vendor==="Local"?"local":TIER[mo]||"mid")};
   const hollow=new Set(models.filter((mo,i)=>models.slice(0,i).some(o=>kind(o)===kind(mo))));
   models.forEach(mo=>{
-    const ps=all.filter(p=>p.model===mo).sort((a,b)=>EFF.indexOf(a.effort)-EFF.indexOf(b.effort));const col=colorFor(ps[0],single);
+    const ps=shownAll.filter(p=>p.model===mo).sort((a,b)=>EFF.indexOf(a.effort)-EFF.indexOf(b.effort));const col=colorFor(ps[0],single);
     const pp=ps.filter(p=>p.cost>0);if(pp.length>1)add("polyline",{points:pp.map(p=>`${X(p.cost)},${Y(p.score)}`).join(" "),fill:"none",stroke:col,"stroke-width":2});
     ps.forEach(p=>{const x=p.cost>0?X(p.cost):m.l+lane/2-2,y=Y(p.score);
       // One group per point. The invisible hit area and the marker both sit inside it, so the tooltip stays open while the pointer moves over either.
@@ -486,6 +542,10 @@ function draw(){
       else if(tier==="mid")addIn(pt,"circle",{cx:x,cy:y,r:9,fill:"none",stroke:css("--ink"),"stroke-width":1.5,"stroke-dasharray":"3 2","pointer-events":"none"});
       else if(tier==="budget")addIn(pt,"rect",{x:x-8,y:y-8,width:16,height:16,fill:"none",stroke:css("--ink"),"stroke-width":1.25,"pointer-events":"none"});
       if(tier)pt.setAttribute("aria-label",pt.getAttribute("aria-label")+`, ${TIER_NAME[tier]} for ${task.task}`);
+      if(p3.has(p)){
+        addIn(pt,"circle",{cx:x+6,cy:y-6,r:2.6,fill:css("--accent"),stroke:css("--card")||css("--bg")||"#ffffff","stroke-width":1,"pointer-events":"none"});
+        pt.setAttribute("aria-label",pt.getAttribute("aria-label")+", 3-axis Pareto optimal (quality, cost, speed)");
+      }
       Ladder.bind(pt,p,ladderContext());
       const el=p.effort==="medium"?"med":p.effort;
       if(!narrow&&ps.length>1&&p.effort!=="none"&&free(x-el.length*3.2,y-21,el.length*6.4,12)){
@@ -512,17 +572,26 @@ function draw(){
   svg.onpointerleave=()=>{if(!document.activeElement?.hasAttribute('data-ladder-model'))Ladder.hide()};
   // legend
   const lg=$("legend");lg.innerHTML="";
-  if(single)models.forEach(mo=>lg.insertAdjacentHTML("beforeend",`<span><i class="sw" style="background:${colorFor(all.find(p=>p.model===mo),true)}"></i>${mo}</span>`));
-  else [...new Set(all.map(p=>p.vendor))].forEach(v=>lg.insertAdjacentHTML("beforeend",`<span><i class="sw" style="background:${css(VCOL[v])}"></i>${v}</span>`));
+  if(single)models.forEach(mo=>lg.insertAdjacentHTML("beforeend",`<span><i class="sw" style="background:${colorFor(shownAll.find(p=>p.model===mo),true)}"></i>${mo}</span>`));
+  else [...new Set(shownAll.map(p=>p.vendor))].forEach(v=>lg.insertAdjacentHTML("beforeend",`<span><i class="sw" style="background:${css(VCOL[v])}"></i>${v}</span>`));
   if(ghosts.length)lg.insertAdjacentHTML("beforeend",`<span><i class="sw" style="background:${css('--grid')};border:1px solid ${css('--ink-3')}"></i>Other vendors (filtered out)</span>`);
   if(!single&&hollow.size)lg.insertAdjacentHTML("beforeend",`<span>hollow marker = ${[...hollow].map(esc).join(", ")}</span>`);
-  lg.insertAdjacentHTML("beforeend",`<span>&#9670; flagship &middot; &#9679; mid &middot; &#9650; small</span><span>&#9711; ring = Recommended &middot; dashed ring = Mid-value &middot; &#9633; square = Budget choice</span>${st.fline?`<span>- - ${b.lower?"fastest":"best score"} at each price</span>`:""}<span><i class="sw" style="background:${css(VCOL.Local)}"></i>large dot = local model</span>`);
-  $("cnote").textContent=pickCaption(task)+(b.src==="vendor"?" Vendor charts are read from images, so values are approximate.":"")+(b.src==="vendor"&&DATA.vendor_charts[b.key].source_note?" "+DATA.vendor_charts[b.key].source_note:"")+(!all.length?` None of the selected vendors has a scored point on this test. Gray markers show the others.`:"")+(missing.length?` Not plotted: ${[...new Set(missing.map(p=>p.model))].join(", ")} has no published ${b.name} score.`:"")+(nocost.length?` Not plotted, no published cost: ${nocost.map(p=>p.model+" "+p.effort+" ("+p.score+b.unit+")").join(", ")}.`:"");
+  lg.insertAdjacentHTML("beforeend",`<span>&#9670; flagship &middot; &#9679; mid &middot; &#9650; small</span><span>&#9711; ring = Recommended &middot; dashed ring = Mid-value &middot; &#9633; square = Budget choice</span>${p3.size?`<span><i class="sw" style="background:${css('--accent')};border-radius:50%"></i>3-axis Pareto (quality, cost, speed)</span>`:""}${st.fline?`<span>- - ${b.lower?"fastest":"best score"} staircase</span>`:""}<span><i class="sw" style="background:${css(VCOL.Local)}"></i>large dot = local model</span>`);
+  $("cnote").textContent=pickCaption(task)+(b.src==="vendor"?" Vendor charts are read from images, so values are approximate.":"")+(b.src==="vendor"&&DATA.vendor_charts[b.key].source_note?" "+DATA.vendor_charts[b.key].source_note:"")+(!all.length?` None of the selected vendors has a scored point on this test. Gray markers show the others.`:"")+(hiddenBySpeed?` Hidden by speed cap (<=${st.maxTime}m): ${hiddenBySpeed} setting(s).`:"")+(hiddenByScope?` Hidden by ${st.scope} filter: ${hiddenByScope} beaten setting(s).`:"")+(missing.length?` Not plotted: ${[...new Set(missing.map(p=>p.model))].join(", ")} has no published ${b.name} score.`:"")+(nocost.length?` Not plotted, no published cost: ${nocost.map(p=>p.model+" "+p.effort+" ("+p.score+b.unit+")").join(", ")}.`:"");
   table();spots();
 }
 function fctl(){
   [["fline","fline"],["flabels","flabels"]].forEach(([id,k])=>{const b=$(id);b.setAttribute("aria-pressed",st[k]);
     b.onclick=()=>{st[k]=!st[k];b.setAttribute("aria-pressed",st[k]);draw()}});
+  document.querySelectorAll("#scopectl [data-scope]").forEach(b=>{
+    b.setAttribute("aria-pressed",st.scope===b.dataset.scope);
+    b.onclick=()=>{st.scope=b.dataset.scope;document.querySelectorAll("#scopectl [data-scope]").forEach(x=>x.setAttribute("aria-pressed",x===b));save();draw()};
+  });
+  document.querySelectorAll("#speedctl [data-max-time]").forEach(b=>{
+    const val=b.dataset.maxTime?Number(b.dataset.maxTime):null;
+    b.setAttribute("aria-pressed",st.maxTime===val);
+    b.onclick=()=>{st.maxTime=val;document.querySelectorAll("#speedctl [data-max-time]").forEach(x=>x.setAttribute("aria-pressed",x===b));save();draw()};
+  });
 }
 function pickCaption(task){
   if(!task)return "";const rows=VENDORS.filter(v=>st.vendors.has(v)).map(v=>[v,task.vendors[v]&&task.vendors[v].chart,task.vendors[v]]).filter(([v,c])=>c);
