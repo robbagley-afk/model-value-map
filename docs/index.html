@@ -435,6 +435,25 @@ function shape(g,t,x,y,r,fill,ring){
   else{el=document.createElementNS(ns,"circle");el.setAttribute("cx",x);el.setAttribute("cy",y);el.setAttribute("r",r)}
   el.setAttribute("fill",fill);el.setAttribute("stroke",ring);el.setAttribute("stroke-width",1.25);g.appendChild(el);return el;
 }
+// Connect only ordered, positive-cost reasoning settings. Standalone modes remain points.
+function effortSegments(points) {
+  const segments = [];
+  let segment = [];
+  for (const point of points) {
+    if (!Number.isFinite(point.cost) || point.cost <= 0 ||
+        EFF.indexOf(point.effort) < EFF.indexOf("low")) continue;
+    const previous = segment.at(-1);
+    if (previous && (point.cost <= previous.cost ||
+        EFF.indexOf(point.effort) <= EFF.indexOf(previous.effort))) {
+      if (segment.length > 1) segments.push(segment);
+      segment = [];
+    }
+    segment.push(point);
+  }
+  if (segment.length > 1) segments.push(segment);
+  return segments;
+}
+
 function frontier(ps){
   const lo=BENCH[st.bench].lower,k=lo?-1:1;
   const s=ps.filter(p=>p.cost>0).sort((a,b)=>a.cost-b.cost||k*(b.score-a.score));const f=[];let best=-1e9;
@@ -530,7 +549,7 @@ function draw(){
   const hollow=new Set(models.filter((mo,i)=>models.slice(0,i).some(o=>kind(o)===kind(mo))));
   models.forEach(mo=>{
     const ps=shownAll.filter(p=>p.model===mo).sort((a,b)=>EFF.indexOf(a.effort)-EFF.indexOf(b.effort));const col=colorFor(ps[0],single);
-    const pp=ps.filter(p=>p.cost>0);if(pp.length>1)add("polyline",{points:pp.map(p=>`${X(p.cost)},${Y(p.score)}`).join(" "),fill:"none",stroke:col,"stroke-width":2});
+    for (const segment of effortSegments(ps)) add("polyline",{class:"effort-series",points:segment.map(p=>`${X(p.cost)},${Y(p.score)}`).join(" "),fill:"none",stroke:col,"stroke-width":2});
     ps.forEach(p=>{const x=p.cost>0?X(p.cost):m.l+lane/2-2,y=Y(p.score);
       // One group per point. The invisible hit area and the marker both sit inside it, so the tooltip stays open while the pointer moves over either.
       const pt=addIn(g,"g",{tabindex:0,role:"img","aria-label":`${p.model} ${p.effort}: ${p.score}${b.unit} at ${fmt$(p.cost)}`});
