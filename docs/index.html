@@ -67,6 +67,7 @@ svg text,svg polyline{pointer-events:none}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:8px 10px;line-height:1.4;max-width:240px;z-index:2}
 .tip b{font-weight:600}
 .note{font-size:13px;color:var(--ink-3);margin:0;max-width:80ch}
+.bench-explainer{font-size:14px;color:var(--ink-2);margin:8px 0 14px;max-width:85ch}
 .spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 .spot{background:var(--card);border:1px solid var(--rule);padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .spot h4{margin:0;font:600 16px var(--sans)}
@@ -184,6 +185,7 @@ button.chip{border-width:2px;font-weight:600}
 
 <section class="card" aria-live="polite">
   <div class="cardhead"><h3 id="ctitle"></h3><span class="meta" id="cmeta">Score vs. cost</span></div>
+  <p class="bench-explainer" id="bench-explainer"></p>
   <div class="fctl" id="fctl" role="group" aria-label="Chart frontier and speed filters">
     <button type="button" class="chip" id="fline" aria-pressed="true">Frontier line</button>
     <button type="button" class="chip" id="flabels" aria-pressed="false">Frontier labels only</button>
@@ -202,7 +204,7 @@ button.chip{border-width:2px;font-weight:600}
     <span class="fcap" id="fcap">The dashed staircase marks the best setting at each price, and the shaded area marks beaten settings. Filter to Frontier or Near frontier to hide clutter, or cap task time with Speed.</span>
   </div>
   <div class="legend" id="legend"></div>
-  <div class="chartbox" id="chartbox"><svg id="chart" role="img" aria-labelledby="ctitle"></svg><div class="tip" id="tip" hidden></div></div>
+  <div class="chartbox" id="chartbox"><svg id="chart" role="img" aria-labelledby="ctitle" aria-describedby="bench-explainer"></svg><div class="tip" id="tip" hidden></div></div>
   <p class="note" id="cnote"></p>
 </section>
 
@@ -289,10 +291,22 @@ const BENCH = {
   omni:{name:"AA-Omniscience",task:"Fact reliability",unit:"",src:"aa"},
   hle:{name:"Humanity's Last Exam",task:"Reasoning",unit:"%",src:"aa"},
   osworld:{name:"OSWorld 2.1",task:"Computer use",unit:"%",src:"vendor"},
-  v_gdpval:{name:"GDPval-AA (Anthropic chart)",task:"Knowledge work",unit:" Elo",src:"vendor",key:"gdpval"},
+  v_gdpval:{name:"GDPval-AA (Anthropic chart)",task:"Knowledge work",unit:" Elo",src:"vendor",key:"gdpval",explainer:"gdp"},
   v_hle:{name:"HLE (Anthropic chart)",task:"Reasoning",unit:"%",src:"vendor",key:"hle"},
-  v_terminal:{name:"Terminal-Bench (Anthropic chart)",task:"Agentic coding",unit:"%",src:"vendor",key:"terminal"},
+  v_terminal:{name:"Terminal-Bench (Anthropic chart)",task:"Agentic coding",unit:"%",src:"vendor",key:"terminal",explainer:"tb"},
   v_ale:{name:"Agents' Last Exam (OpenAI chart, third-party copy)",task:"Agentic tasks",unit:"%",src:"vendor",key:"ale"}
+
+};
+const BENCH_EXPLAINERS = {
+  index: ["A weighted score across several Artificial Analysis tests, including professional work, coding, science, and general knowledge.", "Shortlist a general-purpose model for a team that writes briefs, analyzes files, and occasionally codes."],
+  time: ["Estimated API time for a typical Intelligence Index task, based on model speed and token usage. Lower is faster.", "Compare how long similarly capable models might take on a batch of internal research summaries."],
+  tb: ["Tests whether an agent can complete hands-on work in a terminal and leave the expected result.", "For vibe coding, ask an agent to add a feature to a small app and run its tests."],
+  ab: ["Tests whether an agent can use business app tools in sequence to finish a workflow.", "Reconcile entries from a spreadsheet with a task tracker and flag discrepancies."],
+  gdp: ["Compares finished professional deliverables from realistic work assignments. Higher Elo means better performance in head-to-head comparisons.", "Turn source documents into a decision memo and a supporting spreadsheet."],
+  omni: ["Tests factual recall and penalizes wrong answers, rewarding a model that declines to guess when it is unsure.", "Choose a model for a first-pass factual FAQ, then verify its claims against official sources."],
+  hle: ["Tests expert-level questions across many academic subjects.", "Choose a model to help reason through an unfamiliar graduate-level problem."],
+  osworld: ["Tests whether an agent can use desktop and web apps to complete multi-step tasks.", "Move data between a web portal and a spreadsheet while checking the result."],
+  ale: ["Tests long, realistic digital work projects with verifiable outcomes.", "Build a working dashboard from a dataset and a written specification."]
 };
 const VENDORS=["Anthropic","OpenAI","Google","xAI","Local"];
 const DEFAULT_VENDORS=VENDORS.filter(v=>v!=="xAI");
@@ -502,6 +516,8 @@ function draw(){
   const single=st.vendors.size===1;
   const missing=b.src==="aa"?DATA.aa.filter(p=>st.vendors.has(p.vendor)&&p[st.bench]==null):[];
   $("ctitle").textContent=`${b.task}: ${b.name}`;
+  const [measure, example] = BENCH_EXPLAINERS[b.explainer || b.key || st.bench];
+  $("bench-explainer").textContent = `${measure} Example: ${example}`;
   $("cmeta").textContent=b.src==="aa"?"Artificial Analysis \u00b7 "+(b.lower?"minutes per Index task, lower is better":"cost per Index task"):"Vendor chart, read from image \u00b7 cost per attempt";
   const svg=$("chart");svg.innerHTML="";const W=Math.max(240,$("chartbox").clientWidth),H=Math.round(Math.min(520,Math.max(320,W*0.55)));
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
@@ -624,7 +640,8 @@ function draw(){
   if(ghosts.length)lg.insertAdjacentHTML("beforeend",`<span><i class="sw" style="background:${css('--grid')};border:1px solid ${css('--ink-3')}"></i>Other vendors (filtered out)</span>`);
   if(!single&&hollow.size)lg.insertAdjacentHTML("beforeend",`<span>hollow marker = ${[...hollow].map(esc).join(", ")}</span>`);
   lg.insertAdjacentHTML("beforeend",`<span>&#9670; flagship &middot; &#9679; mid &middot; &#9650; small</span><span>&#9711; ring = Recommended &middot; dashed ring = Mid-value &middot; &#9633; square = Budget choice</span>${p3.size?`<span><i class="sw" style="background:${css('--accent')};border-radius:50%"></i>3-axis Pareto (quality, cost, speed)</span>`:""}${st.fline?`<span>- - ${b.lower?"fastest":"best score"} staircase</span>`:""}<span><i class="sw" style="background:${css(VCOL.Local)}"></i>large dot = local model</span>`);
-  $("cnote").textContent=pickCaption(task)+(b.src==="vendor"?" Vendor charts are read from images, so values are approximate.":"")+(b.src==="vendor"&&DATA.vendor_charts[b.key].source_note?" "+DATA.vendor_charts[b.key].source_note:"")+(!all.length?` None of the selected vendors has a scored point on this test. Gray markers show the others.`:"")+(hiddenBySpeed?` Hidden by speed cap (<=${st.maxTime}m): ${hiddenBySpeed} setting(s).`:"")+(hiddenByScope?` Hidden by ${st.scope} filter: ${hiddenByScope} beaten setting(s).`:"")+(missing.length?` Not plotted: ${[...new Set(missing.map(p=>p.model))].join(", ")} has no published ${b.name} score.`:"")+(nocost.length?` Not plotted, no published cost: ${nocost.map(p=>p.model+" "+p.effort+" ("+p.score+b.unit+")").join(", ")}.`:"");
+  const benchmarkContext = st.bench === "omni" ? omniscienceContext(shownAll) : "";
+  $("cnote").textContent=[pickCaption(task), benchmarkContext].filter(Boolean).join(" ")+(b.src==="vendor"?" Vendor charts are read from images, so values are approximate.":"")+(b.src==="vendor"&&DATA.vendor_charts[b.key||st.bench].source_note?" "+DATA.vendor_charts[b.key||st.bench].source_note:"")+(!all.length?` None of the selected vendors has a scored point on this test. Gray markers show the others.`:"")+(hiddenBySpeed?` Hidden by speed cap (<=${st.maxTime}m): ${hiddenBySpeed} setting(s).`:"")+(hiddenByScope?` Hidden by ${st.scope} filter: ${hiddenByScope} beaten setting(s).`:"")+(missing.length?` Not plotted: ${[...new Set(missing.map(p=>p.model))].join(", ")} has no published ${b.name} score.`:"")+(nocost.length?` Not plotted, no published cost: ${nocost.map(p=>p.model+" "+p.effort+" ("+p.score+b.unit+")").join(", ")}.`:"");
   table();spots();
 }
 function fctl(){
@@ -640,10 +657,21 @@ function fctl(){
     b.onclick=()=>{st.maxTime=val;document.querySelectorAll("#speedctl [data-max-time]").forEach(x=>x.setAttribute("aria-pressed",x===b));save();draw()};
   });
 }
+function omniscienceContext(points){
+  const openAI = points.filter(p => p.vendor === "OpenAI");
+  const solLow = openAI.find(p => p.model === "GPT-6.2 Sol" && p.effort === "low");
+  const priorSolLow = openAI.find(p => p.model === "GPT-6.1 Sol" && p.effort === "low");
+  const astraMax = openAI.find(p => p.model === "GPT-6.2 Astra" && p.effort === "max");
+  const describe = p => `${p.model} ${p.effort} scored ${Number(p.score.toFixed(1))} at ${fmt$(p.cost)}`;
+  const sentences = [];
+  if (solLow && priorSolLow) sentences.push(`On this chart, ${describe(solLow)} versus ${describe(priorSolLow)}.`);
+  if (astraMax) sentences.push(`${describe(astraMax)}.`);
+  return sentences.join(" ");
+}
 function pickCaption(task){
   if(!task)return "";const rows=VENDORS.filter(v=>st.vendors.has(v)).map(v=>[v,task.vendors[v]&&task.vendors[v].chart,task.vendors[v]]).filter(([v,c])=>c);
   if(!rows.length)return "";
-  return `${task.task} picks, from the task rows below. `+rows.map(([v,c,x])=>`${v}: Recommended ${c.recommended}`+(x.mid?`, Mid-value ${x.mid}`:"")+(x.budget?`, Budget choice ${x.budget}`:"")+".").join(" ");
+  return `Task guidance for ${task.task.toLowerCase()}. `+rows.map(([v,c,x])=>`${v}: Recommended ${c.recommended}`+(x.mid?`, Mid-value ${x.mid}`:"")+(x.budget?`, Budget choice ${x.budget}`:"")+".").join(" ");
 }
 function table(){
   const rows=DATA.aa.filter(p=>st.vendors.has(p.vendor));const ks=["index","time","tb","ab","gdp","omni","hle","sci"];
