@@ -378,7 +378,7 @@ const Promotions=(()=>{
 
 // Shared effort ladder, built into both standalone pages.
 const Ladder=(()=>{
-  const order=['none','reasoning','low','medium','high','xhigh','max','ultra'];
+  const order=['reasoning','low','medium','high','xhigh','max','ultra','none'];
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const money=c=>c==null?'cost not published':c===0?'$0':'$'+c.toFixed(c<.01?4:2);
   const tip=document.createElement('div');tip.id='effort-ladder';tip.className='effort-ladder';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.append(tip);
@@ -395,7 +395,12 @@ const Ladder=(()=>{
     if(pinned&&!pin)return;
     if(owner&&owner!==el)owner.removeAttribute('aria-describedby');owner=el;pinned=pin;current={p,ctx};el.setAttribute('aria-describedby',tip.id);
     const rr=rows(p,ctx),costs=rr.filter(q=>q.cost!=null&&q.cost>=0).map(q=>q.cost),base=costs.length?Math.min(...costs):null;
-    tip.innerHTML=`<b>${esc(p.model)}</b><div>${esc(ctx.name)}${ctx.src==='vendor'?' · approximate vendor chart':''}</div><table><thead><tr><th>Effort</th><th>Cost/task</th><th>Score</th><th>Multiple</th></tr></thead><tbody>${rr.map(q=>`<tr data-effort="${esc(q.effort)}"${q.effort===p.effort?' class="current" aria-current="true"':''}><td>${esc(q.effort)}</td><td>${money(q.cost)}</td><td>${q.score==null?'not published':esc(q.score)+esc(ctx.unit||'')}</td><td>${q.cost==null||base==null?'—':base===0?(q.cost===0?'1×':'—'):(q.cost/base).toFixed(2)+'×'}</td></tr>`).join('')}</tbody></table><small>Relative to the cheapest published effort. ${esc(rr.find(q=>q.promotion_id)?.cost_status||"")} Escape or tap elsewhere to close.</small>`;
+    const costNote=ctx.src!=='vendor'
+      ?(ctx.key==='tb'
+        ?'Score is Terminal-Bench. Cost/task is the Artificial Analysis Intelligence Index average.'
+        :'Cost/task is the Artificial Analysis Intelligence Index average.')
+      :'';
+    tip.innerHTML=`<b>${esc(p.model)}</b><div>${esc(ctx.name)}${ctx.src==='vendor'?' · approximate vendor chart':''}</div><table><thead><tr><th>Effort</th><th>Cost/task</th><th>Score</th><th>Multiple</th></tr></thead><tbody>${rr.map(q=>`<tr data-effort="${esc(q.effort)}"${q.effort===p.effort?' class="current" aria-current="true"':''}><td>${q.effort==='none'?'Non-reasoning':esc(q.effort)}</td><td>${money(q.cost)}</td><td>${q.score==null?'not published':esc(q.score)+esc(ctx.unit||'')}</td><td>${q.cost==null||base==null?'—':base===0?(q.cost===0?'1×':'—'):(q.cost/base).toFixed(2)+'×'}</td></tr>`).join('')}</tbody></table><small>Relative to the cheapest published effort. ${esc(rr.find(q=>q.promotion_id)?.cost_status||"")}${costNote?' '+costNote:''} Escape or tap elsewhere to close.</small>`;
     tip.hidden=false;const r=anchor||el.getBoundingClientRect();const w=tip.offsetWidth,h=tip.offsetHeight;
     tip.style.left=Math.max(16,Math.min(innerWidth-w-16,r.left))+'px';
     tip.style.top=Math.max(8,Math.min(innerHeight-h-8,r.bottom+8))+'px';
