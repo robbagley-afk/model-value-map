@@ -566,9 +566,32 @@ function draw(){
         pt.setAttribute("aria-label",pt.getAttribute("aria-label")+", 3-axis Pareto optimal (quality, cost, speed)");
       }
       Ladder.bind(pt,p,ladderContext());
-      const el=p.effort==="medium"?"med":p.effort;
-      if(!narrow&&ps.length>1&&p.effort!=="none"&&free(x-el.length*3.2,y-21,el.length*6.4,12)){
-        const label=add("text",{x:x,y:y-11,"text-anchor":"middle",class:"ptl"},el);label.style.pointerEvents="auto";Ladder.bind(label,p,ladderContext());
+      if (!narrow && ps.length > 1 && p.effort !== "none") {
+        const shortModel = mo === "GPT-6 Luna" ? "Luna" : mo;
+        const effort = p.effort === "medium" ? "med" : p.effort;
+        const nearAnotherLow = p.effort === "medium" && shownAll.some(q =>
+          q.model !== mo && q.effort === "low" && q.cost > 0 &&
+          Math.abs(X(q.cost) - x) < 20 && Math.abs(Y(q.score) - y) < 20
+        );
+        const qualified = p.effort === "low" || nearAnotherLow;
+        const text = qualified ? shortModel + " " + effort : effort;
+        const width = text.length * 6.4;
+        const positions = qualified ? [[0, -11], [0, 23], [-width / 2 - 13, -2], [width / 2 + 13, -2]] : [[0, -11]];
+        for (const [dx, dy] of positions) {
+          const labelX = x + dx, labelY = y + dy;
+          if (labelX - width / 2 < m.l || labelX + width / 2 > W - 3 ||
+              labelY - 10 < 0 || labelY > H - m.b + 13 ||
+              !free(labelX - width / 2, labelY - 10, width, 12)) continue;
+          if (dx || dy > 0) {
+            const lineX = dx ? labelX - Math.sign(dx) * width / 2 : x;
+            const lineY = dy > 0 ? labelY - 12 : labelY - 4;
+            add("line", {x1:x, y1:y, x2:lineX, y2:lineY, stroke:col, opacity:0.65, "pointer-events":"none"});
+          }
+          const label = add("text", {x:labelX, y:labelY, "text-anchor":"middle", class:"ptl"}, text);
+          label.style.pointerEvents = "auto";
+          Ladder.bind(label, p, ladderContext());
+          break;
+        }
       }
       const show=()=>Ladder.show(pt,p,ladderContext(),{left:svg.getBoundingClientRect().left+x*svg.getBoundingClientRect().width/W,bottom:svg.getBoundingClientRect().top+y*svg.getBoundingClientRect().width/W});
       tipPts.push({x,y,show,pt,p});
