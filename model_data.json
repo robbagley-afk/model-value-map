@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-06",
   "notes": "aa = Artificial Analysis, independent. cost = AA cost per Intelligence Index task (USD), AA Intelligence Index v5.0.2 basket. Benchmarks: index (AA Intelligence Index v5.0.2), tb (Terminal-Bench 4.1 %), ab (AutomationBench-AA %), gdp (GDPval-AA v2.1  Elo; AA v4.3.2, retired), omni (AA-Omniscience v1.1, higher = fewer hallucinations), sci (SciCode %; AA v4.3.2, retired), hle (Humanity's Last Exam no tools %; AA v4.3.2, retired). Retired benchmarks are frozen at their v4.3.2 values and charted with legacy_cost (the v4.3.2 cost per task). legacy_v4_3_2 keeps each row's prior values. null = not published. vendor = vendor-run charts read from images, approximate, cost per attempt on that benchmark. Prior v5.0.1 metrics and dates are retained in legacy_v5_0_1. Promotion task costs use verified uniform token-price ratios and unchanged-token estimates at expiry.",
   "aa": [
     {
@@ -3038,6 +3038,72 @@
       "source_record_id": "0d3c777f-6817-42d7-9bb9-223314bc5a57",
       "gdp_pdf": 23.2,
       "hle_diamond": 14.5
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemini 4 Carbon",
+      "effort": "high",
+      "index": 60.126749,
+      "tb": 66.161616,
+      "ab": 77.816606,
+      "omni": 53.5,
+      "frontiercode": 40.560606,
+      "gdppdf": 28.4,
+      "hlediamond": 69.1,
+      "cost": 7.755546,
+      "time": 36.883838,
+      "src": "https://artificialanalysis.ai/models/gemini-4-carbon",
+      "checked": "2026-12-06",
+      "aa_version": "v5.0.2",
+      "frozen_since": "2026-12-06",
+      "gdp": null,
+      "sci": null,
+      "hle": null,
+      "reported_pricing_basis": "AA v5.0.2 reported API cost per Intelligence Index task."
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemini 4 Carbon",
+      "effort": "medium",
+      "index": 58.359793,
+      "tb": 61.616162,
+      "ab": 77.595853,
+      "omni": 46.766667,
+      "frontiercode": 39.452323,
+      "gdppdf": 29.6,
+      "hlediamond": 67.4,
+      "cost": 6.585777,
+      "time": 29.362944,
+      "src": "https://artificialanalysis.ai/models/gemini-4-carbon",
+      "checked": "2026-12-06",
+      "aa_version": "v5.0.2",
+      "frozen_since": "2026-12-06",
+      "gdp": null,
+      "sci": null,
+      "hle": null,
+      "reported_pricing_basis": "AA v5.0.2 reported API cost per Intelligence Index task."
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemini 4 Carbon",
+      "effort": "low",
+      "index": 54.170106,
+      "tb": 62.121212,
+      "ab": 63.459406,
+      "omni": 39.2,
+      "frontiercode": 29.61899,
+      "gdppdf": 28.6,
+      "hlediamond": 61.9,
+      "cost": 7.186577,
+      "time": 26.764883,
+      "src": "https://artificialanalysis.ai/models/gemini-4-carbon",
+      "checked": "2026-12-06",
+      "aa_version": "v5.0.2",
+      "frozen_since": "2026-12-06",
+      "gdp": null,
+      "sci": null,
+      "hle": null,
+      "reported_pricing_basis": "AA v5.0.2 reported API cost per Intelligence Index task."
     }
   ],
   "vendor_charts": {
@@ -3566,8 +3632,8 @@
     "checked": "2026-10-15"
   },
   "review": {
-    "checked": "2026-11-28",
-    "verified_points": 73,
+    "checked": "2026-12-06",
+    "verified_points": 76,
     "pending_points": [
       "Google|Gemini 3.8 Flash|low",
       "xAI|Grok 4.6|low",
@@ -3576,7 +3642,7 @@
       "Local|Gemma 4 26B-A4B|reasoning",
       "Local|Qwen3 14B|none"
     ],
-    "note": "Seventeen direct Artificial Analysis releases provide 73 comparable v5.0.2 points, including two non-reasoning settings. Four cloud settings and both local rows keep their historical results and checked dates. GDPval, SciCode and no-tools HLE retain their historical costs."
+    "note": "The December 6 review added three exact model effort settings on AA v5.0.2. Existing benchmark snapshots and checked dates are retained. Four cloud settings and both local rows retain historical evidence. GDPval, SciCode and no-tools HLE retain their historical cost basis."
   },
   "promotions": [
     {
@@ -3635,8 +3701,8 @@
   "overall_value_leader": {
     "model": "GPT-6.2 Sol",
     "effort": "medium",
-    "reviewed": "2026-11-28",
-    "basis": "AA v5.0.2 Sol Medium scores 52.43 at $0.4061 per API task. High gains 2.41 points for 1.39× cost, about 5.11 per doubling within the close-call band. Medium is 4.02 versus 6.08 minutes per same AA Index task and scores 70.28% versus 69.85% on AutomationBench. This general recommendation is for ordinary branching tool work. Check task-specific guidance and actual plan access.",
+    "reviewed": "2026-12-06",
+    "basis": "AA v5.0.2 Sol Medium scores 52.43 at $0.4061 per API task. High gains 2.41 points at 1.39× cost, near the upgrade boundary, and scores 69.85% versus Medium's 70.28% on AutomationBench. Medium takes 4.02 versus 6.08 minutes on the same Index tasks. Check plan and task-specific access.",
     "source": "https://artificialanalysis.ai/models/gpt-6-2-sol",
     "task_id": "judgment"
   },
@@ -3744,16 +3810,17 @@
       "id": "anthropic-monthly-api-credits",
       "vendor": "Anthropic",
       "name": "Monthly Claude Platform API credits",
-      "checked": "2026-10-27",
-      "source": "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-and-team-plans",
+      "checked": "2026-12-06",
+      "source": "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans",
       "amounts_usd": {
         "Max 5x": 100,
         "Max 20x": 200,
         "Team Standard seat": 20,
-        "Team Premium seat": 100
+        "Team Premium seat": 100,
+        "Ultra": 200
       },
       "team_pool_cap_usd": 500,
-      "eligibility": "Eligible Max/Team plan active for seven days; subscriber or Team Owner links one Console organization. Free/Pro/Enterprise excluded.",
+      "eligibility": "Eligible Max, Ultra or Team plan active for seven days. The subscriber or Team Owner must link one Console organization. Free, Pro and Enterprise plans are excluded.",
       "expiry": "Unused credits expire each billing cycle; no rollover. Recurring benefit has no published global end date.",
       "scope": "Claude Platform API billing credits. They do not lower token rates or change ChatGPT/Claude subscription allowances, chart costs, or interactive Claude Code/Cowork limits."
     }
@@ -3889,6 +3956,22 @@
       "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
       "independent": false,
       "availability": "Gemini API paid tier, Gemini app Pro/Ultra and Antigravity Pro/Ultra; verify account surface."
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemini 4 Live and Live Translate",
+      "checked": "2026-12-06",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "independent": false,
+      "availability": "Audio and translation rollout in the Gemini app and AI Studio, with Translate/Meet rollout for Live Translate. Placement awaits comparable evaluation."
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemini 4 Carbon",
+      "checked": "2026-12-06",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+      "independent": false,
+      "availability": "Paid Gemini API, eligible Ultra surfaces, and Gemini for business; verify the chosen surface."
     }
   ],
   "aa_current_version_withheld": {

@@ -1,6 +1,6 @@
 # Model and Effort Guidance for ChatGPT and Codex
-Updated: 2026-11-30. Source: https://robbagley-afk.github.io/model-value-map/guidance-openai.md
-Revision: b131c11b3d4abf294a921c17f298fe69e7a463c3d83f3fb2d742f12567c7b4b1
+Updated: 2026-12-06. Source: https://robbagley-afk.github.io/model-value-map/guidance-openai.md
+Revision: dcda928a67499442a8756474e799d8449b1c221d0458a5a71e0fa04257cbe38a
 
 ## How to use
 Use for ChatGPT, ChatGPT Edu and Codex. Recommend the listed pick first. Move to the upgrade only when the pick fails a check. Refresh installed instructions when Revision changes, even on the same date.
@@ -11,7 +11,7 @@ Filter to settings available on your plan and able to use the required tools. Se
 Underlying benchmark methodology: https://artificialanalysis.ai/methodology.
 
 ## Overall general purpose recommendation
-GPT-6.2 Sol at medium effort. AA v5.0.2 Sol Medium scores 52.43 at $0.4061 per API task. High gains 2.41 points for 1.39× cost, about 5.11 per doubling within the close-call band. Medium is 4.02 versus 6.08 minutes per same AA Index task and scores 70.28% versus 69.85% on AutomationBench. This general recommendation is for ordinary branching tool work. Check task-specific guidance and actual plan access.
+GPT-6.2 Sol at medium effort. AA v5.0.2 Sol Medium scores 52.43 at $0.4061 per API task. High gains 2.41 points at 1.39× cost, near the upgrade boundary, and scores 69.85% versus Medium's 70.28% on AutomationBench. Medium takes 4.02 versus 6.08 minutes on the same Index tasks. Check plan and task-specific access.
 
 ## When to use GPT-6.1 Terra
 Every number below is already sourced in this guide's task rows and news. API task costs do not measure subscription usage. Terra is available in Work, Codex and the API only, not in ChatGPT Chat.
@@ -25,7 +25,7 @@ Source: https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-medium-vs
 ## Codex (OpenAI) - for Codex and ChatGPT
 - **Mechanical text work** (Fixed supplied-input classification, parsing and reformatting with code checks): GPT-6 Luna low ($0.01, 10) Narrow supplied-input transformations only, with schema/content checks; tool workflows use the relay row.. Benchmark: Artificial Analysis Intelligence Index 5.0.2 [benchmark]. Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established..
 - **Scripted relays and tool workflows** (Branching connector runs, fixed-step handoffs and queue imports): GPT-6.2 Sol medium ($0.4061, 70.28% AutomationBench). Work/Codex/API availability, with paid plan and account access checked before use.. Benchmark: AutomationBench-AA (no version reported) [AA v5.0.2 suite]. Upgrade: Upgrade only after a failed workload check. API task cost does not measure subscription usage..
-- **Documents from supplied facts** (Drafts, summaries, slides and reports from supplied facts): GPT-6 Luna max ($0.07, 1445  Elo). Benchmark: GDPval-AA 2.1 [legacy AA v4.3.2]. Upgrade: Sol max GDPval 1608/$0.72 adds163  Elo over Luna max1445/$0.07 for10.29x cost:48.5  Elo per doubling, below75. Upgrade only for a failed workload check, not on this value rule..
+- **Documents from supplied facts** (Drafts, summaries, slides and reports from supplied facts): GPT-6 Luna high ($0.03, 1352 Elo). Benchmark: GDPval-AA 2.1 [legacy AA v4.3.2]. Upgrade: Luna max gives 1445 Elo at $0.07, about 76 Elo per cost doubling on the historical GDPval workload. Use max after a failed document check or when quality warrants the close-call premium..
 - **People, messages, money, records** (Names, messages, payments and records checked against sources): GPT-6.1 Sol low ($0.16, 38). Benchmark: AA-Omniscience 1.1 [benchmark]. Upgrade: Use a higher effort only after a failed task check; no universal retry or subscription saving is established..
 - **Computer use and browser work** (Clicking through web apps, forms and portals with checked entries): GPT-6.1 Terra low ($0.07, 56.25% AutomationBench) in Work/Codex/API, or GPT-6.2 Sol low ($0.18, 63.23% AutomationBench) where Terra is unavailable. OSWorld is unmeasured for Terra and Sol, and both beat historical GPT-6 Luna max ($0.15 AA / $0.22 OSWorld 49%) on AA v5.0.2.. Benchmark: AutomationBench-AA (no version reported) [proxy for browser use]. Upgrade: GPT-6.2 Sol medium ($0.41, 70.28% AutomationBench) or GPT-6.1 Sol low ($0.16, +38 Omniscience) for consequential live edits. No claim of must-succeed browser reliability..
 - **Agentic coding** (Multi-file changes, debugging and repository work): GPT-6.2 Sol high ($0.5636, 58.08% Terminal-Bench 4.1). Verify Work, Codex, or API access.. Benchmark: Terminal-Bench 4.1 [benchmark]. Upgrade: Astra or higher effort requires task-specific evidence after failed coding checks..

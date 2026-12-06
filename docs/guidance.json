@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30",
- "revision": "8af57e73b89bf2584a465075994a54dce5be859ac3778ea32840b1938acb0fbe",
+ "updated": "2026-12-06",
+ "revision": "8bf123392f85b7a826092221d45f2877db8131116fb8b578b83c254957950e7d",
  "news": [
   {
    "id": "terra-release",
@@ -90,8 +90,8 @@
   }
  ],
  "review": {
-  "checked": "2026-11-28",
-  "verified_points": 73,
+  "checked": "2026-12-06",
+  "verified_points": 76,
   "pending_points": [
    "Google|Gemini 3.8 Flash|low",
    "xAI|Grok 4.6|low",
@@ -100,13 +100,13 @@
    "Local|Gemma 4 26B-A4B|reasoning",
    "Local|Qwen3 14B|none"
   ],
-  "note": "Seventeen direct Artificial Analysis releases provide 73 comparable v5.0.2 points, including two non-reasoning settings. Four cloud settings and both local rows keep their historical results and checked dates. GDPval, SciCode and no-tools HLE retain their historical costs."
+  "note": "The December 6 review added three exact model effort settings on AA v5.0.2. Existing benchmark snapshots and checked dates are retained. Four cloud settings and both local rows retain historical evidence. GDPval, SciCode and no-tools HLE retain their historical cost basis."
  },
  "overall_value_leader": {
   "model": "GPT-6.2 Sol",
   "effort": "medium",
-  "reviewed": "2026-11-28",
-  "basis": "AA v5.0.2 Sol Medium scores 52.43 at $0.4061 per API task. High gains 2.41 points for 1.39\u00d7 cost, about 5.11 per doubling within the close-call band. Medium is 4.02 versus 6.08 minutes per same AA Index task and scores 70.28% versus 69.85% on AutomationBench. This general recommendation is for ordinary branching tool work. Check task-specific guidance and actual plan access.",
+  "reviewed": "2026-12-06",
+  "basis": "AA v5.0.2 Sol Medium scores 52.43 at $0.4061 per API task. High gains 2.41 points at 1.39\u00d7 cost, near the upgrade boundary, and scores 69.85% versus Medium's 70.28% on AutomationBench. Medium takes 4.02 versus 6.08 minutes on the same Index tasks. Check plan and task-specific access.",
   "source": "https://artificialanalysis.ai/models/gpt-6-2-sol",
   "task_id": "judgment"
  },
@@ -187,16 +187,17 @@
    "id": "anthropic-monthly-api-credits",
    "vendor": "Anthropic",
    "name": "Monthly Claude Platform API credits",
-   "checked": "2026-10-27",
-   "source": "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-and-team-plans",
+   "checked": "2026-12-06",
+   "source": "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans",
    "amounts_usd": {
     "Max 5x": 100,
     "Max 20x": 200,
     "Team Standard seat": 20,
-    "Team Premium seat": 100
+    "Team Premium seat": 100,
+    "Ultra": 200
    },
    "team_pool_cap_usd": 500,
-   "eligibility": "Eligible Max/Team plan active for seven days; subscriber or Team Owner links one Console organization. Free/Pro/Enterprise excluded.",
+   "eligibility": "Eligible Max, Ultra or Team plan active for seven days. The subscriber or Team Owner must link one Console organization. Free, Pro and Enterprise plans are excluded.",
    "expiry": "Unused credits expire each billing cycle; no rollover. Recurring benefit has no published global end date.",
    "scope": "Claude Platform API billing credits. They do not lower token rates or change ChatGPT/Claude subscription allowances, chart costs, or interactive Claude Code/Cowork limits."
   }
@@ -332,6 +333,22 @@
    "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
    "independent": false,
    "availability": "Gemini API paid tier, Gemini app Pro/Ultra and Antigravity Pro/Ultra; verify account surface."
+  },
+  {
+   "vendor": "Google",
+   "model": "Gemini 4 Live and Live Translate",
+   "checked": "2026-12-06",
+   "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+   "independent": false,
+   "availability": "Audio and translation rollout in the Gemini app and AI Studio, with Translate/Meet rollout for Live Translate. Placement awaits comparable evaluation."
+  },
+  {
+   "vendor": "Google",
+   "model": "Gemini 4 Carbon",
+   "checked": "2026-12-06",
+   "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+   "independent": false,
+   "availability": "Paid Gemini API, eligible Ultra surfaces, and Gemini for business; verify the chosen surface."
   }
  ],
  "source": "https://robbagley-afk.github.io/model-value-map/",
@@ -354,7 +371,8 @@
     "upgrade": "Use a higher effort only after a failed task check; no universal retry or subscription saving is established.",
     "exception": "For supplied-input transforms with deterministic schema and content checks, start with Haiku 5.5 low. Medium rises from 18.62 to 24.60 on the general index for 2.10\u00d7 the API cost ($0.044 to $0.092). That benchmark does not establish fewer failures on this narrower workload. Try Medium after a failed check or when the input stops fitting a fixed transform.",
     "callouts": [
-     "Rule exception: For supplied-input transforms with deterministic schema and content checks, start with Haiku 5.5 low. Medium rises from 18.62 to 24.60 on the general index for 2.10\u00d7 the API cost ($0.044 to $0.092). That benchmark does not establish fewer failures on this narrower workload. Try Medium after a failed check or when the input stops fitting a fixed transform."
+     "Rule exception: For supplied-input transforms with deterministic schema and content checks, start with Haiku 5.5 low. Medium rises from 18.62 to 24.60 on the general index for 2.10\u00d7 the API cost ($0.044 to $0.092). That benchmark does not establish fewer failures on this narrower workload. Try Medium after a failed check or when the input stops fitting a fixed transform.",
+     "New model not yet placed: Fable 5.1 xhigh ($10.85, 50.040822) is tracked but not yet reviewed for this row."
     ]
    },
    {
@@ -368,6 +386,7 @@
     "upgrade": "Upgrade only after a failed workload check.",
     "budget": "Sonnet 5.5 high ($1.64, 59.42923026%)",
     "callouts": [
+     "New model not yet placed: Fable 5.1 max ($12.99, 59.37591716%) is tracked but not yet reviewed for this row.",
      "Cheaper elsewhere: OpenAI GPT-6.2 Sol medium scores 70.28139747% vs 67.99749207% at $0.41 per task, 13% of the cost. API cost, not subscription usage."
     ]
    },
@@ -380,7 +399,10 @@
      "basis": "legacy AA v4.3.2"
     },
     "upgrade": "Use a higher effort only after a failed task check; no universal retry or subscription saving is established.",
-    "budget": "Haiku 5.5 xhigh ($0.12, 1521)"
+    "budget": "Haiku 5.5 xhigh ($0.12, 1521)",
+    "callouts": [
+     "New model not yet placed: Fable 5.1 max ($7.63, 1764) is tracked but not yet reviewed for this row."
+    ]
    },
    {
     "task": "People, messages, money, records",
@@ -391,7 +413,10 @@
      "basis": "benchmark"
     },
     "upgrade": "Verify consequential claims against primary sources.",
-    "budget": "Opus 5.5 low ($0.98, 39.033333)"
+    "budget": "Opus 5.5 low ($0.98, 39.033333)",
+    "callouts": [
+     "New model not yet placed: Fable 5.1 max ($12.99, 46.266667) is tracked but not yet reviewed for this row."
+    ]
    },
    {
     "task": "Computer use and browser work",
@@ -407,17 +432,18 @@
    },
    {
     "task": "Agentic coding",
-    "pick": "Opus 5.5 high ($3.46, 56.06% Terminal-Bench 4.1).",
+    "pick": "Sonnet 5.5 max ($10.02, 65.15% Terminal-Bench 4.1) for broad multi-file work when the higher measured coding score matters.",
     "benchmark": {
      "name": "Terminal-Bench",
      "version": "4.1",
      "basis": "benchmark"
     },
-    "upgrade": "Use a higher effort only after a failed task check; no universal retry or subscription saving is established. Reviewed: Fable 5.1 xhigh costs more and scores lower than Opus 5.5 high.",
-    "budget": "Sonnet 5.5 high ($1.64, 43.93939394%)",
+    "upgrade": "Opus 5.5 high gives 56.06% at $3.46. Sonnet max adds 9.09 points for 2.89\u00d7 the API cost, 5.93 per doubling. For a narrow bug with acceptance tests, start with the small-fix recommendation.",
+    "budget": "Opus 5.5 xhigh ($6.05, 59.5959596%)",
     "callouts": [
-     "Smaller model beats larger: Haiku 5.5 max ($0.41, 33.33333333%) scores at least as well as Opus 5.5 low ($0.98, 31.31313131%).",
-     "Cheaper elsewhere: OpenAI GPT-6.2 Sol high scores 58.08080808% vs 56.06060606% at $0.56 per task, 16% of the cost. API cost, not subscription usage."
+     "Reviewed: Fable 5.1 xhigh ($10.85, 55.55555556%). Keep chart evidence. Fable 5.1 XHigh scores 55.56 at $10.85 on Terminal-Bench 4.1. Opus 5.5 High has a higher score at $3.46 and Sonnet Max reaches 65.15 at $10.02.",
+     "Smaller model beats larger: Haiku 5.5 high ($0.16, 22.72727273%) scores at least as well as Sonnet 5.5 low ($0.51, 20.2020202%).",
+     "Cheaper elsewhere: OpenAI GPT-6.2 Astra xhigh scores 66.16161616% vs 65.15151515% at $2.52 per task, 25% of the cost. API cost, not subscription usage."
     ]
    },
    {
@@ -428,9 +454,12 @@
      "version": "4.1",
      "basis": "benchmark"
     },
-    "upgrade": "Use a higher effort only after a failed task check; no universal retry or subscription saving is established. Reviewed: Fable 5.1 xhigh costs more and scores lower than Opus 5.5 high.",
+    "upgrade": "Escalate to Sonnet 5.5 max when the change expands or the acceptance checks fail.",
     "budget": "Sonnet 5.5 high ($1.64, 43.93939394%)",
+    "exception": "Sonnet 5.5 max adds 9.09 Terminal-Bench 4.1 points over Opus 5.5 high ($10.02 versus $3.46, 5.93 points per doubling). Keep Opus high for small, reproducible fixes verified by acceptance tests. Use Sonnet max for broader changes or after a failed check.",
     "callouts": [
+     "Rule exception: Sonnet 5.5 max adds 9.09 Terminal-Bench 4.1 points over Opus 5.5 high ($10.02 versus $3.46, 5.93 points per doubling). Keep Opus high for small, reproducible fixes verified by acceptance tests. Use Sonnet max for broader changes or after a failed check.",
+     "New model not yet placed: Fable 5.1 xhigh ($10.85, 55.55555556%) is tracked but not yet reviewed for this row.",
      "Smaller model beats larger: Haiku 5.5 max ($0.41, 33.33333333%) scores at least as well as Opus 5.5 low ($0.98, 31.31313131%).",
      "Cheaper elsewhere: OpenAI GPT-6.2 Sol high scores 58.08080808% vs 56.06060606% at $0.56 per task, 16% of the cost. API cost, not subscription usage."
     ]
@@ -445,20 +474,24 @@
     },
     "upgrade": "Use a higher effort only after a failed task check; no universal retry or subscription saving is established.",
     "mid": "Haiku 5.5 high ($0.08, 37%)",
-    "budget": "Haiku 5.5 low ($0.02, 27%)"
+    "budget": "Haiku 5.5 low ($0.02, 27%)",
+    "callouts": [
+     "New model not yet placed: Fable 5.1 xhigh ($5.98, 59%) is tracked but not yet reviewed for this row."
+    ]
    },
    {
     "task": "General agentic judgment",
-    "pick": "Haiku 5.5 xhigh ($0.25, index 35), for branching SaaS and tool workflows. It scores higher than Sonnet 5.5 medium at 0.32x the cost. Use Opus low for factual recall.",
+    "pick": "Fable 5.2 medium ($3.80, index 56.32) for complex branching judgment. For a straightforward tool relay, use the relay row.",
     "benchmark": {
      "name": "Artificial Analysis Intelligence Index",
      "version": "5.0.2",
      "basis": "benchmark"
     },
-    "upgrade": "Use a higher effort only after a failed task check; no universal retry or subscription saving is established.",
-    "budget": "Haiku 5.5 high ($0.16, 29.975326)",
+    "upgrade": "Fable low scores 53.89 at $3.10. Medium adds 2.43 Index points at 1.23\u00d7 cost. Start with Haiku 5.5 xhigh ($0.25, index 34.59) for bounded, easily checked work.",
+    "budget": "Fable 5.2 low ($3.10, 53.892314)",
     "callouts": [
-     "Cheaper elsewhere: OpenAI GPT-6.1 Sol low scores 34.802924 vs 34.588271 at $0.16 per task, 65% of the cost. API cost, not subscription usage."
+     "New model not yet placed: Fable 5.1 xhigh ($10.85, 50.040822) is tracked but not yet reviewed for this row.",
+     "Cheaper elsewhere: OpenAI GPT-6.2 Sol max scores 57.257621 vs 56.322036 at $1.01 per task, 27% of the cost. API cost, not subscription usage."
     ]
    }
   ],
@@ -472,9 +505,9 @@
      "basis": "benchmark"
     },
     "upgrade": "Use a higher effort only after a failed task check; no universal retry or subscription saving is established.",
-    "exception": "Supplied-input transforms have independent schema and content checks. Luna low costs $0.01 and scores 10 on the general index. Sol low scores 35 at $0.16, or 6.25 points per doubling on that general index. Raise effort when the actual transform fails a check.",
+    "exception": "Use deterministic schema and content checks for supplied-input transforms. Luna Low scores 9.67 at $0.0051. Terra Low scores 29.42 at $0.0713 (5.20 Index points per cost doubling), and Terra Medium clears the Index rule at 5.64 points per doubling. These comparisons measure mixed benchmark work. Use Terra or a relay pick after a failed transform check or when the work requires tools.",
     "callouts": [
-     "Rule exception: Supplied-input transforms have independent schema and content checks. Luna low costs $0.01 and scores 10 on the general index. Sol low scores 35 at $0.16, or 6.25 points per doubling on that general index. Raise effort when the actual transform fails a check.",
+     "Rule exception: Use deterministic schema and content checks for supplied-input transforms. Luna Low scores 9.67 at $0.0051. Terra Low scores 29.42 at $0.0713 (5.20 Index points per cost doubling), and Terra Medium clears the Index rule at 5.64 points per doubling. These comparisons measure mixed benchmark work. Use Terra or a relay pick after a failed transform check or when the work requires tools.",
      "New model not yet placed: GPT-6 Astra max ($6.24, 56.853856) is tracked but not yet reviewed for this row.",
      "New model not yet placed: GPT-6.2 Astra max ($4.00, 62.189304) is tracked but not yet reviewed for this row."
     ]
@@ -496,14 +529,14 @@
    },
    {
     "task": "Documents from supplied facts",
-    "pick": "GPT-6 Luna max ($0.07, 1445  Elo)",
+    "pick": "GPT-6 Luna high ($0.03, 1352 Elo)",
     "benchmark": {
      "name": "GDPval-AA",
      "version": "2.1",
      "basis": "legacy AA v4.3.2"
     },
-    "upgrade": "Sol max GDPval 1608/$0.72 adds163  Elo over Luna max1445/$0.07 for10.29x cost:48.5  Elo per doubling, below75. Upgrade only for a failed workload check, not on this value rule.",
-    "budget": "GPT-6 Luna xhigh ($0.04, 1373)",
+    "upgrade": "Luna max gives 1445 Elo at $0.07, about 76 Elo per cost doubling on the historical GDPval workload. Use max after a failed document check or when quality warrants the close-call premium.",
+    "budget": "GPT-6 Luna medium ($0.02, 1263)",
     "callouts": [
      "New model not yet placed: GPT-6 Astra max ($3.26, 1584) is tracked but not yet reviewed for this row."
     ]
@@ -519,8 +552,8 @@
     "upgrade": "Use a higher effort only after a failed task check; no universal retry or subscription saving is established.",
     "budget": "GPT-6.1 Terra low ($0.07, 22.933333)",
     "callouts": [
-     "New model not yet placed: GPT-6 Astra high ($3.24, 44.566667) is tracked but not yet reviewed for this row.",
-     "New model not yet placed: GPT-6.2 Astra max ($4.00, 50) is tracked but not yet reviewed for this row."
+     "Reviewed: GPT-6 Astra high ($3.24, 44.566667). Skip for facts work. GPT-6.2 Astra medium scores 44.77 versus 44.57 for about half the API cost ($1.62 versus $3.24).",
+     "Reviewed: GPT-6.2 Astra max ($4.00, 50). Keep Sol low as the default. Use Astra max for a second pass after a consequential source check fails and the rework justifies it. Its 50 versus 38 costs about 25 times as much, or 2.6 points per cost doubling. Verify the final claims against the sources."
     ]
    },
    {
@@ -610,6 +643,7 @@
     },
     "upgrade": "Use a higher effort only after a failed task check; no universal retry or subscription saving is established.",
     "callouts": [
+     "New model not yet placed: Gemini 4 Carbon high ($7.76, 60.126749) is tracked but not yet reviewed for this row.",
      "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.16, 54.070744) is tracked but not yet reviewed for this row."
     ]
    },
@@ -623,12 +657,13 @@
     },
     "upgrade": "Medium adds 1.81 points for 2.56x API task cost. Use a higher effort only after a failed workload check.",
     "callouts": [
+     "New model not yet placed: Gemini 4 Carbon high ($7.76, 77.816606%) is tracked but not yet reviewed for this row.",
      "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.16, 76.14416853%) is tracked but not yet reviewed for this row."
     ]
    },
    {
     "task": "Documents from supplied facts",
-    "pick": "Gemini 4 Argon high ($1.62, 1631  Elo) Paid Standard API evidence; Antigravity access not verified by this review, so confirm the current product/plan selector. Current v5.0.2 API task estimate: $3.53 through November 30; $7.06/task from December 1 assuming unchanged tokens. Historical benchmark costs stay frozen separately.",
+    "pick": "Gemini 4 Argon high ($1.62, 1631  Elo) Paid Standard API evidence; Antigravity access not verified by this review, so confirm the current product/plan selector. Current v5.0.2 API task estimate: $7.06/task at standard rates, an unchanged-token estimate after the introductory offer ended. Historical benchmark costs stay frozen separately.",
     "benchmark": {
      "name": "GDPval-AA",
      "version": "2.1",
@@ -646,7 +681,8 @@
     },
     "upgrade": "Medium adds 2.6 AA-Omniscience points for 2.56x cost. Upgrade after a failed workload check, not as a routine default.",
     "callouts": [
-     "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.16, 46.266667) is tracked but not yet reviewed for this row."
+     "New model not yet placed: Gemini 4 Carbon high ($7.76, 53.5) is tracked but not yet reviewed for this row.",
+     "Reviewed: Gemini 4 Hydrogen xhigh ($3.16, 46.266667). Keep Neon Low for facts and relays. Hydrogen XHigh scores 46.27 on Omniscience versus 48.50 at $0.88 with Neon Low. Its AutomationBench gain is 0.15 points at $3.16 versus $0.88. Neon Medium offers higher judgment Index (54.91 versus 54.07) at $1.90. Keep Hydrogen charted for measured comparisons."
     ]
    },
    {
@@ -669,6 +705,7 @@
     "upgrade": "Xhigh adds 1.52 points for 1.72\u00d7 API task cost. Escalate only after a failed task check.",
     "budget": "Gemini 4 Neon medium ($1.90, 55.05050505%)",
     "callouts": [
+     "Reviewed: Gemini 4 Carbon high ($7.76, 66.161616%). Chart all three Carbon efforts. Carbon High adds 2.53 Terminal-Bench 4.1 points over Neon High at $7.76 versus $3.74, about 2.40 points per cost doubling. It adds 1.82 AutomationBench points over Neon Low at 8.8\u00d7 cost, and 5.21 Index points over Neon Medium at 4.1\u00d7 cost. Keep the existing Neon coding, relay and judgment defaults.",
      "New model not yet placed: Gemini 4 Hydrogen high ($1.87, 56.06060606%) is tracked but not yet reviewed for this row."
     ]
    },
@@ -683,6 +720,7 @@
     "upgrade": "Xhigh adds 1.52 points for 1.72\u00d7 API task cost. Escalate only after a failed task check.",
     "budget": "Gemini 4 Neon medium ($1.90, 55.05050505%)",
     "callouts": [
+     "New model not yet placed: Gemini 4 Carbon high ($7.76, 66.161616%) is tracked but not yet reviewed for this row.",
      "New model not yet placed: Gemini 4 Hydrogen high ($1.87, 56.06060606%) is tracked but not yet reviewed for this row."
     ]
    },
@@ -709,6 +747,7 @@
     "exception": "Neon high adds 4.91 overall index points for 1.97\u00d7 API cost, about 5.04 per doubling in the close-call band. Medium is 8.89 versus 15.33 minutes per AA Index task; high gains 1.44 AutomationBench points. Prefer medium for ordinary judgment tasks when it passes verification.",
     "callouts": [
      "Rule exception: Neon high adds 4.91 overall index points for 1.97\u00d7 API cost, about 5.04 per doubling in the close-call band. Medium is 8.89 versus 15.33 minutes per AA Index task; high gains 1.44 AutomationBench points. Prefer medium for ordinary judgment tasks when it passes verification.",
+     "New model not yet placed: Gemini 4 Carbon high ($7.76, 60.126749) is tracked but not yet reviewed for this row.",
      "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.16, 54.070744) is tracked but not yet reviewed for this row.",
      "Cheaper elsewhere: OpenAI GPT-6.2 Sol xhigh scores 55.634097 vs 54.9128 at $0.65 per task, 34% of the cost. API cost, not subscription usage."
     ]
@@ -931,7 +970,7 @@
   },
   {
    "task": "Documents from supplied facts",
-   "best": "GPT-6 Luna max ($0.07, 1445  Elo); task-specific benchmark value, not a universal best model.",
+   "best": "GPT-6 Luna high ($0.03, 1352 Elo) for documents from supplied facts, with a check against the source.",
    "avoid": "Do not infer subscription usage or real-workload success from API benchmark cost. Use the facts row when names, dates or money must be correct."
   },
   {
