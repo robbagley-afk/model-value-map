@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-07",
- "revision": "d683cbc4e055b6fd584abefb9c41f325ccd774014718537a8ae80ea8d5bba6c4",
+ "revision": "7bd7445d30e54f3e22c484220f9f582e219aec91d2340d5493ff6b546ea036db",
  "news": [
   {
    "id": "terra-release",
@@ -635,30 +635,34 @@
   "antigravity": [
    {
     "task": "Mechanical text work",
-    "pick": "Gemini 3.8 Flash low (index 22; cost per task unavailable), supplied-input deterministic steps only; no priced rank",
+    "pick": "Gemini 4 Hydrogen low ($0.37, index 26.89). Supplied-input deterministic steps only. Gemini API and paid Antigravity Pro/Ultra, verify the selected surface.",
     "benchmark": {
      "name": "Artificial Analysis Intelligence Index",
      "version": "5.0.2",
      "basis": "benchmark"
     },
     "upgrade": "Use a higher effort only after a failed task check; no universal retry or subscription saving is established.",
+    "exception": "Use deterministic schema and content checks for supplied-input transforms. Gemini 4 Hydrogen low scores 26.89 at $0.37. Hydrogen medium adds 14.24 Index points for 2.17x the cost (12.7 points per cost doubling) on mixed benchmark work, so upgrade to Hydrogen medium or the relay pick (Gemini 4 Neon low) after a failed transform check or when the work requires tools. Replaces deprecated Gemini 3.8 Flash low.",
     "callouts": [
+     "Rule exception: Use deterministic schema and content checks for supplied-input transforms. Gemini 4 Hydrogen low scores 26.89 at $0.37. Hydrogen medium adds 14.24 Index points for 2.17x the cost (12.7 points per cost doubling) on mixed benchmark work, so upgrade to Hydrogen medium or the relay pick (Gemini 4 Neon low) after a failed transform check or when the work requires tools. Replaces deprecated Gemini 3.8 Flash low.",
+     "Reviewed: Gemini 3.8 Flash high ($3.02, 30.695297). Deprecated and no longer selectable in Antigravity. Replaced by Gemini 4 Hydrogen low ($0.37, index 26.89) for mechanical text work. Keep charted for historical comparison.",
      "New model not yet placed: Gemini 4 Carbon high ($7.76, 60.126749) is tracked but not yet reviewed for this row.",
-     "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.16, 54.070744) is tracked but not yet reviewed for this row."
+     "Cheaper elsewhere: OpenAI GPT-6.1 Terra low scores 29.416928 vs 26.893669 at $0.07 per task, 19% of the cost. API cost, not subscription usage."
     ]
    },
    {
     "task": "Scripted relays and tool workflows",
-    "pick": "Gemini 4 Neon low ($0.7452, 75.99% AutomationBench). Gemini API and paid Antigravity Pro/Ultra, verify the selected surface.",
+    "pick": "Gemini 4 Neon low ($0.8819, 75.99% AutomationBench). Gemini API and paid Antigravity Pro/Ultra, verify the selected surface.",
     "benchmark": {
      "name": "AutomationBench-AA",
      "version": null,
      "basis": "AA v5.0.2 suite"
     },
-    "upgrade": "Medium adds 1.81 points for 2.56x API task cost. Use a higher effort only after a failed workload check.",
+    "upgrade": "Medium adds 1.81 points for 2.16x API task cost. Use a higher effort only after a failed workload check.",
+    "budget": "Gemini 4 Hydrogen low ($0.37, 60.51428461%)",
     "callouts": [
-     "New model not yet placed: Gemini 4 Carbon high ($7.76, 77.816606%) is tracked but not yet reviewed for this row.",
-     "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.16, 76.14416853%) is tracked but not yet reviewed for this row."
+     "New model not yet placed: Gemini 3.8 Flash medium ($2.61, 60.88997392%) is tracked but not yet reviewed for this row.",
+     "New model not yet placed: Gemini 4 Carbon high ($7.76, 77.816606%) is tracked but not yet reviewed for this row."
     ]
    },
    {
@@ -669,20 +673,24 @@
      "version": "2.1",
      "basis": "legacy AA v4.3.2"
     },
-    "upgrade": "For an unavailable Argon surface, select an available measured model and verify output. Flash medium: v5.0.2 index 30.08, Terminal-Bench 4.1 19.70%, $2.61 per API task at the introductory rates. Historical v4.3.2 no-tools HLE high48% uses its separate $3.49 cost. API price does not measure Antigravity plan usage."
+    "upgrade": "For an unavailable Argon surface, select an available measured model and verify output. Flash medium: v5.0.2 index 30.08, Terminal-Bench 4.1 19.70%, $2.61 per API task at the introductory rates. Historical v4.3.2 no-tools HLE high48% uses its separate $3.49 cost. API price does not measure Antigravity plan usage.",
+    "callouts": [
+     "New model not yet placed: Gemini 3.8 Flash high ($3.49, 1445) is tracked but not yet reviewed for this row."
+    ]
    },
    {
     "task": "People, messages, money, records",
-    "pick": "Gemini 4 Neon low ($0.7452, AA-Omniscience 48.5). Gemini API and paid Antigravity Pro/Ultra, verify selected surface. Independently verify consequential claims.",
+    "pick": "Gemini 4 Neon low ($0.8819, AA-Omniscience 48.5). Gemini API and paid Antigravity Pro/Ultra, verify selected surface. Independently verify consequential claims.",
     "benchmark": {
      "name": "AA-Omniscience",
      "version": "1.1",
      "basis": "benchmark"
     },
-    "upgrade": "Medium adds 2.6 AA-Omniscience points for 2.56x cost. Upgrade after a failed workload check, not as a routine default.",
+    "upgrade": "Medium adds 2.6 AA-Omniscience points for 2.16x cost. Upgrade after a failed workload check, not as a routine default.",
+    "budget": "Gemini 4 Hydrogen low ($0.37, 36.1)",
     "callouts": [
-     "New model not yet placed: Gemini 4 Carbon high ($7.76, 53.5) is tracked but not yet reviewed for this row.",
-     "Reviewed: Gemini 4 Hydrogen xhigh ($3.16, 46.266667). Keep Neon Low for facts and relays. Hydrogen XHigh scores 46.27 on Omniscience versus 48.50 at $0.88 with Neon Low. Its AutomationBench gain is 0.15 points at $3.16 versus $0.88. Neon Medium offers higher judgment Index (54.91 versus 54.07) at $1.90. Keep Hydrogen charted for measured comparisons."
+     "New model not yet placed: Gemini 3.8 Flash medium ($2.61, 23.7) is tracked but not yet reviewed for this row.",
+     "New model not yet placed: Gemini 4 Carbon high ($7.76, 53.5) is tracked but not yet reviewed for this row."
     ]
    },
    {
@@ -703,10 +711,10 @@
      "basis": "benchmark"
     },
     "upgrade": "Xhigh adds 1.52 points for 1.72\u00d7 API task cost. Escalate only after a failed task check.",
-    "budget": "Gemini 4 Neon medium ($1.90, 55.05050505%)",
+    "budget": "Gemini 4 Hydrogen high ($1.87, 56.06060606%)",
     "callouts": [
-     "Reviewed: Gemini 4 Carbon high ($7.76, 66.161616%). Chart all three Carbon efforts. Carbon High adds 2.53 Terminal-Bench 4.1 points over Neon High at $7.76 versus $3.74, about 2.40 points per cost doubling. It adds 1.82 AutomationBench points over Neon Low at 8.8\u00d7 cost, and 5.21 Index points over Neon Medium at 4.1\u00d7 cost. Keep the existing Neon coding, relay and judgment defaults.",
-     "New model not yet placed: Gemini 4 Hydrogen high ($1.87, 56.06060606%) is tracked but not yet reviewed for this row."
+     "New model not yet placed: Gemini 3.8 Flash medium ($2.61, 19.6969697%) is tracked but not yet reviewed for this row.",
+     "Reviewed: Gemini 4 Carbon high ($7.76, 66.161616%). Chart all three Carbon efforts. Carbon High adds 2.53 Terminal-Bench 4.1 points over Neon High at $7.76 versus $3.74, about 2.40 points per cost doubling. It adds 1.82 AutomationBench points over Neon Low at 8.8\u00d7 cost, and 5.21 Index points over Neon Medium at 4.1\u00d7 cost. Keep the existing Neon coding, relay and judgment defaults."
     ]
    },
    {
@@ -718,10 +726,10 @@
      "basis": "benchmark"
     },
     "upgrade": "Xhigh adds 1.52 points for 1.72\u00d7 API task cost. Escalate only after a failed task check.",
-    "budget": "Gemini 4 Neon medium ($1.90, 55.05050505%)",
+    "budget": "Gemini 4 Hydrogen high ($1.87, 56.06060606%)",
     "callouts": [
-     "New model not yet placed: Gemini 4 Carbon high ($7.76, 66.161616%) is tracked but not yet reviewed for this row.",
-     "New model not yet placed: Gemini 4 Hydrogen high ($1.87, 56.06060606%) is tracked but not yet reviewed for this row."
+     "New model not yet placed: Gemini 3.8 Flash medium ($2.61, 19.6969697%) is tracked but not yet reviewed for this row.",
+     "New model not yet placed: Gemini 4 Carbon high ($7.76, 66.161616%) is tracked but not yet reviewed for this row."
     ]
    },
    {
@@ -732,7 +740,10 @@
      "version": null,
      "basis": "legacy AA v4.3.2"
     },
-    "upgrade": "For an unavailable Argon surface, select an available measured model and verify output. Flash medium: v5.0.2 index 30.08, Terminal-Bench 4.1 19.70%, $2.61 per API task at the introductory rates. Historical v4.3.2 no-tools HLE high48% uses its separate $3.49 cost. API price does not measure Antigravity plan usage."
+    "upgrade": "For an unavailable Argon surface, select an available measured model and verify output. Flash medium: v5.0.2 index 30.08, Terminal-Bench 4.1 19.70%, $2.61 per API task at the introductory rates. Historical v4.3.2 no-tools HLE high48% uses its separate $3.49 cost. API price does not measure Antigravity plan usage.",
+    "callouts": [
+     "New model not yet placed: Gemini 3.8 Flash high ($3.49, 48%) is tracked but not yet reviewed for this row."
+    ]
    },
    {
     "task": "General agentic judgment",
@@ -747,8 +758,8 @@
     "exception": "Neon high adds 4.91 overall index points for 1.97\u00d7 API cost, about 5.04 per doubling in the close-call band. Medium is 8.89 versus 15.33 minutes per AA Index task; high gains 1.44 AutomationBench points. Prefer medium for ordinary judgment tasks when it passes verification.",
     "callouts": [
      "Rule exception: Neon high adds 4.91 overall index points for 1.97\u00d7 API cost, about 5.04 per doubling in the close-call band. Medium is 8.89 versus 15.33 minutes per AA Index task; high gains 1.44 AutomationBench points. Prefer medium for ordinary judgment tasks when it passes verification.",
+     "New model not yet placed: Gemini 3.8 Flash high ($3.02, 30.695297) is tracked but not yet reviewed for this row.",
      "New model not yet placed: Gemini 4 Carbon high ($7.76, 60.126749) is tracked but not yet reviewed for this row.",
-     "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.16, 54.070744) is tracked but not yet reviewed for this row.",
      "Cheaper elsewhere: OpenAI GPT-6.2 Sol xhigh scores 55.634097 vs 54.9128 at $0.65 per task, 34% of the cost. API cost, not subscription usage."
     ]
    }
