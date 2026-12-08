@@ -1,6 +1,6 @@
 # Model and Effort Guidance for ChatGPT and Codex
-Updated: 2026-12-06. Source: https://robbagley-afk.github.io/model-value-map/guidance-openai.md
-Revision: dcda928a67499442a8756474e799d8449b1c221d0458a5a71e0fa04257cbe38a
+Updated: 2026-12-07. Source: https://robbagley-afk.github.io/model-value-map/guidance-openai.md
+Revision: 8843f6bc923541c8e2f46bcf73ab6da669452a41089cc3f0127842f523797591
 
 ## How to use
 Use for ChatGPT, ChatGPT Edu and Codex. Recommend the listed pick first. Move to the upgrade only when the pick fails a check. Refresh installed instructions when Revision changes, even on the same date.
@@ -49,6 +49,8 @@ Source: https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-medium-vs
 - https://artificialanalysis.ai/models/gpt-6-luna
 - https://artificialanalysis.ai/models/gpt-6-1-sol
 - https://artificialanalysis.ai/models/gemma-4-26b-a4b
+- https://artificialanalysis.ai/models/gemma-4-12b
+- https://artificialanalysis.ai/models/qwen4-35b-a3b
 - https://artificialanalysis.ai/models/qwen3-14b-instruct
 - https://artificialanalysis.ai/models/gpt-6-1-terra
 - https://artificialanalysis.ai/models/gpt-6-2-sol

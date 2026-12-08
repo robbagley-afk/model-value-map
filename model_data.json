@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "notes": "aa = Artificial Analysis, independent. cost = AA cost per Intelligence Index task (USD), AA Intelligence Index v5.0.2 basket. Benchmarks: index (AA Intelligence Index v5.0.2), tb (Terminal-Bench 4.1 %), ab (AutomationBench-AA %), gdp (GDPval-AA v2.1  Elo; AA v4.3.2, retired), omni (AA-Omniscience v1.1, higher = fewer hallucinations), sci (SciCode %; AA v4.3.2, retired), hle (Humanity's Last Exam no tools %; AA v4.3.2, retired). Retired benchmarks are frozen at their v4.3.2 values and charted with legacy_cost (the v4.3.2 cost per task). legacy_v4_3_2 keeps each row's prior values. null = not published. vendor = vendor-run charts read from images, approximate, cost per attempt on that benchmark. Prior v5.0.1 metrics and dates are retained in legacy_v5_0_1. Promotion task costs use verified uniform token-price ratios and unchanged-token estimates at expiry.",
   "aa": [
     {
@@ -1904,6 +1904,40 @@
     },
     {
       "vendor": "Local",
+      "model": "Gemma 4 12B",
+      "effort": "reasoning",
+      "cost": 0,
+      "index": 14,
+      "tb": null,
+      "ab": null,
+      "gdp": null,
+      "omni": null,
+      "sci": null,
+      "hle": null,
+      "src": "https://artificialanalysis.ai/models/gemma-4-12b",
+      "note": "Historical AA estimate for Gemma 4 12B (reasoning) at full precision, non-reasoning scores ~13. Laptop runs 6-bit MLX at 24,576 ctx with reasoning_effort none (43/44 in-house, 73.3s, 15.0 tok/s, 3/3 browser automation steps in 30.91s).",
+      "checked": "2026-12-07",
+      "estimated": true
+    },
+    {
+      "vendor": "Local",
+      "model": "Qwen4 35B-A3B",
+      "effort": "xhigh",
+      "cost": 0,
+      "index": 25,
+      "tb": null,
+      "ab": null,
+      "gdp": null,
+      "omni": null,
+      "sci": null,
+      "hle": null,
+      "src": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+      "note": "AA estimate for Qwen4 35B-A3B (xhigh reasoning). Tested locally as GGUF with reasoning_effort none (41/44 baseline in 33.8s, 43/44 improved in 40.5s at 37.3 tok/s, Career App suite 52.5 to 54.5 tok/s). Not retained due to 34.44 GiB footprint.",
+      "checked": "2026-12-07",
+      "estimated": true
+    },
+    {
+      "vendor": "Local",
       "model": "Qwen3 14B",
       "effort": "none",
       "cost": 0,
@@ -3580,7 +3614,45 @@
       "38/44",
       "39/44"
     ],
-    "audit": "Each run audited. Strict action-string false negatives on extraction item 5 accepted when the correct released action was present. Raw and audited totals retained separately. Other JSON, arithmetic and E.164 failures confirmed."
+    "audit": "Each run audited. Strict action-string false negatives on extraction item 5 accepted when the correct released action was present. Raw and audited totals retained separately. Other JSON, arithmetic and E.164 failures confirmed.",
+    "latest_2026_12_07": "Improved-prompt 44-item rerun on 2026-12-07 scored 44/44 (100%) in 22.9s at 24.5 tok/s (2 parallel). Baseline run scored 40/44 in 41.6s sum at 19.4 tok/s."
+  },
+  "local_tests_2026_12_07": {
+    "date": "2026-12-07",
+    "summary": "Cross-model 44-task suite and 18-request JSON comparison across workstation and 24 GiB laptop.",
+    "models": [
+      {
+        "model": "Gemma 4 26B-A4B QAT 4-bit (workstation resident, 65,536 ctx, parallel 8)",
+        "44_task_improved": "44/44 (100%) in 22.9s, 24.5 tok/s (2 parallel)",
+        "44_task_baseline": "40/44 (91%) in 41.6s sum, 19.4 tok/s",
+        "published": "AA Index 17 (historical, reasoning), MMLU-Pro 82.6%, GPQA Diamond 82.3%, LiveCodeBench v6 77.1%"
+      },
+      {
+        "model": "Gemma 4 12B 6-bit MLX (24 GiB laptop default, 24,576 ctx, parallel 1, reasoning_effort none)",
+        "44_task_improved": "43/44 (98%) in 73.3s, 15.0 tok/s, 20.561 GiB peak",
+        "browser_automation": "3/3 steps passed in 30.91s",
+        "published": "AA Index 14 (reasoning) / ~13 (non-reasoning), MMLU-Pro 77.2%, GPQA Diamond 78.8%, LiveCodeBench v6 72.0%"
+      },
+      {
+        "model": "Qwen4 35B-A3B GGUF (workstation test, llama.cpp, reasoning_effort none, 1 parallel)",
+        "44_task_improved": "43/44 (98%) in 40.5s, 37.3 tok/s (missed reformat #19)",
+        "44_task_baseline": "41/44 (93%) in 33.8s, 32.6 tok/s",
+        "career_apps": "Resume Coach 11.09s (52.5 tok/s), Internship Expert 9.79s (52.7 tok/s), Major & Career Explorer 27.51s (54.5 tok/s)",
+        "published": "AA Index 25 (xhigh reasoning), API $0.06 / $0.36 per M tokens"
+      },
+      {
+        "model": "Ternary Bonsai 27B 1.58-bit MLX (/v1/completions no-think prefill, not retained)",
+        "44_task_laptop": "43/44 (98%) in 108.0s at 10.1 tok/s (1 parallel, 18.259 GiB peak) and 107.0s at 10.3 tok/s (4 parallel)",
+        "44_task_workstation": "40/44 (91%) in 47.9s, 17.2 tok/s (1 parallel)",
+        "18_req_json_laptop": "18/18 completed in 49.51s, 12/16 strict JSON, 17.305 GiB peak",
+        "published": "Retains ~95% to 98.2% of parent Qwen benchmarks in 5.9 to 8.6 GB (not plotted on AA axes)"
+      },
+      {
+        "model": "Qwen3 14B 6-bit MLX (retired from laptops 2026-12-07)",
+        "44_task_laptop": "44/44 (100%) in 95.9s, 10.9 tok/s (improved), 19.953 GiB peak",
+        "published": "AA Index 6.7 (~7), MMLU ~81.05%, GPQA Diamond 47.0% to 60.4%, API $0.12 / $0.24 per M tokens"
+      }
+    ]
   },
   "qwen_local_tests": {
     "date": "2026-10-19",

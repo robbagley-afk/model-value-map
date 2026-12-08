@@ -1,6 +1,6 @@
 # Model and Effort Guidance
-Updated: 2026-12-06. Source: https://robbagley-afk.github.io/model-value-map/
-Revision: 8bf123392f85b7a826092221d45f2877db8131116fb8b578b83c254957950e7d
+Updated: 2026-12-07. Source: https://robbagley-afk.github.io/model-value-map/
+Revision: d683cbc4e055b6fd584abefb9c41f325ccd774014718537a8ae80ea8d5bba6c4
 
 ## How to use
 Use the section for the platform you run on. For each kind of task, recommend the listed pick first.
@@ -132,6 +132,8 @@ Billing credits do not change benchmark costs, token prices or subscription usag
 - https://artificialanalysis.ai/models/grok-4-6
 - https://artificialanalysis.ai/models/grok-4-7
 - https://artificialanalysis.ai/models/comparisons/gemma-4-26b-a4b-vs-gemini-3-8-flash-low
+- https://artificialanalysis.ai/models/gemma-4-12b
+- https://artificialanalysis.ai/models/qwen4-35b-a3b
 - https://artificialanalysis.ai/models/qwen3-14b-instruct
 - https://artificialanalysis.ai/models/gemini-4-argon
 - https://artificialanalysis.ai/models/gpt-6-1-terra
