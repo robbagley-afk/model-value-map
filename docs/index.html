@@ -21,6 +21,18 @@ button.tab{white-space:nowrap}
 .bench-key b{color:var(--ink);font-weight:600}
 .bench-key .bk-src{color:var(--ink-3)}
 @media(max-width:560px){.bench-key ol{grid-template-columns:minmax(0,1fr)}}
+
+.tier-key{display:flex;flex-wrap:wrap;gap:8px}
+.tier-chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;font:500 13.5px var(--sans);color:var(--ink);background:var(--card);border:2px solid var(--ink);cursor:pointer;text-align:left}
+.tier-chip b{font-weight:700;white-space:nowrap}
+.tier-chip span{color:var(--ink-2)}
+.tier-chip svg{flex:none;display:inline-block;width:18px;height:18px}
+.tier-chip:hover,.tier-chip:focus-visible{background:var(--ink);color:var(--bg)}
+.tier-chip:hover span,.tier-chip:focus-visible span{color:var(--bg)}
+.tier-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#chart g[role=img]{transition:opacity .15s}
+#chart[data-hl] g[role=img]{opacity:.18}
+#chart[data-hl="recommended"] g[data-tier="recommended"],#chart[data-hl="mid"] g[data-tier="mid"],#chart[data-hl="budget"] g[data-tier="budget"]{opacity:1}
 </style>
 <style>
 /* Layout: one wide column. Header, filter row, chart, sweet-spot list, data table, sources. Anthropic-style ivory chart card. */
@@ -164,6 +176,38 @@ button.chip{border-width:2px;font-weight:600}
 .value-leader{border:2px solid var(--rule);border-top:8px solid var(--rp-accent)}
 .site-nav a{font-weight:600}
 .tick,pre.copy{font-variant-numeric:tabular-nums}
+
+/* Above-the-fold layout: slim header, settings rail beside the chart, reading blocks below. */
+.wrap{max-width:1600px;padding-block:16px 64px;gap:20px}
+header{gap:12px}
+.header-intro{display:block}
+.header-copy{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:40px;row-gap:2px;align-items:end}
+.header-copy .eyebrow{grid-column:1;grid-row:1}
+.header-copy h1{grid-column:1;grid-row:2;font-size:clamp(32px,4vw,52px)}
+.header-copy .lede{grid-column:2;grid-row:1/3;font-size:14.5px;max-width:80ch;align-self:end}
+.explore{display:grid;grid-template-columns:272px minmax(0,1fr);gap:24px;align-items:start}
+.rail{display:flex;flex-direction:column;gap:18px;min-width:0;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding-right:2px}
+.rail .value-leader{padding:14px;gap:6px;border-top-width:6px}
+.rail .leader-pick{font-size:22px}
+.rail .leader-pick span{font-size:15px;margin-top:2px}
+.rail .leader-basis{font-size:12.5px;line-height:1.45}
+.rail .value-leader a{min-height:32px}
+.rail .controls{gap:14px}
+.rail .row{gap:6px}
+.rail .row .lab{min-width:100%;margin-bottom:-2px}
+.rail button.chip{font-size:12.5px;padding:5px 10px}
+.rail .fctl{margin:0;gap:6px}
+.rail .fctl .fsep{display:none}
+.rail .fgrp{width:100%}
+.rail .fcap{flex-basis:100%;font-size:12.5px}
+.stage{display:flex;flex-direction:column;gap:12px;min-width:0}
+.stage .tabs{gap:2px 18px}
+.stage .card{padding:16px 18px;gap:10px}
+.stage .bench-explainer{margin:0;font-size:13.5px}
+.stage .legend{font-size:12.5px}
+@media(max-width:900px){.explore{grid-template-columns:minmax(0,1fr)}.stage{order:-1}.rail{position:static;max-height:none;overflow:visible}
+.header-copy{grid-template-columns:minmax(0,1fr)}.header-copy .lede{grid-column:1;grid-row:3}}
+@media(max-width:640px){.stage .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.stage button.tab{flex:none}}
 </style>
 </head><body><div class="rp-backlink"><a href="https://robs-ai-expert-toolkit.airy-emu-9499.chatgpt.site/">← AI Quick Start</a></div>
 
@@ -174,35 +218,28 @@ button.chip{border-width:2px;font-weight:600}
   <div class="eyebrow">Cost-aware AI model guide · updated <span id="upd"></span></div>
   <h1>AI Model Value Map</h1>
   <p class="lede">Stop paying top price for work a cheaper AI model does just as well. The map plots independent test scores against what each model costs per task, so you can see where spending more stops buying better results, and pick the cheapest model and effort level that gets your job done.</p>
-</div><aside class="value-leader" aria-labelledby="leader-title">
+</div></div>
+</header>
+
+
+
+
+<div class="explore">
+<aside class="rail" aria-label="Chart settings">
+<aside class="value-leader" aria-labelledby="leader-title">
 <h2 id="leader-title">Overall Value Leader This Week</h2>
 <p class="leader-label">Overall General Purpose Recommendation</p>
 <p class="leader-pick">GPT-6.2 Sol<span>Medium Effort</span></p>
 <p class="leader-basis">AA v5.0.2 Sol Medium scores 52.43 at $0.4061 per API task. High gains 2.41 points at 1.39× cost, near the upgrade boundary, and scores 69.85% versus Medium&#x27;s 70.28% on AutomationBench. Medium takes 4.02 versus 6.08 minutes on the same Index tasks. Check plan and task-specific access.</p>
 <p class="leader-review" data-reviewed="2026-12-06">Reviewed 2026-12-06</p>
 <a href="https://artificialanalysis.ai/models/gpt-6-2-sol" target="_blank" rel="noopener">View benchmark evidence</a>
-</aside></div>
-  <div class="gem">
-    <div class="spot"><h4>When to use it</h4><p class="ex" style="color:var(--ink-2)">Before you choose a model for a new task, set up a scheduled run, or write instructions for an AI tool. Also when your usage limit or bill climbs and you need to know what to downgrade.</p></div>
-    <div class="spot"><h4>Why it pays</h4><p class="ex" style="color:var(--ink-2)">Scores climb slowly while cost climbs fast. The top setting can cost hundreds of times more than a small model for about twice the score, and some cheaper models match pricier ones outright.</p></div>
-    <div class="spot"><h4>How to use it</h4><p class="ex" style="color:var(--ink-2)">Find your kind of work under Sweet spots. Choose the lowest-cost setting available to you that reliably finishes the task. Compare tradeoffs on the same test and version, and count the time spent on retries. Explore live cost, time and quality comparisons on <a href="https://paretonet.dev/">ParetoNet</a>. The picks below account for the type of work.</p></div>
-  </div>
-</header>
-<section id="latest-news" class="card" aria-labelledby="news-title" style="padding:16px;font-size:15px;line-height:1.5"><h2 id="news-title" style="font-size:19px;margin:0 0 8px">Latest news</h2><ul style="margin:0;padding-left:20px"><li data-news-id="neon-release"><time>2026-11-18</time> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" target="_blank" rel="noopener">Gemini 4 Neon released</a> — AA v5.0.1 Low: AutomationBench75.99% at$0.7452; Medium:index54.86 at$1.9046; High:Terminal-Bench61.62% at$3.7428. Paid API and Pro/Ultra Antigravity/Gemini access. API costs do not measure plan usage. <a href="https://artificialanalysis.ai/models/gemini-4-neon" target="_blank" rel="noopener">Benchmarks</a></li><li data-news-id="gpt-62-release"><time>2026-11-17</time> · <a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/" target="_blank" rel="noopener">GPT-6.2 Astra and Sol released</a> — AA v5.0.1 Sol Medium: index52.68, AutomationBench70.28%, Terminal-Bench56.06%, $0.4061 per task. Astra is a premium escalation. Paid Work/Codex and API availability; account access must be checked. <a href="https://artificialanalysis.ai/models/gpt-6-2-sol" target="_blank" rel="noopener">Benchmarks</a></li><li data-news-id="hydrogen-release"><time>2026-11-12</time> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/" target="_blank" rel="noopener">Gemini 4 Hydrogen released</a> — AA Medium scores 72.01% on AutomationBench at $0.798 per API benchmark task. Google lists API and paid Antigravity Pro and Ultra availability. <a href="https://artificialanalysis.ai/models/gemini-4-hydrogen" target="_blank" rel="noopener">Benchmarks</a></li></ul></section><section id="api-credit-benefits" class="card"><h2>Recurring API credit benefits</h2><p><a href="https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans" target="_blank" rel="noopener">Monthly Claude Platform API credits</a> — Max 5x: $100, Max 20x: $200, Team Standard seat: $20, Team Premium seat: $100, Ultra: $200 per month. Team pool capped at $500. Eligible Max, Ultra or Team plan active for seven days. The subscriber or Team Owner must link one Console organization. Free, Pro and Enterprise plans are excluded. Unused credits expire each billing cycle; no rollover. Recurring benefit has no published global end date. Claude Platform API billing credits. They do not lower token rates or change ChatGPT/Claude subscription allowances, chart costs, or interactive Claude Code/Cowork limits. Checked 2026-12-06.</p></section>
-<section id="usage-promotions" aria-label="Subscription usage offers" style="padding:18px;border:1px solid currentColor;border-radius:10px;font-size:14px;line-height:1.5"></section>
-
+</aside>
 <div class="controls">
   <div class="row" id="presets"><span class="lab">Compare</span></div>
   <div class="row" id="vendors"><span class="lab">Vendors</span></div>
   <div class="row" id="srcrow"><span class="lab">Source</span></div>
 </div>
-
-<div class="tabs" role="tablist" id="tabs"></div>
-
-<section class="card" aria-live="polite">
-  <div class="cardhead"><h3 id="ctitle"></h3><span class="meta" id="cmeta">Score vs. cost</span></div>
-  <p class="bench-explainer" id="bench-explainer"></p>
-  <div class="fctl" id="fctl" role="group" aria-label="Chart frontier and speed filters">
+<div class="fctl" id="fctl" role="group" aria-label="Chart frontier and speed filters">
     <button type="button" class="chip" id="fline" aria-pressed="true">Frontier line</button>
     <button type="button" class="chip" id="flabels" aria-pressed="false">Frontier labels only</button>
     <span class="fsep" aria-hidden="true">|</span>
@@ -219,8 +256,15 @@ button.chip{border-width:2px;font-weight:600}
     </span>
     <span class="fcap" id="fcap">The dashed staircase marks the best setting at each price, and the shaded area marks beaten settings. Filter to Frontier or Near frontier to hide clutter, or cap task time with Speed.</span>
   </div>
-  <div class="legend" id="legend"></div>
+</aside>
+<div class="stage">
+<div class="tabs" role="tablist" id="tabs"></div>
+<section class="card" aria-live="polite">
+  <div class="cardhead"><h3 id="ctitle"></h3><span class="meta" id="cmeta">Score vs. cost</span></div>
+  <p class="bench-explainer" id="bench-explainer"></p>
+  <div class="tier-key" id="tier-key" role="group" aria-label="Task picks on this chart" hidden></div>
   <div class="chartbox" id="chartbox"><svg id="chart" role="img" aria-labelledby="ctitle" aria-describedby="bench-explainer"></svg><div class="tip" id="tip" hidden></div></div>
+  <div class="legend" id="legend"></div>
   <p class="note" id="cnote"></p>
   <details class="bench-key" id="bench-key" open>
   <summary><h4>Benchmark key</h4></summary>
@@ -235,7 +279,16 @@ button.chip{border-width:2px;font-weight:600}
   </ol>
   </details>
 </section>
+</div>
+</div>
 
+<div class="gem">
+    <div class="spot"><h4>When to use it</h4><p class="ex" style="color:var(--ink-2)">Before you choose a model for a new task, set up a scheduled run, or write instructions for an AI tool. Also when your usage limit or bill climbs and you need to know what to downgrade.</p></div>
+    <div class="spot"><h4>Why it pays</h4><p class="ex" style="color:var(--ink-2)">Scores climb slowly while cost climbs fast. The top setting can cost hundreds of times more than a small model for about twice the score, and some cheaper models match pricier ones outright.</p></div>
+    <div class="spot"><h4>How to use it</h4><p class="ex" style="color:var(--ink-2)">Find your kind of work under Sweet spots. Choose the lowest-cost setting available to you that reliably finishes the task. Compare tradeoffs on the same test and version, and count the time spent on retries. Explore live cost, time and quality comparisons on <a href="https://paretonet.dev/">ParetoNet</a>. The picks below account for the type of work.</p></div>
+  </div>
+<section id="latest-news" class="card" aria-labelledby="news-title" style="padding:16px;font-size:15px;line-height:1.5"><h2 id="news-title" style="font-size:19px;margin:0 0 8px">Latest news</h2><ul style="margin:0;padding-left:20px"><li data-news-id="neon-release"><time>2026-11-18</time> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" target="_blank" rel="noopener">Gemini 4 Neon released</a> — AA v5.0.1 Low: AutomationBench75.99% at$0.7452; Medium:index54.86 at$1.9046; High:Terminal-Bench61.62% at$3.7428. Paid API and Pro/Ultra Antigravity/Gemini access. API costs do not measure plan usage. <a href="https://artificialanalysis.ai/models/gemini-4-neon" target="_blank" rel="noopener">Benchmarks</a></li><li data-news-id="gpt-62-release"><time>2026-11-17</time> · <a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/" target="_blank" rel="noopener">GPT-6.2 Astra and Sol released</a> — AA v5.0.1 Sol Medium: index52.68, AutomationBench70.28%, Terminal-Bench56.06%, $0.4061 per task. Astra is a premium escalation. Paid Work/Codex and API availability; account access must be checked. <a href="https://artificialanalysis.ai/models/gpt-6-2-sol" target="_blank" rel="noopener">Benchmarks</a></li><li data-news-id="hydrogen-release"><time>2026-11-12</time> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/" target="_blank" rel="noopener">Gemini 4 Hydrogen released</a> — AA Medium scores 72.01% on AutomationBench at $0.798 per API benchmark task. Google lists API and paid Antigravity Pro and Ultra availability. <a href="https://artificialanalysis.ai/models/gemini-4-hydrogen" target="_blank" rel="noopener">Benchmarks</a></li></ul></section><section id="api-credit-benefits" class="card"><h2>Recurring API credit benefits</h2><p><a href="https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans" target="_blank" rel="noopener">Monthly Claude Platform API credits</a> — Max 5x: $100, Max 20x: $200, Team Standard seat: $20, Team Premium seat: $100, Ultra: $200 per month. Team pool capped at $500. Eligible Max, Ultra or Team plan active for seven days. The subscriber or Team Owner must link one Console organization. Free, Pro and Enterprise plans are excluded. Unused credits expire each billing cycle; no rollover. Recurring benefit has no published global end date. Claude Platform API billing credits. They do not lower token rates or change ChatGPT/Claude subscription allowances, chart costs, or interactive Claude Code/Cowork limits. Checked 2026-12-06.</p></section>
+<section id="usage-promotions" aria-label="Subscription usage offers" style="padding:18px;border:1px solid currentColor;border-radius:10px;font-size:14px;line-height:1.5"></section>
 <section style="display:flex;flex-direction:column;gap:14px">
   <h2>Sweet spots by type of work</h2>
   <p class="note" id="thr"></p>
@@ -547,12 +600,12 @@ function draw(){
   const [measure, example] = BENCH_EXPLAINERS[b.explainer || b.key || st.bench];
   $("bench-explainer").textContent = `${measure} Example: ${example}`;
   $("cmeta").textContent=b.src==="aa"?"Artificial Analysis \u00b7 "+(b.lower?"minutes per Index task, lower is better":"cost per Index task"):"Vendor chart, read from image \u00b7 cost per attempt";
-  const svg=$("chart");svg.innerHTML="";const W=Math.max(240,$("chartbox").clientWidth),H=Math.round(Math.min(720,Math.max(360,W*0.62)));
+  const svg=$("chart");svg.innerHTML="";const W=Math.max(240,$("chartbox").clientWidth),H=Math.round(Math.min(720,Math.max(360,W*0.62),Math.max(380,innerHeight-(draw._top=Math.round($("chartbox").getBoundingClientRect().top+scrollY))-14)));
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
   const narrow=W<560;$("flabels").hidden=narrow;const m={l:narrow?44:56,r:narrow?16:120,t:16,b:46};
   const local=every.filter(p=>p.cost===0),paid=all.filter(p=>p.cost>0),scaleP=every.filter(p=>p.cost>0);
   const lane=local.length?(narrow?40:56):0;
-  if(!every.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" class="axl">No data on this test yet.</text>`;$("legend").innerHTML="";$("cnote").textContent="";table();spots();return}
+  if(!every.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" class="axl">No data on this test yet.</text>`;$("legend").innerHTML="";$("tier-key").hidden=true;$("cnote").textContent="";table();spots();return}
   let cmin=Math.min(...scaleP.map(p=>p.cost),0.1),cmax=Math.max(...scaleP.map(p=>p.cost),1);
   const lx0=Math.floor(Math.log10(cmin*0.8)*2)/2,lx1=Math.ceil(Math.log10(cmax*1.25)*2)/2;
   let smin=Math.min(...every.map(p=>p.score)),smax=Math.max(...every.map(p=>p.score));
@@ -606,9 +659,10 @@ function draw(){
       const mk=shape(pt,p.vendor==="Local"?"mid":TIER[p.model]||"mid",x,y,p.vendor==="Local"?10:6.5,col,css("--mark-ring"));
       if(hollow.has(mo)){mk.setAttribute("fill",css("--card")||css("--bg")||"#ffffff");mk.setAttribute("stroke",col);mk.setAttribute("stroke-width",2.25)}
       const tier=tierOf(p,task);
-      if(tier==="recommended")addIn(pt,"circle",{cx:x,cy:y,r:12.5,fill:"none",stroke:css("--ink"),"stroke-width":1.75,"pointer-events":"none"});
-      else if(tier==="mid")addIn(pt,"circle",{cx:x,cy:y,r:11.5,fill:"none",stroke:css("--ink"),"stroke-width":1.5,"stroke-dasharray":"3 2","pointer-events":"none"});
-      else if(tier==="budget")addIn(pt,"rect",{x:x-10,y:y-10,width:20,height:20,fill:"none",stroke:css("--ink"),"stroke-width":1.25,"pointer-events":"none"});
+      if(tier){pt.dataset.tier=tier;pt.dataset.pick=p.model+" "+p.effort}
+      if(tier==="recommended"){addIn(pt,"circle",{cx:x,cy:y,r:13,fill:"none",stroke:css("--bg")||"#ffffff","stroke-width":5.5,"pointer-events":"none"});addIn(pt,"circle",{cx:x,cy:y,r:13,fill:"none",stroke:css("--ink"),"stroke-width":2.75,"pointer-events":"none"})}
+      else if(tier==="mid"){addIn(pt,"circle",{cx:x,cy:y,r:12.5,fill:"none",stroke:css("--bg")||"#ffffff","stroke-width":5,"pointer-events":"none"});addIn(pt,"circle",{cx:x,cy:y,r:12.5,fill:"none",stroke:css("--ink"),"stroke-width":2.25,"stroke-dasharray":"4.5 3","pointer-events":"none"})}
+      else if(tier==="budget"){addIn(pt,"rect",{x:x-12,y:y-12,width:24,height:24,fill:"none",stroke:css("--bg")||"#ffffff","stroke-width":5,"pointer-events":"none"});addIn(pt,"rect",{x:x-12,y:y-12,width:24,height:24,fill:"none",stroke:css("--ink"),"stroke-width":2.5,"pointer-events":"none"})}
       if(tier)pt.setAttribute("aria-label",pt.getAttribute("aria-label")+`, ${TIER_NAME[tier]} for ${task.task}`);
       if(p3.has(p)){
         addIn(pt,"circle",{cx:x+6,cy:y-6,r:2.6,fill:css("--accent"),stroke:css("--card")||css("--bg")||"#ffffff","stroke-width":1,"pointer-events":"none"});
@@ -676,11 +730,18 @@ function draw(){
   svg.onpointerleave=()=>{if(!document.activeElement?.hasAttribute('data-ladder-model'))Ladder.hide()};
   // legend
   const lg=$("legend");lg.innerHTML="";
+  {const ICON={recommended:'<circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5"/>',mid:'<circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3.5 2.5"/>',budget:'<rect x="2.5" y="2.5" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.25"/>'};
+   const found={};svg.querySelectorAll("[data-tier]").forEach(g=>{(found[g.dataset.tier]=found[g.dataset.tier]||[]).push(g.dataset.pick)});
+   const tk=$("tier-key");tk.innerHTML="";tk.hidden=!Object.keys(found).length;
+   ["recommended","mid","budget"].filter(t=>found[t]).forEach(t=>{const bt=document.createElement("button");bt.type="button";bt.className="tier-chip";bt.dataset.t=t;
+     bt.innerHTML=`<svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true">${ICON[t]}</svg><b>${TIER_NAME[t]}</b> <span>${found[t].map(esc).join(", ")}</span>`;
+     bt.setAttribute("aria-label",`Highlight ${TIER_NAME[t]} picks on the chart: ${found[t].join(", ")}`);
+     const on=()=>{svg.dataset.hl=t},off=()=>{delete svg.dataset.hl};bt.onmouseenter=on;bt.onfocus=on;bt.onmouseleave=off;bt.onblur=off;bt.onclick=()=>{svg.dataset.hl===t?off():on()};tk.appendChild(bt)});}if(!draw._again&&Math.abs(Math.round($("chartbox").getBoundingClientRect().top+scrollY)-draw._top)>4){draw._again=1;try{draw()}finally{draw._again=0}return}
   if(single)models.forEach(mo=>lg.insertAdjacentHTML("beforeend",`<span><i class="sw" style="background:${colorFor(shownAll.find(p=>p.model===mo),true)}"></i>${mo}</span>`));
   else [...new Set(shownAll.map(p=>p.vendor))].forEach(v=>lg.insertAdjacentHTML("beforeend",`<span><i class="sw" style="background:${css(VCOL[v])}"></i>${v}</span>`));
   if(ghosts.length)lg.insertAdjacentHTML("beforeend",`<span><i class="sw" style="background:${css('--grid')};border:1px solid ${css('--ink-3')}"></i>Other vendors (filtered out)</span>`);
   if(!single&&hollow.size)lg.insertAdjacentHTML("beforeend",`<span>hollow marker = ${[...hollow].map(esc).join(", ")}</span>`);
-  lg.insertAdjacentHTML("beforeend",`<span>&#9670; flagship &middot; &#9679; mid &middot; &#9650; small</span><span>&#9711; ring = Recommended &middot; dashed ring = Mid-value &middot; &#9633; square = Budget choice</span>${p3.size?`<span><i class="sw" style="background:${css('--accent')};border-radius:50%"></i>3-axis Pareto (quality, cost, speed)</span>`:""}${st.fline?`<span>- - ${b.lower?"fastest":"best score"} staircase</span>`:""}<span><i class="sw" style="background:${css(VCOL.Local)}"></i>large dot = local model</span>`);
+  lg.insertAdjacentHTML("beforeend",`<span>&#9670; flagship &middot; &#9679; mid &middot; &#9650; small</span>${p3.size?`<span><i class="sw" style="background:${css('--accent')};border-radius:50%"></i>3-axis Pareto (quality, cost, speed)</span>`:""}${st.fline?`<span>- - ${b.lower?"fastest":"best score"} staircase</span>`:""}<span><i class="sw" style="background:${css(VCOL.Local)}"></i>large dot = local model</span>`);
   const benchmarkContext = st.bench === "omni" ? omniscienceContext(shownAll) : "";
   $("cnote").textContent=[pickCaption(task), benchmarkContext].filter(Boolean).join(" ")+(b.src==="vendor"?" Vendor charts are read from images, so values are approximate.":"")+(b.src==="vendor"&&DATA.vendor_charts[b.key||st.bench].source_note?" "+DATA.vendor_charts[b.key||st.bench].source_note:"")+(!all.length?` None of the selected vendors has a scored point on this test. Gray markers show the others.`:"")+(hiddenBySpeed?` Hidden by speed cap (<=${st.maxTime}m): ${hiddenBySpeed} setting(s).`:"")+(hiddenByScope?` Hidden by ${st.scope} filter: ${hiddenByScope} beaten setting(s).`:"")+(missing.length?` Not plotted: ${[...new Set(missing.map(p=>p.model))].join(", ")} has no published ${b.name} score.`:"")+(nocost.length?` Not plotted, no published cost: ${nocost.map(p=>p.model+" "+p.effort+" ("+p.score+b.unit+")").join(", ")}.`:"");
   table();spots();
