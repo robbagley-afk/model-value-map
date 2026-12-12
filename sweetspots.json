@@ -165,8 +165,8 @@
      ]
     },
     "Google": {
-     "pick": "Gemini 4 Argon high ($1.62, 1631  Elo) Paid Standard API evidence; Antigravity access not verified by this review, so confirm the current product/plan selector. Current v5.0.2 API task estimate: $7.06/task at standard rates, an unchanged-token estimate after the introductory offer ended. Historical benchmark costs stay frozen separately.",
-     "upgrade": "For an unavailable Argon surface, select an available measured model and verify output. Flash medium: v5.0.2 index 30.08, Terminal-Bench 4.1 19.70%, $2.61 per API task at the introductory rates. Historical v4.3.2 no-tools HLE high48% uses its separate $3.49 cost. API price does not measure Antigravity plan usage.",
+     "pick": "Gemini 4 Argon high ($1.62, 1631  Elo) Historical benchmark reference. Current v5.0.2 Argon standard-price estimate before the redirect is $7.06/task at unchanged token usage. Google redirects the Argon API model ID to Carbon at Carbon rates starting December 15, 2026.",
+     "upgrade": "For new API work use an available Gemini 4 model and verify the exact output on your task. Carbon uses a newer benchmark basket. Its scores cannot replace historical Argon scores on this axis.",
      "chart": {
       "recommended": "Gemini 4 Argon high"
      },
@@ -298,8 +298,10 @@
    "examples": "Multi-file changes, debugging and repository work",
    "bench": "tb",
    "best": "GPT-6.2 Sol high ($0.5636, 58.08% Terminal-Bench 4.1). Verify Work, Codex, or API access.",
-   "avoid": "Do not infer subscription usage or real-workload success from API benchmark cost. Use the facts row when names, dates or money must be correct.",
-   "avoid_settings": [],
+   "avoid": "Do not infer subscription usage or real-workload success from API benchmark cost. Use the facts row when names, dates or money must be correct. Skip GPT-6.3 Astra persistent for routine coding. It scores 63.64% on Terminal-Bench 4.1 at $18.53 versus xhigh at 66.67% and $2.74.",
+   "avoid_settings": [
+    "GPT-6.3 Astra persistent"
+   ],
    "vendors": {
     "Anthropic": {
      "pick": "Sonnet 5.5 max ($10.02, 65.15% Terminal-Bench 4.1) for broad multi-file work when the higher measured coding score matters.",
@@ -317,7 +319,7 @@
     },
     "OpenAI": {
      "pick": "GPT-6.2 Sol high ($0.5636, 58.08% Terminal-Bench 4.1). Verify Work, Codex, or API access.",
-     "upgrade": "Astra or higher effort requires task-specific evidence after failed coding checks.",
+     "upgrade": "After a failed coding check or for a verified higher quality floor, consider GPT-6.3 Astra xhigh (66.67% Terminal-Bench 4.1 at $2.74 per AA API task). Sol high scores 58.08% at $0.56. The premium buys about 3.77 points per cost doubling. Use a representative workload check before escalating.",
      "budget": "GPT-6.2 Sol low ($0.18, 37.87878788%)",
      "mid": "GPT-6.1 Sol medium ($0.36, 47.97979798%)",
      "chart": {
@@ -340,7 +342,8 @@
      },
      "callouts": [
       "New model not yet placed: Gemini 3.8 Flash medium ($2.61, 19.6969697%) is tracked but not yet reviewed for this row.",
-      "Reviewed: Gemini 4 Carbon high ($7.76, 66.161616%). Chart all three Carbon efforts. Carbon High adds 2.53 Terminal-Bench 4.1 points over Neon High at $7.76 versus $3.74, about 2.40 points per cost doubling. It adds 1.82 AutomationBench points over Neon Low at 8.8× cost, and 5.21 Index points over Neon Medium at 4.1× cost. Keep the existing Neon coding, relay and judgment defaults."
+      "Reviewed: Gemini 4 Carbon high ($7.76, 66.161616%). Chart all three Carbon efforts. Carbon High adds 2.53 Terminal-Bench 4.1 points over Neon High at $7.76 versus $3.74, about 2.40 points per cost doubling. It adds 1.82 AutomationBench points over Neon Low at 8.8× cost, and 5.21 Index points over Neon Medium at 4.1× cost. Keep the existing Neon coding, relay and judgment defaults.",
+      "Cheaper elsewhere: OpenAI GPT-6.3 Astra high scores 64.14141414% vs 63.63636364% at $1.95 per task, 52% of the cost. API cost, not subscription usage."
      ]
     },
     "Local": {
@@ -413,7 +416,8 @@
      },
      "callouts": [
       "New model not yet placed: Gemini 3.8 Flash medium ($2.61, 19.6969697%) is tracked but not yet reviewed for this row.",
-      "New model not yet placed: Gemini 4 Carbon high ($7.76, 66.161616%) is tracked but not yet reviewed for this row."
+      "New model not yet placed: Gemini 4 Carbon high ($7.76, 66.161616%) is tracked but not yet reviewed for this row.",
+      "Cheaper elsewhere: OpenAI GPT-6.3 Astra high scores 64.14141414% vs 63.63636364% at $1.95 per task, 52% of the cost. API cost, not subscription usage."
      ]
     },
     "Local": {
@@ -470,8 +474,8 @@
      ]
     },
     "Google": {
-     "pick": "Gemini 4 Argon high ($1.62, 57%) Paid Standard API evidence; Antigravity access not verified by this review, so confirm the current product/plan selector. Current v5.0.2 API task estimate: $3.53 through November 30; $7.06/task from December 1 assuming unchanged tokens. Historical benchmark costs stay frozen separately.",
-     "upgrade": "For an unavailable Argon surface, select an available measured model and verify output. Flash medium: v5.0.2 index 30.08, Terminal-Bench 4.1 19.70%, $2.61 per API task at the introductory rates. Historical v4.3.2 no-tools HLE high48% uses its separate $3.49 cost. API price does not measure Antigravity plan usage.",
+     "pick": "Gemini 4 Argon high ($1.62, 57%) Historical benchmark reference. Current v5.0.2 Argon standard-price estimate before the redirect is $7.06/task at unchanged token usage. Google redirects the Argon API model ID to Carbon at Carbon rates starting December 15, 2026.",
+     "upgrade": "For new API work use an available Gemini 4 model and verify the exact output on your task. Carbon uses a newer benchmark basket. Its scores cannot replace historical Argon scores on this axis.",
      "chart": {
       "recommended": "Gemini 4 Argon high"
      },
@@ -503,8 +507,10 @@
    "examples": "Branching tool-assisted requests; tool-free writing and facts use their specific rows",
    "bench": "index",
    "best": "GPT-6.2 Sol medium ($0.4061, index 52.43). Verify Work, Codex, or API access.",
-   "avoid": "Do not infer subscription usage or real-workload success from API benchmark cost. Use the facts row when names, dates or money must be correct. GPT-6.2 Astra is reviewed as a premium escalation after failures. High adds 7.41 index points over Sol medium for 5.11x API task cost, about 3.15 points per doubling, below the guide. Max adds only 0.58 points above Astra xhigh for 1.59x cost. New models have no matched legacy GDPval or no-tools HLE evidence.",
-   "avoid_settings": [],
+   "avoid": "Do not infer subscription usage or real-workload success from API benchmark cost. Use the facts row when names, dates or money must be correct. GPT-6.2 Astra is reviewed as a premium escalation after failures. High adds 7.41 index points over Sol medium for 5.11x API task cost, about 3.15 points per doubling, below the guide. Max adds only 0.58 points above Astra xhigh for 1.59x cost. New models have no matched legacy GDPval or no-tools HLE evidence. GPT-6.3 Astra medium adds 4.82 Index points over Sol medium at 2.50 times the API cost, below the usual upgrade guide. Avoid GPT-6.3 Astra persistent for routine judgment. Max is higher on the Index at about one third of the API task cost.",
+   "avoid_settings": [
+    "GPT-6.3 Astra persistent"
+   ],
    "vendors": {
     "Anthropic": {
      "pick": "Fable 5.2 medium ($3.80, index 56.32) for complex branching judgment. For a straightforward tool relay, use the relay row.",
@@ -516,7 +522,7 @@
      },
      "callouts": [
       "New model not yet placed: Fable 5.1 xhigh ($10.85, 50.040822) is tracked but not yet reviewed for this row.",
-      "Cheaper elsewhere: OpenAI GPT-6.2 Sol max scores 57.257621 vs 56.322036 at $1.01 per task, 27% of the cost. API cost, not subscription usage."
+      "Cheaper elsewhere: OpenAI GPT-6.3 Astra medium scores 57.24150639 vs 56.322036 at $1.01 per task, 27% of the cost. API cost, not subscription usage."
      ]
     },
     "OpenAI": {
@@ -567,7 +573,7 @@
    }
   }
  ],
- "updated": "2026-12-06",
+ "updated": "2026-12-12",
  "review_note": "Reviewed November 28 in isolation with AA v5.0.2 and direct release records. Historical GDPval, SciCode and no-tools HLE stay paired with historical costs. API workloads and subscription allowances are separate.",
  "terra_guidance": {
   "heading": "When to use GPT-6.1 Terra",
