@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Benchmarks · AI Model Value Map</title>
+<link rel="icon" href="../favicon.ico">
+<style>
+@font-face{font-family:Archivo;src:url(../assets/fonts/archivo.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#f6f7f3;color:#182d29;font:17px/1.55 Archivo,system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:32px 5% 60px}nav,section{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+nav{border-bottom:1px solid #ced8d2;padding-bottom:20px}a{color:#086454;text-underline-offset:4px}
+h1{font-size:clamp(32px,6vw,60px);letter-spacing:-.045em;line-height:1.1;margin:44px 0 12px}
+h2{font-size:22px;margin:0}p{max-width:68ch;margin:8px 0 16px}
+article{background:white;border:1px solid #ced8d2;border-radius:16px;padding:clamp(16px,3vw,30px);flex:1 1 290px;min-width:0}
+header{background:#163f39;color:white;border-radius:16px;padding:clamp(18px,4vw,36px);margin:28px 0 20px}
+label{font-weight:bold}select,.go{font:inherit;padding:13px;border:0;border-radius:8px;max-width:100%}
+select{display:block;width:100%;margin:8px 0 20px;color:#163f39;background:white}
+.go{display:inline-block;background:#ccf49c;color:#17392e;font-weight:bold;text-decoration:none}
+footer{font-size:15px;margin-top:24px}small{display:block;color:#ddede5;margin-top:16px}
+</style></head><body><main>
+<nav><a href="../">← AI Model Value Map</a><a href="https://local.ai/hardware">All hardware ↗</a></nav>
+<h1>Local Benchmarks</h1>
+<p>Compare models on the computer you plan to use. Each link opens the current results on local.ai.</p>
+<header>
+<label for="machine">Hardware and memory</label>
+<select id="machine">
+<option value="gb10_121">DGX Spark · 128 GB</option>
+<option value="m3_ultra_96_60c">Mac Studio M3 Ultra · 96 GB</option>
+</select>
+<p id="hint" aria-live="polite">On DGX Spark, look for Qwen3.6 27B. Compare the Q4_K_M and FP8 variants separately.</p>
+<a class="go" id="results" href="https://local.ai/hardware/gb10_121">View DGX Spark results ↗</a>
+<small>Automatic import unavailable. Results stay on local.ai, which has no verified public export for reuse here.</small>
+</header>
+<section>
+<article><h2>Intelligence Index</h2><p>Higher scores indicate better task performance. The index combines three evaluations on a 0–100 scale.</p>
+<a href="https://local.ai/about">Read the methodology ↗</a></article>
+<article><h2>Task time</h2><p>Lower times mean faster completion. The measure combines median times for whole tasks, including steps before and after generation.</p>
+Compare the same model variant and quantization. A missing value means no result is available.</article>
+</section>
+<footer><p>These hardware measurements are separate from cloud pricing and rankings. Use measured results for each machine. DGX Spark scores cannot predict Apple Silicon performance.</p>
+<p><a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-super-vl-powers-specialized-agents-with-multimodal-reasoning/">NVIDIA Figure 4 ↗</a> shows historical Nemotron 3.5 Super VL agent results on DGX Spark. Its test differs from the live local.ai evaluation.</p></footer>
+</main><script>
+const machine=document.querySelector('#machine'), results=document.querySelector('#results'), hint=document.querySelector('#hint'), sparkHint=hint.textContent;
+function choose(){
+ const spark=machine.value==='gb10_121';
+ results.href='https://local.ai/hardware/'+machine.value;
+ results.textContent=spark?'View DGX Spark results ↗':'View Mac Studio results ↗';
+ hint.textContent=spark?sparkHint:'Use only measurements for this Mac Studio configuration. Check the memory size before comparing results.';
+}
+machine.addEventListener('change',choose);
+window.addEventListener('pageshow',choose);
+</script></body></html>
