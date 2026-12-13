@@ -16,20 +16,33 @@ label{font-weight:bold}select,.go{font:inherit;padding:13px;border:0;border-radi
 select{display:block;width:100%;margin:8px 0 20px;color:#163f39;background:white}
 .go{display:inline-block;background:#ccf49c;color:#17392e;font-weight:bold;text-decoration:none}
 footer{font-size:15px;margin-top:24px}small{display:block;color:#ddede5;margin-top:16px}
+.controls{display:grid;grid-template-columns:2fr 1fr;gap:14px}.rank{margin-bottom:22px}.rank ol{padding-left:24px}.rank li{padding:10px 0;border-bottom:1px solid #dae4dd}.rank strong{float:right;font-variant-numeric:tabular-nums}.rank a{display:inline-block}summary{cursor:pointer} @media(max-width:600px){.controls{grid-template-columns:1fr;gap:0}main{padding:20px 4%}body{font-size:16px}}
 </style></head><body><main>
 <nav><a href="../">← AI Model Value Map</a><a href="https://local.ai/hardware">All hardware ↗</a></nav>
 <h1>Local Benchmarks</h1>
 <p>Compare models on the computer you plan to use. Each link opens the current results on local.ai.</p>
 <header>
-<label for="machine">Hardware and memory</label>
-<select id="machine">
-<option value="gb10_121">DGX Spark · 128 GB</option>
-<option value="m3_ultra_96_60c">Mac Studio M3 Ultra · 96 GB</option>
-</select>
-<p id="hint" aria-live="polite">On DGX Spark, look for Qwen3.6 27B. Compare the Q4_K_M and FP8 variants separately.</p>
-<a class="go" id="results" href="https://local.ai/hardware/gb10_121">View DGX Spark results ↗</a>
-<small>Automatic import unavailable. Results stay on local.ai, which has no verified public export for reuse here.</small>
+<div class="controls"><label>Hardware<select id="machine">
+<option value="all">All hardware</option>
+<option value="mbp" selected>MacBook Pro M4 Pro</option>
+<option value="studio">Mac Studio M1 Ultra</option>
+<option value="imac">Intel iMac (2020)</option>
+<option value="spark">DGX Spark</option>
+<option value="ultra">Mac Studio M3 Ultra</option></select></label>
+<label>Memory<select id="memory"><option value="all">All sizes</option><option value="24" selected>24 GB</option><option value="64">64 GB</option><option value="96">96 GB</option><option value="128">128 GB</option></select></label></div>
+<div id="matches" aria-live="polite"></div>
+<small>Memory filters the hardware profiles. Model files need additional working memory for context and other apps. No automatic data import.</small>
 </header>
+<article class="rank"><h2>Published reasoning scores</h2>
+<p>GPQA Diamond · Graduate-level science questions, percent correct. These vendor scores apply to the model families across all hardware filters. Test settings vary. They do not measure the speed or accuracy of a particular local download.</p>
+<ol>
+<li><strong>82.3%</strong>Gemma 4 26B A4B</li>
+<li><strong>81.7%</strong>Qwen3.5 9B</li>
+<li><strong>78.8%</strong>Gemma 4 12B Unified</li>
+<li><strong>58.6%</strong>Gemma 4 E4B</li></ol>
+<a href="https://gemma.ai/models/gemma-4/model-card/">Google results ↗</a> · <a href="https://huggingface.co/Qwen/Qwen3.5-9B">Qwen results ↗</a>
+</article>
+<article class="rank"><h2>Browser automation</h2><p>For screenshot navigation, try <a href="https://hcompany.ai/blog/holo3.1">Holo 3.1 35B A3B</a> on a machine with room for the browser. The local.ai index combines GDPval (62%), GAIA (36%) and τ²-bench (2%). It does not rank browser completion rates.</p></article>
 <section>
 <article><h2>Intelligence Index</h2><p>Higher scores indicate better task performance. The index combines three evaluations on a 0–100 scale.</p>
 <a href="https://local.ai/about">Read the methodology ↗</a></article>
@@ -39,13 +52,29 @@ Compare the same model variant and quantization. A missing value means no result
 <footer><p>These hardware measurements are separate from cloud pricing and rankings. Use measured results for each machine. DGX Spark scores cannot predict Apple Silicon performance.</p>
 <p><a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-super-vl-powers-specialized-agents-with-multimodal-reasoning/">NVIDIA Figure 4 ↗</a> shows historical Nemotron 3.5 Super VL agent results on DGX Spark. Its test differs from the live local.ai evaluation.</p></footer>
 </main><script>
-const machine=document.querySelector('#machine'), results=document.querySelector('#results'), hint=document.querySelector('#hint'), sparkHint=hint.textContent;
+const machine=document.querySelector('#machine'), memory=document.querySelector('#memory'), matches=document.querySelector('#matches');
+const profiles={
+ mbp:[24,'https://local.ai/hardware/m4_pro_64_20c?hardware=m4_pro_64_20c&catalogHardware=m4_pro_64_20c&recommended=m4_pro_64_20c%3Af8d755501f1e0ce2f7aa352511c52538ff0a15b0d513723120323f905b8f262d&memory=24&maxMemory=24','M4 Pro catalog entry with a 24 GB filter. Confirm the GPU core count and memory on the source page.'],
+ studio:[64,null,'No verified M1 Ultra measurements on local.ai. No M3 Ultra results substituted.'],
+ imac:[64,null,'No verified matching benchmark. Intel system RAM and GPU memory are separate.'],
+ spark:[128,'https://local.ai/hardware/gb10_121','Compare Qwen3.6 27B Q4_K_M and FP8 separately.'],
+ ultra:[96,'https://local.ai/hardware/m3_ultra_96_60c','Measurements for the 60-core GPU configuration.']
+};
 function choose(){
- const spark=machine.value==='gb10_121';
- results.href='https://local.ai/hardware/'+machine.value;
- results.textContent=spark?'View DGX Spark results ↗':'View Mac Studio results ↗';
- hint.textContent=spark?sparkHint:'Use only measurements for this Mac Studio configuration. Check the memory size before comparing results.';
+ matches.replaceChildren();
+ for(const option of machine.options){
+ const key=option.value;
+ if(!profiles[key] || (machine.value!=='all' && machine.value!==key)) continue;
+ const [ram,url,note]=profiles[key];
+ if(memory.value!=='all' && +memory.value!==ram)continue;
+ const title=document.createElement('h2'),info=document.createElement('p'),link=document.createElement('a');
+ title.textContent=option.textContent+' · '+ram+' GB';info.textContent=note;
+ link.className='go';link.href=url||'https://local.ai/hardware';link.textContent=url?'View '+option.textContent+' results ↗':'Check hardware catalog ↗';
+ const row=document.createElement('div');row.style.marginBottom='20px';row.append(title,info,link);matches.append(row);
+ }
+ if(!matches.childElementCount)matches.textContent='No matching profile. Choose All sizes or All hardware.';
 }
-machine.addEventListener('change',choose);
-window.addEventListener('pageshow',choose);
+machine.onchange=()=>{memory.value=profiles[machine.value]?String(profiles[machine.value][0]):'all';choose()};
+memory.onchange=()=>{machine.value='all';choose()};
+window.addEventListener('pageshow',choose);choose();
 </script></body></html>
