@@ -544,6 +544,79 @@
      ]
     }
    }
+  },
+  {
+   "id": "coordinator",
+   "task": "AI team coordinator",
+   "examples": "Prioritize inbox work, delegate to eligible workers, reconcile handoffs, verify evidence and completion, manage exceptions; scripts handle routine relays.",
+   "bench": "omni",
+   "best": "GPT-6.2 Sol medium ($0.4736 per AA Index task) for bounded coordination; GPT-6.2 Sol high for complex lead judgment or failed acceptance checks. Verify actual platform and account access.",
+   "avoid": "Small historical local status/inbox comparison: four exact model-effort settings, two runs each, same protocol and AA v5.0.2 benchmark snapshot. Spearman rank correlations: Omniscience and reasoning (HLE) +0.80 each, Intelligence Index +0.40, AutomationBench -0.20. GPQA science +0.89 involved only two tied score levels and is not task representative. This is suggestive, not a validated predictor. Use local same-protocol coordinator quality and effort tests first, fact reliability and reasoning for lead judgment, and AutomationBench for execution and relays. No API cost is a subscription usage estimate. A separate tuned four-setting v4c status/inbox comparison (two dual-scored runs each; AA v5.1) also had AutomationBench -0.89, Index 0.00, Omniscience -0.45 and Terminal-Bench +0.45; HLE and GDPval were incomplete. Scores were tightly clustered/tied and same-protocol settings were few, so no universal public metric won both groups. In the historical local v4 status/inbox test GPT-6.1 Terra low and GPT-6.1 Terra medium both failed both repetitions. Do not use them as coordinator budget recommendations without a new representative pass.",
+   "avoid_settings": [
+    "GPT-6.1 Terra low",
+    "GPT-6.1 Terra medium"
+   ],
+   "vendors": {
+    "OpenAI": {
+     "pick": "GPT-6.2 Sol medium ($0.4736 per AA Index task) as a bounded starting coordinator setting. Earlier local GPT-6.1 Sol v4b status/inbox Low mean 18.75/20 vs Medium 19.5/20 (2 each). Newer model unqualified on that exact local suite.",
+     "upgrade": "Sol high for complex lead judgment or when Medium fails evidence, routing, or recovery checks. Fact reliability and reasoning are useful lead checks, but neither was a consistently validated public proxy across the local groups. AutomationBench did not rank either group well. Use AutomationBench for tool-heavy relay work. GPT-6.3 Astra medium achieved 40/40 once on a solo four-job run; Low was void before submission. That is not evidence of a native team advantage or an effort upgrade. Budget tiers from public charts are candidates only; Terra low and medium failed the matched local v4 checks. Verify a new setting before treating it as eligible.",
+     "exception": "Local coordinator results take priority; none of the public metrics were consistently predictive across two small matched status/inbox comparisons. AutomationBench rank correlation was negative in both (-0.20 and -0.89); use it for tool execution rather than a universal lead ranking. GPT-6.3 Astra low is cheaper and higher on Omniscience than Sol medium, but its local coordinator test was void before submission. Compare it on the same validated coordinator protocol before adopting it.",
+     "budget": "GPT-6.2 Sol low ($0.22, 24.76666667)",
+     "mid": "GPT-6.1 Terra high ($0.31, 27.76666667)",
+     "chart": {
+      "recommended": "GPT-6.2 Sol medium",
+      "budget": "GPT-6.2 Sol low",
+      "mid": "GPT-6.1 Terra high"
+     },
+     "callouts": [
+      "Rule exception: Local coordinator results take priority; none of the public metrics were consistently predictive across two small matched status/inbox comparisons. AutomationBench rank correlation was negative in both (-0.20 and -0.89); use it for tool execution rather than a universal lead ranking. GPT-6.3 Astra low is cheaper and higher on Omniscience than Sol medium, but its local coordinator test was void before submission. Compare it on the same validated coordinator protocol before adopting it.",
+      "Cheaper elsewhere: Google Gemini Helium low scores 36.76666667 vs 34.2 at $0.21 per task, 44% of the cost. API cost, not subscription usage."
+     ]
+    },
+    "Anthropic": {
+     "pick": "Sonnet 5.5 low ($0.6284 per AA Index task) for checked coordination. Tuned local v4c status/inbox scores were 19.5/20 in both runs; Opus 5.5 low scored 19.75 and 19.25.",
+     "upgrade": "Opus 5.5 low for difficult review or Fable 5.2 medium when complex branching judgment needs a stronger setting, if actually available; require failed checks or a demonstrated quality floor. Local protocols differ and no premium is established. Use matched local coordinator tests first; fact reliability and reasoning inform lead judgment, and AutomationBench informs tool execution. No public benchmark reliably ranked the two small local groups.",
+     "exception": "Local coordinator results take priority; none of the public metrics were consistently predictive across two small matched status/inbox comparisons. AutomationBench rank correlation was negative in both (-0.20 and -0.89); use it for tool execution rather than a universal lead ranking. Opus 5.5 low scores higher on public Omniscience, but tuned local status/inbox means tied. Start Sonnet low for bounded work; test Opus when checks fail.",
+     "chart": {
+      "recommended": "Sonnet 5.5 low"
+     },
+     "callouts": [
+      "Rule exception: Local coordinator results take priority; none of the public metrics were consistently predictive across two small matched status/inbox comparisons. AutomationBench rank correlation was negative in both (-0.20 and -0.89); use it for tool execution rather than a universal lead ranking. Opus 5.5 low scores higher on public Omniscience, but tuned local status/inbox means tied. Start Sonnet low for bounded work; test Opus when checks fail.",
+      "Cheaper elsewhere: Google Gemini Helium low scores 36.76666667 vs 20.26666667 at $0.21 per task, 33% of the cost. API cost, not subscription usage."
+     ]
+    },
+    "Google": {
+     "pick": "Gemini 4 Neon low ($1.0164 per AA Index task) with a checked worker route. Historical native Neon low/Hydrogen low plan-execute comparison passed all five four-job output trials, mean 39.4/40. Shared conversation roles were not isolated child workers.",
+     "upgrade": "Test Neon medium with worker effort fixed after a demonstrated coordinator error; no higher-effort native pair was tested. Use the tool-workflow row for actual multi-app relays. Use matched local coordinator tests first; fact reliability and reasoning inform lead judgment, and AutomationBench informs tool execution. No public benchmark reliably ranked the two small local groups.",
+     "exception": "Local coordinator results take priority; none of the public metrics were consistently predictive across two small matched status/inbox comparisons. AutomationBench rank correlation was negative in both (-0.20 and -0.89); use it for tool execution rather than a universal lead ranking.",
+     "budget": "Gemini Helium low ($0.21, 36.76666667)",
+     "chart": {
+      "recommended": "Gemini 4 Neon low",
+      "budget": "Gemini Helium low"
+     },
+     "callouts": [
+      "Rule exception: Local coordinator results take priority; none of the public metrics were consistently predictive across two small matched status/inbox comparisons. AutomationBench rank correlation was negative in both (-0.20 and -0.89); use it for tool execution rather than a universal lead ranking.",
+      "New model not yet placed: Gemini 4 Carbon high ($8.80, 53.5) is tracked but not yet reviewed for this row.",
+      "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.61, 46.26666667) is tracked but not yet reviewed for this row."
+     ]
+    },
+    "xAI": {
+     "pick": "Grok 4.7 low ($4.28 per AA Index task); provisional general-judgment starting point, no matched local coordinator qualification.",
+     "upgrade": "Increase effort only after failed verified coordinator acceptance checks; use fact/reasoning and workflow evidence for their respective responsibilities. Use matched local coordinator tests first; fact reliability and reasoning inform lead judgment, and AutomationBench informs tool execution. No public benchmark reliably ranked the two small local groups.",
+     "exception": "Local coordinator results take priority; none of the public metrics were consistently predictive across two small matched status/inbox comparisons. AutomationBench rank correlation was negative in both (-0.20 and -0.89); use it for tool execution rather than a universal lead ranking.",
+     "chart": {
+      "recommended": "Grok 4.7 low"
+     },
+     "callouts": [
+      "Rule exception: Local coordinator results take priority; none of the public metrics were consistently predictive across two small matched status/inbox comparisons. AutomationBench rank correlation was negative in both (-0.20 and -0.89); use it for tool execution rather than a universal lead ranking.",
+      "Cheaper elsewhere: Google Gemini Helium low scores 36.76666667 vs 27.4 at $0.21 per task, 5% of the cost. API cost, not subscription usage."
+     ]
+    },
+    "Local": {
+     "pick": "Not yet evaluated",
+     "upgrade": "No proven eligible standalone local coordinator setting; use a verified authorized platform and local representative checks."
+    }
+   }
   }
  ],
  "updated": "2026-12-19",

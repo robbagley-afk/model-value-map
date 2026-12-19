@@ -1,6 +1,6 @@
 # Model and Effort Guidance for ChatGPT and Codex
 Updated: 2026-12-19. Source: https://robbagley-afk.github.io/model-value-map/guidance-openai.md
-Revision: 7bbc6bf87127e4af08171ee9707b743130d301a2c9dcd1b82cada909633be6ea
+Revision: 249774c3348e845decf69b3d3e6156bf70307e0457ce01a125938e29fb14ca68
 
 ## How to use
 Use for ChatGPT, ChatGPT Edu and Codex. Recommend the listed pick first. Move to the upgrade only when the pick fails a check. Refresh installed instructions when Revision changes, even on the same date.
@@ -30,6 +30,7 @@ Source: https://artificialanalysis.ai/models/gpt-6-1-terra
 - **Small, clear coding fixes** (Clear-repro fixes and work to a spec, verified with relevant tests): GPT-6.2 Sol medium ($0.4736, 53.54% Terminal-Bench 4.1). Use a narrow spec, clear reproducer and deterministic acceptance checks.. Benchmark: Terminal-Bench 4.1 [benchmark]. Upgrade: Use GPT-6.2 Sol high if acceptance checks fail or the fix expands. Sol max and Astra medium/high/xhigh are available after specific higher-quality checks fail..
 - **Research and reasoning** (Math and analysis with independently checked answers, no automatic factual claims): GPT-6.1 Sol low ($0.13, 47% on historical HLE v4.3.2). Current comparable v5.1 evidence is unavailable for this model, so retain the historical label and date.. Benchmark: Humanity's Last Exam (no tools) (no version reported) [legacy AA v4.3.2]. Upgrade: Use a higher effort only after a failed task check. For live model comparisons use the current general agentic judgment settings..
 - **General agentic judgment** (Branching tool-assisted requests; tool-free writing and facts use their specific rows): GPT-6.2 Sol high ($0.6483, index 51.06). Verify Work/Codex/API access.. Benchmark: Artificial Analysis Intelligence Index 5.1 [benchmark]. Upgrade: Sol medium ($0.4736, 47.89) for bounded work that passes checks. Escalate to Sol xhigh or max, or GPT-6.3 Astra high, after failed checks or when verified quality floors warrant that premium..
+- **AI team coordinator** (Prioritize inbox work, delegate to eligible workers, reconcile handoffs, verify evidence and completion, manage exceptions; scripts handle routine relays.): GPT-6.2 Sol medium ($0.4736 per AA Index task) as a bounded starting coordinator setting. Earlier local GPT-6.1 Sol v4b status/inbox Low mean 18.75/20 vs Medium 19.5/20 (2 each). Newer model unqualified on that exact local suite.. Benchmark: AA-Omniscience 1.1 [benchmark]. Upgrade: Sol high for complex lead judgment or when Medium fails evidence, routing, or recovery checks. Fact reliability and reasoning are useful lead checks, but neither was a consistently validated public proxy across the local groups. AutomationBench did not rank either group well. Use AutomationBench for tool-heavy relay work. GPT-6.3 Astra medium achieved 40/40 once on a solo four-job run; Low was void before submission. That is not evidence of a native team advantage or an effort upgrade. Budget tiers from public charts are candidates only; Terra low and medium failed the matched local v4 checks. Verify a new setting before treating it as eligible..
 
 ## Team LM Studio server (default loaded model)
 - **Mechanical text work** (Fixed supplied-input classification, parsing and reformatting with code checks): Gemma 4 26B-A4B ($0) for long context, vision, and reformatting. Qwen3-14B 6-bit ($0) on client laptops for strict JSON extraction and triage. Benchmark: Local supplied-input tests (no version reported) [local evidence].
@@ -41,6 +42,7 @@ Source: https://artificialanalysis.ai/models/gpt-6-1-terra
 - **Small, clear coding fixes** (Clear-repro fixes and work to a spec, verified with relevant tests): Not yet evaluated. Benchmark: Terminal-Bench 4.1 [unmeasured].
 - **Research and reasoning** (Math and analysis with independently checked answers, no automatic factual claims): Not suitable. HLE 8.7% (Google card), money math 4/6 in-house. Benchmark: Humanity's Last Exam (no version reported) [vendor-reported and local arithmetic test].
 - **General agentic judgment** (Branching tool-assisted requests; tool-free writing and facts use their specific rows): Not suitable (historical v4.3.2 index 17). Benchmark: Artificial Analysis Intelligence Index 4.3.2 [legacy].
+- **AI team coordinator** (Prioritize inbox work, delegate to eligible workers, reconcile handoffs, verify evidence and completion, manage exceptions; scripts handle routine relays.): Not yet evaluated. Benchmark: AA-Omniscience 1.1 [unmeasured]. Upgrade: No proven eligible standalone local coordinator setting; use a verified authorized platform and local representative checks..
 
 ## Sources
 - https://artificialanalysis.ai/models/gpt-6-astra
