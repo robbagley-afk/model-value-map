@@ -86,6 +86,8 @@ button.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)
 .fsep{color:var(--rule);user-select:none;padding:0 2px}
 .fgrp{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
 .fcap{flex:1 1 260px;font-size:13px;line-height:1.45;color:var(--ink-2)}
+.xmode{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.xmode .lab{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-right:2px}
 button.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .chartbox{position:relative;width:100%;min-width:0}
 svg{display:block;width:100%;height:auto;font-family:var(--sans)}
@@ -275,6 +277,11 @@ header{gap:12px}
 <section class="card" aria-live="polite">
   <div class="cardhead"><h3 id="ctitle"></h3><span class="meta" id="cmeta">Score vs. cost</span><button type="button" id="chartSize" aria-pressed="false" aria-controls="chartbox">Full width</button></div>
   <p class="bench-explainer" id="bench-explainer"></p>
+  <div class="xmode" id="xmodectl" role="group" aria-label="Intelligence Index x axis" hidden>
+    <span class="lab">X axis</span>
+    <button type="button" class="chip" data-xmode="cost" aria-pressed="true">Cost per task</button>
+    <button type="button" class="chip" data-xmode="time" aria-pressed="false">Time per task</button>
+  </div>
   <div class="tier-key" id="tier-key" role="group" aria-label="Task picks on this chart" hidden></div>
   <div class="chartbox" id="chartbox"><svg id="chart" role="img" aria-labelledby="ctitle" aria-describedby="bench-explainer"></svg><div class="tip" id="tip" hidden></div></div>
   <div id="nearby" role="group" aria-label="Nearby points"></div><div class="legend" id="legend"></div>
@@ -409,9 +416,9 @@ const VCOL={Anthropic:"--v-anthropic",OpenAI:"--v-openai",Google:"--v-google",xA
 const TIER={"GPT-6.3 Astra":"flag","Gemini 4 Carbon":"flag","GPT-6.2 Sol":"mid","GPT-6.2 Astra":"flag","Gemini 4 Neon":"mid","GPT-6.1 Terra":"mid","Gemini 4 Argon":"flag","Gemini 4 Hydrogen":"mid","Gemini Helium":"mid","Fable 5.1":"flag","Fable 5.2":"flag","Opus 5.5":"flag","GPT-6 Astra":"flag","Sonnet 5.5":"mid","GPT-6.1 Sol":"mid","Gemini 3.8 Flash":"mid","Grok 4.7":"flag","Grok 4.6":"mid","Haiku 5.5":"small","GPT-6 Luna":"small","Gemma 4 26B-A4B":"small","Gemma 4 12B":"small","Qwen4 35B-A3B":"small","Qwen3 14B":"small","Haiku 4.5":"small"};
 const MODEL_SLOT={"GPT-6.3 Astra":"--m1","Gemini 4 Carbon":"--m1","GPT-6.2 Sol":"--m4","GPT-6.2 Astra":"--m4","Gemini 4 Neon":"--m4","GPT-6.1 Terra":"--m2","Gemini 4 Argon":"--m2","Gemini 4 Hydrogen":"--m3","Gemini Helium":"--m2","Fable 5.1":"--m4","Fable 5.2":"--m4","Sonnet 5.5":"--m1","Opus 5.5":"--m2","Haiku 5.5":"--m3","Haiku 4.5":"--m4","GPT-6.1 Sol":"--m1","GPT-6 Astra":"--m2","GPT-6 Luna":"--m3","Gemini 3.8 Flash":"--m1","Grok 4.7":"--m2","Grok 4.6":"--m1","Gemma 4 26B-A4B":"--m4","Gemma 4 12B":"--m4","Qwen4 35B-A3B":"--m4","Qwen3 14B":"--m4"};
 const EFF=["none","reasoning","minimal","low","medium","high","xhigh","max","persistent"];
-const st={bench:"index",vendors:new Set(DEFAULT_VENDORS),src:"aa",task:null,fline:true,flabels:false,scope:"all",maxTime:null};
-try{const s=JSON.parse(localStorage.getItem("mvm")||"null");if(s){st.bench=s.bench||st.bench;st.src=s.src||st.src;st.task=s.task||null;if(["all","near","frontier"].includes(s.scope))st.scope=s.scope;if(s.maxTime===3||s.maxTime===6)st.maxTime=s.maxTime}}catch(e){}
-function save(){try{localStorage.setItem("mvm",JSON.stringify({bench:st.bench,src:st.src,task:st.task,vendors:[...st.vendors],scope:st.scope,maxTime:st.maxTime}))}catch(e){}}
+const st={bench:"index",vendors:new Set(DEFAULT_VENDORS),src:"aa",task:null,fline:true,flabels:false,scope:"all",maxTime:null,indexX:"cost"};
+try{const s=JSON.parse(localStorage.getItem("mvm")||"null");if(s){st.bench=s.bench||st.bench;st.src=s.src||st.src;st.task=s.task||null;if(["all","near","frontier"].includes(s.scope))st.scope=s.scope;if(s.maxTime===3||s.maxTime===6)st.maxTime=s.maxTime;if(s.indexX==="cost"||s.indexX==="time")st.indexX=s.indexX}}catch(e){}
+function save(){try{localStorage.setItem("mvm",JSON.stringify({bench:st.bench,src:st.src,task:st.task,vendors:[...st.vendors],scope:st.scope,maxTime:st.maxTime,indexX:st.indexX}))}catch(e){}}
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const $=id=>document.getElementById(id);
 $("upd").textContent=DATA.updated;
@@ -533,10 +540,11 @@ const Ladder=(()=>{
   return {show,close,hide:()=>{if(!pinned)close()},bind,buttons,rows,esc,money};
 })();
 
-function ladderContext(){const b=BENCH[st.bench];return {src:b.src,key:b.key||st.bench,name:b.name,unit:b.unit}}
+function currentXMode(){const b=BENCH[st.bench];return b&&b.src==="aa"&&st.bench==="index"&&st.indexX==="time"?"time":"cost"}
+function ladderContext(){const b=BENCH[st.bench];return {src:b.src,key:b.key||st.bench,name:b.name,unit:b.unit,xMode:currentXMode()}}
 function points(){
   const b=BENCH[st.bench];
-  if(b.src==="aa") return DATA.aa.filter(p=>["gdp","sci","hle"].includes(st.bench)||!((DATA.aa_current_version_withheld||{}).rows||[]).includes(`${p.vendor}|${p.model}|${p.effort}`)).map(p=>({vendor:p.vendor,model:p.model,effort:p.effort,cost:(["gdp","sci","hle"].includes(st.bench)&&p.legacy_cost!==undefined?p.legacy_cost:p.cost),score:p[st.bench],time:p.time,src:p.src,note:p.note})).filter(p=>p.score!=null);
+  if(b.src==="aa") return DATA.aa.filter(p=>["gdp","sci","hle"].includes(st.bench)||!((DATA.aa_current_version_withheld||{}).rows||[]).includes(`${p.vendor}|${p.model}|${p.effort}`)).map(p=>({vendor:p.vendor,model:p.model,effort:p.effort,cost:(["gdp","sci","hle"].includes(st.bench)&&p.legacy_cost!==undefined?p.legacy_cost:p.cost),score:p[st.bench],time:p.time,src:p.src,note:p.note})).filter(p=>Number.isFinite(p.score));
   const vc=DATA.vendor_charts[b.key||st.bench];
   return vc.points.map(a=>({vendor:a[0],model:a[1],effort:a[2],cost:a[3],score:a[4],src:vc.src}));
 }
@@ -569,32 +577,96 @@ function effortSegments(points) {
   return segments;
 }
 
-function frontier(ps){
-  const lo=BENCH[st.bench].lower,k=lo?-1:1;
-  const s=ps.filter(p=>p.cost>0).sort((a,b)=>a.cost-b.cost||k*(b.score-a.score));const f=[];let best=-1e9;
-  for(const p of s){if(k*p.score>best){f.push(p);best=k*p.score}}return f;
+function isValidPositive(v) {
+  return typeof v === "number" && Number.isFinite(v) && v > 0;
+}
+function xValue(p, xMode = "cost") {
+  return xMode === "time" ? p.time : p.cost;
+}
+function isPlottable(p, xMode = "cost") {
+  if (!Number.isFinite(p.score)) return false;
+  if (xMode === "time") return isValidPositive(p.time);
+  return typeof p.cost === "number" && Number.isFinite(p.cost) && p.cost >= 0;
+}
+function fmtMin(t) {
+  if (!isValidPositive(t)) return "n/a";
+  return (t < 10 ? t.toFixed(2) : t.toFixed(1)) + " min";
+}
+function formatTickTime(t) {
+  return Number.isInteger(t) ? String(t) : String(Number(t.toFixed(2)));
+}
+function timeAxis(maxTime) {
+  const max = isValidPositive(maxTime) ? maxTime : 1;
+  const target = max * 1.05;
+  const rawStep = target / 7;
+  const mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
+  const norm = rawStep / mag;
+  const mult = norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10;
+  const step = mult * mag;
+  const x1 = Number((Math.ceil(target / step - 1e-9) * step).toFixed(6));
+  const ticks = [];
+  const count = Math.round(x1 / step);
+  for (let i = 0; i <= count; i++) ticks.push(Number((i * step).toFixed(6)));
+  return { x0: 0, x1, step, ticks };
+}
+function timeEffortSegments(points) {
+  const segments = [];
+  let segment = [];
+  const ordered = [...points].sort((a, b) => EFF.indexOf(a.effort) - EFF.indexOf(b.effort));
+  for (const point of ordered) {
+    if (!isValidPositive(point.time) || !Number.isFinite(point.score) ||
+        EFF.indexOf(point.effort) < EFF.indexOf("minimal")) continue;
+    const previous = segment.at(-1);
+    if (previous && (point.time <= previous.time ||
+        EFF.indexOf(point.effort) <= EFF.indexOf(previous.effort))) {
+      if (segment.length > 1) segments.push(segment);
+      segment = [];
+    }
+    segment.push(point);
+  }
+  if (segment.length > 1) segments.push(segment);
+  return segments;
+}
+
+function frontier(ps, xMode = "cost") {
+  const lo = BENCH[st.bench].lower, k = lo ? -1 : 1;
+  const s = ps
+    .filter(p => isValidPositive(xValue(p, xMode)) && Number.isFinite(p.score))
+    .sort((a, b) => xValue(a, xMode) - xValue(b, xMode) || k * (b.score - a.score));
+  const f = [];
+  let best = -Infinity;
+  for (const p of s) {
+    const sc = k * p.score;
+    const px = xValue(p, xMode);
+    if (sc > best || (xMode === "time" && f.length && px === xValue(f.at(-1), xMode) && sc === best)) {
+      f.push(p);
+      best = sc;
+    }
+  }
+  return f;
 }
 function pareto3d(ps){
-  const lo=BENCH[st.bench].lower,pts=ps.filter(p=>p.cost>0&&p.time!=null);
+  const lo=BENCH[st.bench].lower,pts=ps.filter(p=>isValidPositive(p.cost)&&isValidPositive(p.time)&&Number.isFinite(p.score));
   const better=(a,b)=>{
     const sA=lo?-a.score:a.score,sB=lo?-b.score:b.score;
     return sA>=sB&&a.cost<=b.cost&&a.time<=b.time&&(sA>sB||a.cost<b.cost||a.time<b.time);
   };
   return new Set(pts.filter(p=>!pts.some(o=>o!==p&&better(o,p))));
 }
-function nearFrontierSet(paid,f,p3){
-  const keep=new Set([...f,...p3]);
-  const lo=BENCH[st.bench].lower,rest=paid.filter(p=>!keep.has(p));
-  if(!f.length||!rest.length)return keep;
-  const gapOf=p=>{
-    let ref=null;
-    for(const q of f){if(q.cost<=p.cost)ref=q.score;else break}
-    if(ref==null)ref=lo?Math.max(...paid.map(x=>x.score)):Math.min(...paid.map(x=>x.score));
-    return Math.max(0,lo?(p.score-ref):(ref-p.score));
+function nearFrontierSet(paid, f, p3, xMode = "cost") {
+  const keep = new Set([...f, ...p3]);
+  const lo = BENCH[st.bench].lower, rest = paid.filter(p => !keep.has(p));
+  if (!f.length || !rest.length) return keep;
+  const gapOf = p => {
+    const px = xValue(p, xMode);
+    let ref = null;
+    for (const q of f) { if (xValue(q, xMode) <= px) ref = q.score; else break; }
+    if (ref == null) ref = lo ? Math.max(...paid.map(x => x.score)) : Math.min(...paid.map(x => x.score));
+    return Math.max(0, lo ? (p.score - ref) : (ref - p.score));
   };
-  rest.sort((a,b)=>gapOf(a)-gapOf(b));
-  const n=Math.ceil(rest.length*0.5);
-  for(let i=0;i<n;i++)keep.add(rest[i]);
+  rest.sort((a, b) => gapOf(a) - gapOf(b));
+  const n = Math.ceil(rest.length * 0.5);
+  for (let i = 0; i < n; i++) keep.add(rest[i]);
   return keep;
 }
 // The task shown on the chart: the one picked with "Show on chart", else the benchmark's default task or first task on this test.
@@ -617,58 +689,93 @@ sizeButton.onclick=()=>{
 };
 function draw(){
   nearby.replaceChildren();
-  Ladder.close();const b=BENCH[st.bench];const rawAll=points();const every=rawAll.filter(p=>p.cost!=null);const raw=rawAll.filter(p=>st.vendors.has(p.vendor));const all=raw.filter(p=>p.cost!=null);const nocost=raw.filter(p=>p.cost==null);const ghosts=every.filter(p=>!st.vendors.has(p.vendor));
+  Ladder.close();const b=BENCH[st.bench];const canTimeMode=b.src==="aa"&&st.bench==="index";const xMode=currentXMode();const isTime=xMode==="time";
+  if($("xmodectl")){$("xmodectl").hidden=!canTimeMode;document.querySelectorAll("#xmodectl [data-xmode]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.xmode===xMode)))}
+  const rawAll=points();const every=rawAll.filter(p=>isPlottable(p,xMode));const raw=rawAll.filter(p=>st.vendors.has(p.vendor));const all=raw.filter(p=>isPlottable(p,xMode));
+  const nocost=isTime?[]:raw.filter(p=>!isPlottable(p,"cost"));const notime=isTime?raw.filter(p=>!isPlottable(p,"time")):[];
+  const ghosts=every.filter(p=>!st.vendors.has(p.vendor));
   const canSpeed=b.src==="aa"&&st.bench!=="time";
   if($("speedctl"))$("speedctl").hidden=!canSpeed;
+  if($("fcap"))$("fcap").textContent=isTime?"The dashed staircase marks the best score at each inference time, and the shaded area marks beaten settings. Filter to Frontier or Near frontier to hide clutter, or cap task time with Speed.":"The dashed staircase marks the best setting at each price, and the shaded area marks beaten settings. Filter to Frontier or Near frontier to hide clutter, or cap task time with Speed.";
   const single=st.vendors.size===1;
   const legacy=["gdp","sci","hle"].includes(st.bench);
   const withheld=b.src==="aa"&&!legacy?DATA.aa.filter(p=>st.vendors.has(p.vendor)&&DATA.aa_current_version_withheld?.rows.includes(`${p.vendor}|${p.model}|${p.effort}`)):[];
-  const missing=b.src==="aa"?DATA.aa.filter(p=>st.vendors.has(p.vendor)&&p[st.bench]==null&&!withheld.includes(p)):[];
+  const missing=b.src==="aa"?DATA.aa.filter(p=>st.vendors.has(p.vendor)&&!Number.isFinite(p[st.bench])&&!withheld.includes(p)):[];
   $("ctitle").textContent=`${b.task}: ${b.name}`;
   const [measure, example] = BENCH_EXPLAINERS[b.explainer || b.key || st.bench];
-  $("bench-explainer").textContent = `${measure} Example: ${example}`;
-  $("cmeta").textContent=b.src==="aa"?"Artificial Analysis \u00b7 "+(b.lower?"minutes per Index task, lower is better":"cost per Index task"):"Vendor chart, read from image \u00b7 cost per attempt";
+  $("bench-explainer").textContent = isTime ? `${measure} Plotted against inference time in minutes per Intelligence Index task (higher score to upper left). Example: ${example}` : `${measure} Example: ${example}`;
+  $("cmeta").textContent=isTime?"Artificial Analysis \u00b7 inference time in minutes per Intelligence Index task":b.src==="aa"?"Artificial Analysis \u00b7 "+(b.lower?"minutes per Index task, lower is better":"cost per Index task"):"Vendor chart, read from image \u00b7 cost per attempt";
   const svg=$("chart");svg.innerHTML="";const W=Math.max(240,$("chartbox").clientWidth),H=Math.round(Math.min(720,Math.max(360,W*0.62),Math.max(380,innerHeight-(draw._top=Math.round($("chartbox").getBoundingClientRect().top+scrollY))-14)));
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
   const narrow=W<560;$("flabels").hidden=narrow;const m={l:narrow?44:56,r:narrow?16:120,t:16,b:46};
-  const local=every.filter(p=>p.cost===0),paid=all.filter(p=>p.cost>0),scaleP=every.filter(p=>p.cost>0);
+  const local=isTime?[]:every.filter(p=>p.cost===0),paid=isTime?all:all.filter(p=>p.cost>0);
+  const speedEvery=(isTime&&canSpeed&&st.maxTime!=null)?every.filter(p=>p.time<=st.maxTime):every;
+  const scaleP=isTime?(speedEvery.length?speedEvery:every):every.filter(p=>p.cost>0);
   const lane=local.length?(narrow?40:56):0;
-  if(!every.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" class="axl">No data on this test yet.</text>`;$("legend").innerHTML="";$("tier-key").hidden=true;$("cnote").textContent=withheld.length?`Historical only: ${[...new Set(withheld.map(p=>p.model))].join(", ")}. No comparable current-version score.`:"";table();spots();return}
-  let cmin=Math.min(...scaleP.map(p=>p.cost),0.1),cmax=Math.max(...scaleP.map(p=>p.cost),1);
-  const lx0=Math.floor(Math.log10(cmin*0.8)*2)/2,lx1=Math.ceil(Math.log10(cmax*1.25)*2)/2;
+  if(!every.length){const emptyMsg=isTime?"No measured inference time data for this test yet.":"No data on this test yet.";svg.innerHTML=`<title>${esc(emptyMsg)}</title><text x="${W/2}" y="${H/2}" text-anchor="middle" class="axl">${esc(emptyMsg)}</text>`;$("legend").innerHTML="";$("tier-key").hidden=true;$("cnote").textContent=[isTime?"Time axis: inference time in minutes per Intelligence Index task.":"",isTime?emptyMsg:"",withheld.length?`Historical only: ${[...new Set(withheld.map(p=>p.model))].join(", ")}. No comparable current-version score.`:"",isTime&&notime.length?`Not plotted, no published time: ${notime.map(p=>p.model+" "+p.effort+" ("+p.score+b.unit+")").join(", ")}.`:"",!isTime&&nocost.length?`Not plotted, no published cost: ${nocost.map(p=>p.model+" "+p.effort+" ("+p.score+b.unit+")").join(", ")}.`:""].filter(Boolean).join(" ");table();spots();return}
   let smin=Math.min(...every.map(p=>p.score)),smax=Math.max(...every.map(p=>p.score));
   const span=Math.max(smax-smin,1),step=b.unit===" Elo"?200:b.lower?5:span>60?20:10;
   const y0=b.lower?0:Math.floor((smin-span*0.08)/step)*step,y1=Math.ceil((smax+span*0.08)/step)*step;
-  const X=c=>m.l+lane+(Math.log10(c)-lx0)/(lx1-lx0)*(W-m.l-m.r-lane),Y=s=>m.t+(y1-s)/(y1-y0)*(H-m.t-m.b);
+  let X,tx=null;
+  if(isTime){
+    tx=timeAxis(Math.max(...scaleP.map(p=>p.time)));
+    X=t=>m.l+(t-tx.x0)/(tx.x1-tx.x0)*(W-m.l-m.r);
+  }else{
+    let cmin=Math.min(...scaleP.map(p=>p.cost),0.1),cmax=Math.max(...scaleP.map(p=>p.cost),1);
+    const lx0=Math.floor(Math.log10(cmin*0.8)*2)/2,lx1=Math.ceil(Math.log10(cmax*1.25)*2)/2;
+    X=c=>m.l+lane+(Math.log10(c)-lx0)/(lx1-lx0)*(W-m.l-m.r-lane);
+    tx={lx0,lx1};
+  }
+  const Y=s=>m.t+(y1-s)/(y1-y0)*(H-m.t-m.b);
   const ns="http://www.w3.org/2000/svg",g=document.createElementNS(ns,"g");svg.appendChild(g);const boxes=[];
   const free=(x,y,w,h)=>{if(boxes.some(b=>x<b.x+b.w&&x+w>b.x&&y<b.y+b.h&&y+h>b.y))return false;boxes.push({x,y,w,h});return true};
   const add=(tag,at,txt)=>{const e=document.createElementNS(ns,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;g.appendChild(e);return e};
   const addIn=(parent,tag,at)=>{const e=document.createElementNS(ns,tag);for(const k in at)e.setAttribute(k,at[k]);parent.appendChild(e);return e};
   const tipPts=[];
   for(let v=y0;v<=y1+1e-9;v+=step){add("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:css("--grid"),"stroke-width":1});add("text",{x:m.l-8,y:Y(v)+4,"text-anchor":"end",class:"tick"},v)}
-  const ticks=[0.001,0.002,0.005,0.01,0.02,0.05,0.1,0.2,0.5,1,2,5,10,20].filter(t=>Math.log10(t)>=lx0-1e-9&&Math.log10(t)<=lx1+1e-9);
-  ticks.forEach((t,i)=>{if((narrow&&i%2)||X(t)<m.l+lane+12)return;add("text",{x:X(t),y:H-m.b+18,"text-anchor":"middle",class:"tick"},t<1?String(t).replace(/^0/,""):t)});
-  add("line",{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:css("--ink-3"),"stroke-width":1});
-  add("text",{x:(m.l+lane+W-m.r)/2,y:H-8,"text-anchor":"middle",class:"axl"},"Cost per task, USD (log scale)");
-  if(lane){add("rect",{x:m.l+2,y:m.t,width:lane-8,height:H-m.t-m.b,fill:css("--grid"),opacity:.6});add("text",{x:m.l+lane/2-2,y:H-m.b+18,"text-anchor":"middle",class:"tick"},"local $0")}
-  ghosts.forEach(p=>{const x=p.cost>0?X(p.cost):m.l+lane/2-2;const c=add("circle",{cx:x,cy:Y(p.score),r:4,fill:css("--grid"),stroke:css("--ink-3"),"stroke-width":1,opacity:.8});const ti=document.createElementNS(ns,"title");ti.textContent=`${p.model} ${p.effort}: ${p.score}${b.unit} at ${fmt$(p.cost)} (filtered out)`;c.appendChild(ti)});
+  if(isTime){
+    tx.ticks.forEach((t,i)=>{
+      if(narrow&&tx.ticks.length>5&&i%2===1&&i!==tx.ticks.length-1)return;
+      const px=X(t);
+      add("line",{x1:px,x2:px,y1:m.t,y2:H-m.b,stroke:css("--grid"),"stroke-width":1});
+      add("text",{x:px,y:H-m.b+18,"text-anchor":"middle",class:"tick"},formatTickTime(t));
+    });
+    add("line",{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:css("--ink-3"),"stroke-width":1});
+    add("text",{x:(m.l+W-m.r)/2,y:H-8,"text-anchor":"middle",class:"axl"},"Inference time per task, min (linear scale)");
+  }else{
+    const ticks=[0.001,0.002,0.005,0.01,0.02,0.05,0.1,0.2,0.5,1,2,5,10,20].filter(t=>Math.log10(t)>=tx.lx0-1e-9&&Math.log10(t)<=tx.lx1+1e-9);
+    ticks.forEach((t,i)=>{if((narrow&&i%2)||X(t)<m.l+lane+12)return;add("text",{x:X(t),y:H-m.b+18,"text-anchor":"middle",class:"tick"},t<1?String(t).replace(/^0/,""):t)});
+    add("line",{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:css("--ink-3"),"stroke-width":1});
+    add("text",{x:(m.l+lane+W-m.r)/2,y:H-8,"text-anchor":"middle",class:"axl"},"Cost per task, USD (log scale)");
+    if(lane){add("rect",{x:m.l+2,y:m.t,width:lane-8,height:H-m.t-m.b,fill:css("--grid"),opacity:.6});add("text",{x:m.l+lane/2-2,y:H-m.b+18,"text-anchor":"middle",class:"tick"},"local $0")}
+  }
+  ghosts.forEach(p=>{if(isTime&&(p.time>tx.x1||(canSpeed&&st.maxTime!=null&&p.time>st.maxTime)))return;const x=isTime?X(p.time):(p.cost>0?X(p.cost):m.l+lane/2-2);const c=add("circle",{cx:x,cy:Y(p.score),r:4,fill:css("--grid"),stroke:css("--ink-3"),"stroke-width":1,opacity:.8});const ti=document.createElementNS(ns,"title");ti.textContent=isTime?`${p.model} ${p.effort}: ${p.score}${b.unit} in ${fmtMin(p.time)}${p.cost!=null?` (${fmt$(p.cost)})`:""} (filtered out)`:`${p.model} ${p.effort}: ${p.score}${b.unit} at ${fmt$(p.cost)} (filtered out)`;c.appendChild(ti)});
   // speed + frontier visibility
-  const paidSpeed=(canSpeed&&st.maxTime!=null)?paid.filter(p=>p.time!=null&&p.time<=st.maxTime):paid;
+  const paidSpeed=(canSpeed&&st.maxTime!=null)?paid.filter(p=>isValidPositive(p.time)&&p.time<=st.maxTime):paid;
   const hiddenBySpeed=paid.length-paidSpeed.length;
-  const f=frontier(paidSpeed),task=chartTask();
+  const f=frontier(paidSpeed,xMode),task=chartTask();
   const p3=canSpeed?pareto3d(paidSpeed):new Set();
   let shownPaid=paidSpeed;
   if(st.scope==="frontier")shownPaid=paidSpeed.filter(p=>f.includes(p));
-  else if(st.scope==="near"){const keep=nearFrontierSet(paidSpeed,f,p3);shownPaid=paidSpeed.filter(p=>keep.has(p))}
+  else if(st.scope==="near"){const keep=nearFrontierSet(paidSpeed,f,p3,xMode);shownPaid=paidSpeed.filter(p=>keep.has(p))}
   const hiddenByScope=paidSpeed.length-shownPaid.length;
-  const shownAll=[...all.filter(p=>p.cost===0),...shownPaid];
+  const shownAll=isTime?shownPaid:[...all.filter(p=>p.cost===0),...shownPaid];
+  if(all.length&&!paidSpeed.length&&canSpeed&&st.maxTime!=null){
+    add("text",{x:(m.l+lane+W-m.r)/2,y:(m.t+H-m.b)/2,"text-anchor":"middle",class:"axl"},isTime?`No settings with measured time \u2264 ${st.maxTime} min.`:`No settings match the speed cap (\u2264 ${st.maxTime} min).`);
+  }
   // staircase frontier + shaded dominated region
   if(st.fline&&f.length){
-    let dLine=`M${X(f[0].cost).toFixed(1)} ${Y(f[0].score).toFixed(1)}`;
-    for(let i=1;i<f.length;i++)dLine+=`H${X(f[i].cost).toFixed(1)} V${Y(f[i].score).toFixed(1)}`;
+    let dLine=`M${X(xValue(f[0],xMode)).toFixed(1)} ${Y(f[0].score).toFixed(1)}`;
+    let prevX=xValue(f[0],xMode),prevY=f[0].score;
+    for(let i=1;i<f.length;i++){
+      const fx=xValue(f[i],xMode),fy=f[i].score;
+      if(fx===prevX&&fy===prevY)continue;
+      dLine+=`H${X(fx).toFixed(1)} V${Y(fy).toFixed(1)}`;
+      prevX=fx;prevY=fy;
+    }
     dLine+=`H${(W-m.r).toFixed(1)}`;
     const yEdge=(b.lower?m.t:H-m.b).toFixed(1);
-    const dShade=dLine+`V${yEdge} H${X(f[0].cost).toFixed(1)} Z`;
+    const dShade=dLine+`V${yEdge} H${X(xValue(f[0],xMode)).toFixed(1)} Z`;
     add("path",{d:dShade,class:"fshade",fill:css("--ink-3"),opacity:.06,"pointer-events":"none"});
     add("path",{d:dLine,class:"fstep",fill:"none",stroke:css("--ink-3"),"stroke-width":1.5,"stroke-dasharray":"4 4"});
   }
@@ -677,12 +784,20 @@ function draw(){
   // Same vendor and size class share color and shape, so every model after the first in that group is drawn hollow.
   const kind=mo=>{const p=shownAll.find(q=>q.model===mo);return p.vendor+"|"+(p.vendor==="Local"?"local":TIER[mo]||"mid")};
   const hollow=new Set(models.filter((mo,i)=>models.slice(0,i).some(o=>kind(o)===kind(mo))));
+  const drawnTimeSegs=[];
   models.forEach(mo=>{
     const ps=shownAll.filter(p=>p.model===mo).sort((a,b)=>EFF.indexOf(a.effort)-EFF.indexOf(b.effort));const col=colorFor(ps[0],single);
-    for (const segment of effortSegments(ps)) add("polyline",{class:"effort-series",points:segment.map(p=>`${X(p.cost)},${Y(p.score)}`).join(" "),fill:"none",stroke:col,"stroke-width":2});
-    ps.forEach(p=>{const x=p.cost>0?X(p.cost):m.l+lane/2-2,y=Y(p.score);
+    if (isTime) {
+      for (const segment of timeEffortSegments(ps)) {
+        drawnTimeSegs.push(segment);
+        add("polyline",{class:"effort-series",points:segment.map(p=>`${X(p.time)},${Y(p.score)}`).join(" "),fill:"none",stroke:col,"stroke-width":2});
+      }
+    } else {
+      for (const segment of effortSegments(ps)) add("polyline",{class:"effort-series",points:segment.map(p=>`${X(p.cost)},${Y(p.score)}`).join(" "),fill:"none",stroke:col,"stroke-width":2});
+    }
+    ps.forEach(p=>{const x=isTime?X(p.time):(p.cost>0?X(p.cost):m.l+lane/2-2),y=Y(p.score);
       // One group per point. The invisible hit area and the marker both sit inside it, so the tooltip stays open while the pointer moves over either.
-      const pt=addIn(g,"g",{tabindex:0,role:"img","aria-label":`${p.model} ${p.effort}: ${p.score}${b.unit} at ${fmt$(p.cost)}`});
+      const pt=addIn(g,"g",{tabindex:0,role:"img","aria-label":isTime?`${p.model} ${p.effort}: ${p.score}${b.unit} in ${fmtMin(p.time)}${p.cost!=null?` (${fmt$(p.cost)})`:""}`:`${p.model} ${p.effort}: ${p.score}${b.unit} at ${fmt$(p.cost)}`});
 
       const mk=shape(pt,p.vendor==="Local"?"mid":TIER[p.model]||"mid",x,y,p.vendor==="Local"?10:6.5,col,css("--mark-ring"));
       if(hollow.has(mo)){mk.setAttribute("fill",css("--card")||css("--bg")||"#ffffff");mk.setAttribute("stroke",col);mk.setAttribute("stroke-width",2.25)}
@@ -700,10 +815,11 @@ function draw(){
       if (!narrow && ps.length > 1 && p.effort !== "none") {
         const shortModel = mo === "GPT-6 Luna" ? "Luna" : mo;
         const effort = p.effort === "medium" ? "med" : p.effort;
-        const nearAnotherLow = p.effort === "medium" && shownAll.some(q =>
-          q.model !== mo && q.effort === "low" && q.cost > 0 &&
-          Math.abs(X(q.cost) - x) < 20 && Math.abs(Y(q.score) - y) < 20
-        );
+        const nearAnotherLow = p.effort === "medium" && shownAll.some(q => {
+          const qx = xValue(q, xMode);
+          return q.model !== mo && q.effort === "low" && isValidPositive(qx) &&
+            Math.abs(X(qx) - x) < 20 && Math.abs(Y(q.score) - y) < 20;
+        });
         const qualified = p.effort === "minimal" || p.effort === "low" || nearAnotherLow;
         const text = qualified ? shortModel + " " + effort : effort;
         const width = text.length * 6.4;
@@ -727,16 +843,16 @@ function draw(){
       const show=()=>Ladder.show(pt,p,ladderContext(),{left:svg.getBoundingClientRect().left+x*svg.getBoundingClientRect().width/W,bottom:svg.getBoundingClientRect().top+y*svg.getBoundingClientRect().width/W});
       tipPts.push({x,y,show,pt,p});
     });
-    const last=ps[ps.length-1];if(!narrow&&(!st.flabels||onF.has(mo))){const lx=Math.min((last.cost>0?X(last.cost):m.l+lane/2)+10,W-m.r+8),w=mo.length*7;let ly=Y(last.score)+4;
+    const last=ps[ps.length-1];const lastX=isTime?X(last.time):(last.cost>0?X(last.cost):m.l+lane/2),lastCx=isTime?X(last.time):(last.cost>0?X(last.cost):m.l+lane/2-2);if(!narrow&&(!st.flabels||onF.has(mo))){const lx=Math.min(lastX+10,W-m.r+8),w=mo.length*7;let ly=Y(last.score)+4;
       // Keep the name next to its own top point: right side first, then left side, then farther up or down.
-      const lxL=(last.cost>0?X(last.cost):m.l+lane/2)-10,tries=[[lx,0,"start"],[lx,-14,"start"],[lx,14,"start"],[lxL,0,"end"],[lxL,-14,"end"],[lxL,14,"end"],[lx,-28,"start"],[lx,28,"start"],[lxL,-28,"end"],[lxL,28,"end"],[lx,-42,"start"],[lx,42,"start"],[lxL,-42,"end"],[lxL,42,"end"],[lx,-56,"start"],[lx,56,"start"],[lxL,-56,"end"],[lxL,56,"end"]];
+      const lxL=lastX-10,tries=[[lx,0,"start"],[lx,-14,"start"],[lx,14,"start"],[lxL,0,"end"],[lxL,-14,"end"],[lxL,14,"end"],[lx,-28,"start"],[lx,28,"start"],[lxL,-28,"end"],[lxL,28,"end"],[lx,-42,"start"],[lx,42,"start"],[lxL,-42,"end"],[lxL,42,"end"],[lx,-56,"start"],[lx,56,"start"],[lxL,-56,"end"],[lxL,56,"end"]];
       for(let k=70;k<=210;k+=14)tries.push([lx,-k,"start"],[lx,k,"start"],[lxL,-k,"end"],[lxL,k,"end"]);
       let placed=false;
       for(const [tx,d,an] of tries){
         const bx=an==="end"?tx-w:tx;
         if(bx<m.l||bx+w>W-3||ly+d-11<m.t||ly+d>H-m.b||!free(bx,ly+d-11,w,14))continue;
         if(Math.abs(d)>14){
-          const x=last.cost>0?X(last.cost):m.l+lane/2-2,y=Y(last.score);
+          const x=lastCx,y=Y(last.score);
           const endX=tx+(an==="end"?3:-3),endY=ly+d-4;
           const distance=Math.hypot(endX-x,endY-y);
           add("line",{x1:x+(endX-x)*7/distance,y1:y+(endY-y)*7/distance,x2:endX,y2:endY,
@@ -748,7 +864,12 @@ function draw(){
       if(!placed)add("text",{x:lx,y:ly,class:"mdl","text-anchor":"start"},mo)}
   });
   const segments=[];
-  models.forEach(mo=>{const ps=tipPts.filter(q=>q.p.model===mo).sort((a,b)=>EFF.indexOf(a.p.effort)-EFF.indexOf(b.p.effort));for(let i=1;i<ps.length;i++)segments.push([ps[i-1],ps[i]])});
+  if(isTime){
+    const byPoint=new Map(tipPts.map(q=>[q.p,q]));
+    for(const seg of drawnTimeSegs)for(let i=1;i<seg.length;i++){const a=byPoint.get(seg[i-1]),z=byPoint.get(seg[i]);if(a&&z)segments.push([a,z])}
+  }else{
+    models.forEach(mo=>{const ps=tipPts.filter(q=>q.p.model===mo).sort((a,b)=>EFF.indexOf(a.p.effort)-EFF.indexOf(b.p.effort));for(let i=1;i<ps.length;i++)segments.push([ps[i-1],ps[i]])});
+  }
   if(svg._compare)svg.removeEventListener("click",svg._compare,true);
   svg._compare=ev=>{
     const rect=svg.getBoundingClientRect(),scale=W/rect.width;
@@ -767,7 +888,7 @@ function draw(){
     nearby.onkeydown=e=>{if(e.key==="Escape")close.click()};
     for(const q of group){
       const btn=document.createElement("button"),p=q.p;
-      btn.textContent=p.model+" "+(p.effort||"")+" · "+p.score+(b.unit||"")+" · "+(p.cost>0?"$"+p.cost:fmt$(p.cost));
+      btn.textContent=isTime?p.model+" "+(p.effort||"")+" · "+p.score+(b.unit||"")+" · "+fmtMin(p.time)+(p.cost!=null?" · "+fmt$(p.cost):""):p.model+" "+(p.effort||"")+" · "+p.score+(b.unit||"")+" · "+(p.cost>0?"$"+p.cost:fmt$(p.cost));
       btn.onclick=()=>Ladder.show(q.pt,p,ladderContext(),null,true);
       nearby.append(btn);
     }
@@ -795,9 +916,9 @@ function draw(){
   else [...new Set(shownAll.map(p=>p.vendor))].forEach(v=>lg.insertAdjacentHTML("beforeend",`<span><i class="sw" style="background:${css(VCOL[v])}"></i>${v}</span>`));
   if(ghosts.length)lg.insertAdjacentHTML("beforeend",`<span><i class="sw" style="background:${css('--grid')};border:1px solid ${css('--ink-3')}"></i>Other vendors (filtered out)</span>`);
   if(!single&&hollow.size)lg.insertAdjacentHTML("beforeend",`<span>hollow marker = ${[...hollow].map(esc).join(", ")}</span>`);
-  lg.insertAdjacentHTML("beforeend",`<span>&#9670; flagship &middot; &#9679; mid &middot; &#9650; small</span>${p3.size?`<span><i class="sw" style="background:${css('--accent')};border-radius:50%"></i>3-axis Pareto (quality, cost, speed)</span>`:""}${st.fline?`<span>- - ${b.lower?"fastest":"best score"} staircase</span>`:""}<span><i class="sw" style="background:${css(VCOL.Local)}"></i>large dot = local model</span>`);
+  lg.insertAdjacentHTML("beforeend",`<span>&#9670; flagship &middot; &#9679; mid &middot; &#9650; small</span>${p3.size?`<span><i class="sw" style="background:${css('--accent')};border-radius:50%"></i>3-axis Pareto (quality, cost, speed)</span>`:""}${st.fline?`<span>- - ${b.lower?"fastest":"best score"} staircase</span>`:""}${!isTime||shownAll.some(p=>p.vendor==="Local")?`<span><i class="sw" style="background:${css(VCOL.Local)}"></i>large dot = local model</span>`:""}`);
   const benchmarkContext = st.bench === "omni" ? omniscienceContext(shownAll) : "";
-  $("cnote").textContent=[pickCaption(task), benchmarkContext].filter(Boolean).join(" ")+(b.src==="vendor"?" Vendor charts are read from images, so values are approximate.":"")+(b.src==="vendor"&&DATA.vendor_charts[b.key||st.bench].source_note?" "+DATA.vendor_charts[b.key||st.bench].source_note:"")+(!all.length?` None of the selected vendors has a scored point on this test. Gray markers show the others.`:"")+(hiddenBySpeed?` Hidden by speed cap (<=${st.maxTime}m): ${hiddenBySpeed} setting(s).`:"")+(hiddenByScope?` Hidden by ${st.scope} filter: ${hiddenByScope} beaten setting(s).`:"")+(withheld.length?` Historical only: ${[...new Set(withheld.map(p=>p.model))].join(", ")}. Current comparable scores unavailable for these settings.`:"")+(missing.length?` Not plotted: ${[...new Set(missing.map(p=>p.model))].join(", ")} has no published ${b.name} score.`:"")+(nocost.length?` Not plotted, no published cost: ${nocost.map(p=>p.model+" "+p.effort+" ("+p.score+b.unit+")").join(", ")}.`:"");
+  $("cnote").textContent=[isTime?"Time axis: inference time in minutes per Intelligence Index task.":"",pickCaption(task), benchmarkContext].filter(Boolean).join(" ")+(b.src==="vendor"?" Vendor charts are read from images, so values are approximate.":"")+(b.src==="vendor"&&DATA.vendor_charts[b.key||st.bench].source_note?" "+DATA.vendor_charts[b.key||st.bench].source_note:"")+(!all.length?(isTime?` None of the selected vendors has a measured inference time on this test.${ghosts.length?" Gray markers show the others.":""}`:` None of the selected vendors has a scored point on this test. Gray markers show the others.`):"")+(all.length&&!paidSpeed.length&&canSpeed&&st.maxTime!=null?` No settings match the speed cap (<=${st.maxTime}m).`:"")+(hiddenBySpeed?` Hidden by speed cap (<=${st.maxTime}m): ${hiddenBySpeed} setting(s).`:"")+(hiddenByScope?` Hidden by ${st.scope} filter: ${hiddenByScope} beaten setting(s).`:"")+(withheld.length?` Historical only: ${[...new Set(withheld.map(p=>p.model))].join(", ")}. Current comparable scores unavailable for these settings.`:"")+(missing.length?` Not plotted: ${[...new Set(missing.map(p=>p.model))].join(", ")} has no published ${b.name} score.`:"")+(notime.length?` Not plotted, no published time: ${notime.map(p=>p.model+" "+p.effort+" ("+p.score+b.unit+")").join(", ")}.`:"")+(nocost.length?` Not plotted, no published cost: ${nocost.map(p=>p.model+" "+p.effort+" ("+p.score+b.unit+")").join(", ")}.`:"");
   table();spots();
 }
 function fctl(){
@@ -811,6 +932,16 @@ function fctl(){
     const val=b.dataset.maxTime?Number(b.dataset.maxTime):null;
     b.setAttribute("aria-pressed",st.maxTime===val);
     b.onclick=()=>{st.maxTime=val;document.querySelectorAll("#speedctl [data-max-time]").forEach(x=>x.setAttribute("aria-pressed",x===b));save();draw()};
+  });
+  document.querySelectorAll("#xmodectl [data-xmode]").forEach(b=>{
+    b.setAttribute("aria-pressed",String(st.indexX===b.dataset.xmode));
+    b.onclick=()=>{
+      const next=b.dataset.xmode==="time"?"time":"cost";
+      if(st.indexX===next)return;
+      st.indexX=next;
+      document.querySelectorAll("#xmodectl [data-xmode]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+      save();draw();
+    };
   });
 }
 function omniscienceContext(points){
