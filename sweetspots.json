@@ -11,41 +11,42 @@
    "avoid_settings": [],
    "vendors": {
     "Anthropic": {
-     "pick": "Haiku 5.5 low ($0.18, 17.17 Index v5.1)",
+     "pick": "Haiku 5.5 low ($0.18, 17.17 Index v5.1.1)",
      "upgrade": "Use a higher effort only after a failed task check or when the input stops fitting a fixed transform. Haiku 5.5 medium is the first bounded retry; for branching workflows move to the relay row.",
-     "exception": "For supplied-input transforms, the $0.184 Haiku low setting is verified by deterministic schema/content checks. Haiku medium gives only 4.94 general Index points for 2.51× cost (3.7 points per doubling). Sonnet medium ($0.94, 27.87) and Opus low ($1.16, 31.77) are close calls on the general Index; Sonnet high ($1.98, 37.67) and higher Opus/Fable settings give paying general Index increases, but those mixed-task gains do not establish fewer failures in a verified fixed transform. Escalate only after a failed check.",
+     "exception": "A fixed transform with schema and content checks can start at $0.1844. Sonnet 5.6 low gains 28.75 Index points at $0.5562, but that broad workload does not measure the checked transformation. Escalate on failed checks.",
      "chart": {
       "recommended": "Haiku 5.5 low"
      },
      "callouts": [
-      "Rule exception: For supplied-input transforms, the $0.184 Haiku low setting is verified by deterministic schema/content checks. Haiku medium gives only 4.94 general Index points for 2.51× cost (3.7 points per doubling). Sonnet medium ($0.94, 27.87) and Opus low ($1.16, 31.77) are close calls on the general Index; Sonnet high ($1.98, 37.67) and higher Opus/Fable settings give paying general Index increases, but those mixed-task gains do not establish fewer failures in a verified fixed transform. Escalate only after a failed check.",
+      "Rule exception: A fixed transform with schema and content checks can start at $0.1844. Sonnet 5.6 low gains 28.75 Index points at $0.5562, but that broad workload does not measure the checked transformation. Escalate on failed checks.",
+      "New model not yet placed: Fable 5.2 max ($32.67, 61.88579928) is tracked but not yet reviewed for this row.",
       "Cheaper elsewhere: OpenAI GPT-6.1 Terra low scores 25.02421799 vs 17.16956168 at $0.08 per task, 42% of the cost. API cost, not subscription usage."
      ]
     },
     "OpenAI": {
      "pick": "GPT-6 Luna low ($0.0048, index 8.92) for narrow supplied-input transformations with schema and content checks. Use the relay row for tool workflows.",
      "upgrade": "Use GPT-6.1 Terra low after a failed transformation check or when more independent reasoning is required. Use the relay settings for branching tool work.",
-     "exception": "Sol medium/high/xhigh/max and Astra medium add 5.62–5.96 Index points per doubling over Luna low, but that mixed-workload benchmark does not establish benefit for narrowly specified transformations. Terra medium, Sol low, Terra high/xhigh/max and Astra low/high/xhigh/max are close calls (4.59–5.44 points per doubling). Prefer the 0.51-minute Luna task with deterministic checks for this narrow scope. Escalate after failure.",
+     "exception": "Luna low costs $0.0048 on the Index workload. Sol medium adds 38.97 Index points at $0.4736, about 5.9 per doubling. The mixed benchmark does not establish added reliability for a fixed transformation with deterministic checks. Escalate after failure.",
      "chart": {
       "recommended": "GPT-6 Luna low"
      },
      "callouts": [
-      "Rule exception: Sol medium/high/xhigh/max and Astra medium add 5.62–5.96 Index points per doubling over Luna low, but that mixed-workload benchmark does not establish benefit for narrowly specified transformations. Terra medium, Sol low, Terra high/xhigh/max and Astra low/high/xhigh/max are close calls (4.59–5.44 points per doubling). Prefer the 0.51-minute Luna task with deterministic checks for this narrow scope. Escalate after failure."
+      "Rule exception: Luna low costs $0.0048 on the Index workload. Sol medium adds 38.97 Index points at $0.4736, about 5.9 per doubling. The mixed benchmark does not establish added reliability for a fixed transformation with deterministic checks. Escalate after failure."
      ]
     },
     "Google": {
      "pick": "Gemini Helium low ($0.2093, Index 25.11). Narrow supplied-input transformations with deterministic schema and content checks. Verify Gemini API or eligible Antigravity access.",
      "upgrade": "Use Helium medium for a failed check, or the relay row for tool workflows.",
-     "exception": "Helium low gains 4.23 Index points over minimal ($0.2093 versus $0.1499) and is less costly and faster than the former Hydrogen low. Helium medium adds 14.82 Index points for 4.34x cost (6.99 points per doubling), Neon low adds 13.69 for 4.86x (6.00), and higher Hydrogen, Helium, Neon and Carbon settings also show paying mixed-workload gains. These broad tasks do not establish a benefit for a narrow verified supplied-input transformation. Upgrade when checks fail or task scope expands.",
+     "exception": "Helium low gains 4.23 points over minimal for 1.40× cost. Medium adds 14.82 points for 4.34× cost, about 7.0 per doubling. Start low for fixed inputs with deterministic checks. Escalate for failure or expanded scope.",
      "budget": "Gemini Helium minimal ($0.15, 20.8786486)",
      "chart": {
       "recommended": "Gemini Helium low",
       "budget": "Gemini Helium minimal"
      },
      "callouts": [
-      "Rule exception: Helium low gains 4.23 Index points over minimal ($0.2093 versus $0.1499) and is less costly and faster than the former Hydrogen low. Helium medium adds 14.82 Index points for 4.34x cost (6.99 points per doubling), Neon low adds 13.69 for 4.86x (6.00), and higher Hydrogen, Helium, Neon and Carbon settings also show paying mixed-workload gains. These broad tasks do not establish a benefit for a narrow verified supplied-input transformation. Upgrade when checks fail or task scope expands.",
-      "New model not yet placed: Gemini 4 Carbon high ($8.80, 55.12249079) is tracked but not yet reviewed for this row.",
-      "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.61, 49.92860988) is tracked but not yet reviewed for this row."
+      "Rule exception: Helium low gains 4.23 points over minimal for 1.40× cost. Medium adds 14.82 points for 4.34× cost, about 7.0 per doubling. Start low for fixed inputs with deterministic checks. Escalate for failure or expanded scope.",
+      "New model not yet placed: Gemini 4 Carbon high ($8.75, 55.31585298) is tracked but not yet reviewed for this row.",
+      "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.74, 50.88676284) is tracked but not yet reviewed for this row."
      ]
     },
     "Local": {
@@ -53,13 +54,13 @@
      "upgrade": "Use Qwen3-14B ($0) locally for strict JSON schema compliance (6/6 valid JSON, 0 syntax errors, 44/44 or 100% overall across 3 serial runs with temperature 0.0, prompted concise CoT, and schema example anchors; Gemma broke JSON on 1 to 2 of 6 extractions after audit). In the cloud, use Haiku 5.5 low ($0.18 current AA task cost)"
     },
     "xAI": {
-     "pick": "Grok 4.7 low ($4.28, 27.81 Index v5.1)",
-     "upgrade": "Use higher effort only after a failed check. High scores 33.31 at $11.31, 3.9 points per doubling.",
+     "pick": "Grok 4.7 low ($4.3779, 27.88 Index v5.1.1).",
+     "upgrade": "High scores 33.69 at $13.1321, about 3.7 points per doubling. Escalate on a failed check.",
      "chart": {
       "recommended": "Grok 4.7 low"
      },
      "callouts": [
-      "Cheaper elsewhere: OpenAI GPT-6.1 Terra medium scores 33.69830987 vs 27.81334826 at $0.20 per task, 5% of the cost. API cost, not subscription usage."
+      "Cheaper elsewhere: OpenAI GPT-6.1 Terra medium scores 33.69830987 vs 27.88477683 at $0.20 per task, 5% of the cost. API cost, not subscription usage."
      ]
     }
    }
@@ -69,50 +70,46 @@
    "task": "Scripted relays and tool workflows",
    "examples": "Branching connector runs, fixed-step handoffs and queue imports",
    "bench": "ab",
-   "best": "GPT-6.2 Sol xhigh ($0.7326, 68.58% AutomationBench-AA 1.5). Verify Work/Codex/API account access.",
+   "best": "Sonnet 5.6 low ($0.5562, 73.59% AutomationBench-AA 1.5) when Claude is eligible. GPT-6.2 Sol xhigh ($0.7326, 68.58%) for Work/Codex/API. Verify tools and account access.",
    "avoid": "Do not infer subscription usage or real-workload success from API benchmark cost. Use the facts row when names, dates or money must be correct.",
    "avoid_settings": [],
    "vendors": {
     "Anthropic": {
-     "pick": "Fable 5.2 low ($3.74, 64.31% AutomationBench-AA 1.5) AA tested Anthropic's Default Fallback configuration.",
-     "upgrade": "Upgrade only after a failed workload check. Fable 5.2 max gives 81.31% at $32.63, about 5.4 points per doubling, a close call with 8.7× cost. Use it only when workload failures or the required quality floor justify the premium.",
-     "exception": "Fable low is the lowest paying frontier stop. Its direct premium to Fable max costs 8.7× for 17.0 points (5.4 per doubling), a close call; choose the cheaper setting while workload checks pass.",
-     "budget": "Sonnet 5.5 high ($1.98, 49.60265206%)",
+     "pick": "Sonnet 5.6 low ($0.5562, 73.59% AutomationBench-AA 1.5).",
+     "upgrade": "Opus 5.6 medium scores 82.10% at $1.6224, 5.51 points per doubling over Sonnet low. Use it for a failed workflow check or a verified higher floor. Sonnet medium adds only 0.51 points for 1.33× cost.",
      "chart": {
-      "recommended": "Fable 5.2 low",
-      "budget": "Sonnet 5.5 high"
+      "recommended": "Sonnet 5.6 low"
      },
      "callouts": [
-      "Rule exception: Fable low is the lowest paying frontier stop. Its direct premium to Fable max costs 8.7× for 17.0 points (5.4 per doubling), a close call; choose the cheaper setting while workload checks pass.",
-      "Cheaper elsewhere: OpenAI GPT-6.2 Sol medium scores 64.72630345% vs 64.30975575% at $0.47 per task, 13% of the cost. API cost, not subscription usage."
+      "New model not yet placed: Fable 5.2 max ($32.67, 81.30891276%) is tracked but not yet reviewed for this row."
      ]
     },
     "OpenAI": {
      "pick": "GPT-6.2 Sol xhigh ($0.7326, 68.58% AutomationBench-AA 1.5). Verify Work/Codex/API account access.",
      "upgrade": "GPT-6.1 Terra low ($0.0783, 52.90%) for deterministic scripts with reliable checks, GPT-6.2 Sol high or medium for bounded work that passes checks. For a verified higher reliability floor, GPT-6.3 Astra high reaches 77.68% at $2.39.",
-     "exception": "Sol xhigh gains 1.17 points over high for 1.13× cost (6.63 points/doubling); max gains only 0.29. Astra high gains 9.10 points for 3.26× cost (5.33 points/doubling, a close call). Prefer lower cost when both meet the workflow checks. Astra medium 71.27% costs $1.20 and does not clear the direct upgrade rule. Terra low scores 52.90% at $0.0783, so the 15.67-point improvement to Sol xhigh is 4.86 points/doubling, another close call. Use Terra low for checked deterministic relays first. The xhigh setting applies to multi-step workflows that need higher measured completion. Astra xhigh gains only 5.21 points/doubling over Sol xhigh (80.05% at $3.37); use only after a failed workflow check.",
+     "exception": "Sol xhigh gains 1.17 points over high for 1.13× cost. Astra medium adds 2.69 points for 1.64× cost, about 3.75 per doubling. Astra high adds 9.10 for 3.27× cost, about 5.3 per doubling. Use Astra only for a demonstrated higher floor or failed task checks.",
      "budget": "GPT-6.1 Terra low ($0.08, 52.90420232%)",
      "chart": {
       "recommended": "GPT-6.2 Sol xhigh",
       "budget": "GPT-6.1 Terra low"
      },
      "callouts": [
-      "Rule exception: Sol xhigh gains 1.17 points over high for 1.13× cost (6.63 points/doubling); max gains only 0.29. Astra high gains 9.10 points for 3.26× cost (5.33 points/doubling, a close call). Prefer lower cost when both meet the workflow checks. Astra medium 71.27% costs $1.20 and does not clear the direct upgrade rule. Terra low scores 52.90% at $0.0783, so the 15.67-point improvement to Sol xhigh is 4.86 points/doubling, another close call. Use Terra low for checked deterministic relays first. The xhigh setting applies to multi-step workflows that need higher measured completion. Astra xhigh gains only 5.21 points/doubling over Sol xhigh (80.05% at $3.37); use only after a failed workflow check."
+      "Rule exception: Sol xhigh gains 1.17 points over high for 1.13× cost. Astra medium adds 2.69 points for 1.64× cost, about 3.75 per doubling. Astra high adds 9.10 for 3.27× cost, about 5.3 per doubling. Use Astra only for a demonstrated higher floor or failed task checks."
      ]
     },
     "Google": {
-     "pick": "Gemini 4 Neon high ($4.3887, 87.29% AutomationBench-AA 1.5). Verify Gemini API or paid Antigravity access.",
-     "upgrade": "Helium low ($0.2093, 60.69%) is the low-cost option for bounded, reversible scripts with deterministic checks. Neon xhigh adds 1.97 points for 1.71x task cost, below the upgrade guide. Escalate after a failed workload check.",
+     "pick": "Gemini 4 Neon high ($4.3637, 87.29% AutomationBench-AA 1.5).",
+     "upgrade": "Helium low ($0.2093, 60.69%) for checked reversible scripts. Neon xhigh adds 1.96 points for 1.73× cost. Escalate after a failed check.",
      "budget": "Gemini 4 Neon low ($1.02, 70.42087258%)",
-     "mid": "Gemini Helium high ($2.28, 80.5240575%)",
+     "mid": "Gemini Helium high ($2.25, 80.5240575%)",
      "chart": {
       "recommended": "Gemini 4 Neon high",
       "budget": "Gemini 4 Neon low",
       "mid": "Gemini Helium high"
      },
      "callouts": [
-      "New model not yet placed: Gemini 4 Carbon high ($8.80, 77.50735202%) is tracked but not yet reviewed for this row.",
-      "Reviewed: Gemini 4 Hydrogen xhigh ($3.61, 85.35602334%). Hydrogen xhigh scores 85.36% for $3.61, while Neon high scores 87.29% for $4.39, a paying 6.81 points per cost doubling. Helium low is the checked low-cost option at $0.2093 and 60.69%. Helium low also beats Hydrogen low on Index, AB, cost and measured time. Keep all four current Hydrogen efforts plotted and use task-specific checks."
+      "New model not yet placed: Gemini 4 Carbon high ($8.75, 77.50735202%) is tracked but not yet reviewed for this row.",
+      "Reviewed: Gemini 4 Hydrogen xhigh ($3.74, 85.35602334%). Hydrogen xhigh reaches 85.36% at $3.74. Neon high reaches 87.29% at $4.36, about 8.7 points per doubling. Keep all four Hydrogen efforts plotted. Helium low is the checked low-cost option."
      ]
     },
     "Local": {
@@ -120,15 +117,15 @@
      "upgrade": "Sonnet 5.5 low"
     },
     "xAI": {
-     "pick": "Grok 4.7 xhigh ($14.89, 68.67% AutomationBench-AA 1.5). The documented US regional endpoint uses a 10% token surcharge.",
-     "upgrade": "Grok 4.7 high scores 65.13% at $11.31; xhigh adds 3.55 points for 1.32× cost (9.0 per doubling). Low gives 50.20% at $4.28. Start with low for fixed verified inputs and use xhigh when branching tool workflows need the measured quality.",
-     "budget": "Grok 4.7 low ($4.28, 50.20000242%)",
+     "pick": "Grok 4.7 xhigh ($16.0742, 68.67% AutomationBench-AA 1.5).",
+     "upgrade": "High scores 65.13% at $13.1321. Xhigh adds 3.54 points for 1.22× cost. Use low ($4.3779, 50.20%) for fixed verified inputs.",
+     "budget": "Grok 4.7 low ($4.38, 50.20000242%)",
      "chart": {
       "recommended": "Grok 4.7 xhigh",
       "budget": "Grok 4.7 low"
      },
      "callouts": [
-      "Cheaper elsewhere: Google Gemini Helium medium scores 69.83395522% vs 68.674875% at $0.91 per task, 6% of the cost. API cost, not subscription usage."
+      "Cheaper elsewhere: Anthropic Sonnet 5.6 low scores 73.58751656% vs 68.674875% at $0.56 per task, 3% of the cost. API cost, not subscription usage."
      ]
     }
    }
@@ -168,9 +165,10 @@
     },
     "Google": {
      "pick": "Not yet evaluated",
-     "upgrade": "Gemini 4 Argon high ($1.62, 1631 Elo). Historical GDPval-AA reference only. Its API model ID redirects to Carbon at Carbon rates from December 15, 2026. For current supplied-facts work, verify actual output with an available model. Gemini Helium high has AA Briefcase Elo 1652.5 and $2.28 per Index task on the v5.1 workload. The prior GDPval score and cost describe a different benchmark and cannot support a current placement.",
+     "upgrade": "Argon high was 1631 Elo on historical GDPval-AA at $1.62. Its API now routes to Carbon. Helium high scores 1652.92 on AA Briefcase at $2.2512 per v5.1.1 Index task. These are different benchmarks. Check supplied facts.",
      "callouts": [
-      "New model not yet placed: Gemini 3.8 Flash high ($3.49, 1445) is tracked but not yet reviewed for this row."
+      "New model not yet placed: Gemini 3.8 Flash high ($3.49, 1445) is tracked but not yet reviewed for this row.",
+      "New model not yet placed: Gemini 4 Argon high ($1.62, 1631) is tracked but not yet reviewed for this row."
      ]
     },
     "Local": {
@@ -195,18 +193,21 @@
    "task": "People, messages, money, records",
    "examples": "Names, messages, payments and records checked against sources",
    "bench": "omni",
-   "best": "GPT-6.3 Astra low ($0.4077, +37.50 Omniscience v1.1). Cross-check names, amounts and records against primary sources.",
+   "best": "Opus 5.6 low ($1.4432, +64.80 Omniscience v1.1) for consequential checks on eligible Claude work. GPT-6.3 Astra low ($0.4077, +37.50) for OpenAI. Cross-check names, amounts and records against primary sources.",
    "avoid": "Do not infer subscription usage or real-workload success from API benchmark cost. Use the facts row when names, dates or money must be correct.",
    "avoid_settings": [],
    "vendors": {
     "Anthropic": {
-     "pick": "Fable 5.2 low ($3.74, 62.93 Omniscience) AA tested Anthropic's Default Fallback configuration.",
-     "upgrade": "Opus 5.5 low ($1.16, 39.03) is the cheaper measurable option. Fable low adds 23.90 points for 3.21× cost (14.2 points per doubling). Fable medium gives 63.50 for $4.61, only 1.9 points per doubling. Verify consequential claims against primary sources.",
-     "budget": "Opus 5.5 low ($1.16, 39.03333333)",
+     "pick": "Opus 5.6 low ($1.4432, 64.80 Omniscience).",
+     "upgrade": "Sonnet 5.6 low ($0.5562, 56.20) for routine checks. Opus gains 8.60 points, about 6.26 per doubling. Verify names and amounts against primary sources.",
+     "budget": "Sonnet 5.6 medium ($0.74, 56.76666667)",
      "chart": {
-      "recommended": "Fable 5.2 low",
-      "budget": "Opus 5.5 low"
-     }
+      "recommended": "Opus 5.6 low",
+      "budget": "Sonnet 5.6 medium"
+     },
+     "callouts": [
+      "Reviewed: Fable 5.2 max ($32.67, 66.76666667). Opus 5.6 low reaches 64.80 at $1.44 versus Fable low 62.93 at $3.74. Use Opus for verified factual work. Fable max adds 1.97 points over Opus low at $32.67."
+     ]
     },
     "OpenAI": {
      "pick": "GPT-6.3 Astra low ($0.4077, +37.50 Omniscience v1.1). Cross-check names, amounts and records against primary sources.",
@@ -219,17 +220,18 @@
     },
     "Google": {
      "pick": "Gemini 4 Neon low ($1.0164, AA-Omniscience 48.50). Verify Gemini API or paid Antigravity access. Independently verify consequential claims.",
-     "upgrade": "Neon medium adds 2.60 Omniscience points at 2.14x cost. Upgrade after a failed workload check.",
-     "exception": "The cheapest relevant comparison is Helium low, which scores 36.77 at $0.2093 versus Neon low's 48.50 at $1.0164. The 11.73-point gain for 4.86x cost is 5.15 points per doubling, a close call. Consequential claims justify the higher fact-quality score. Helium minimal is cheaper still but scores only 18.40. Verify the claims independently.",
+     "upgrade": "Neon medium adds 2.60 points for 2.14× cost. Upgrade after a failed source check.",
+     "exception": "Helium low scores 36.77 at $0.2093. Neon low gains 11.73 points for 4.86× cost, about 5.15 points per doubling. Use Neon for consequential records where the higher factual score matters. Verify primary sources.",
      "budget": "Gemini Helium low ($0.21, 36.76666667)",
      "chart": {
       "recommended": "Gemini 4 Neon low",
       "budget": "Gemini Helium low"
      },
      "callouts": [
-      "Rule exception: The cheapest relevant comparison is Helium low, which scores 36.77 at $0.2093 versus Neon low's 48.50 at $1.0164. The 11.73-point gain for 4.86x cost is 5.15 points per doubling, a close call. Consequential claims justify the higher fact-quality score. Helium minimal is cheaper still but scores only 18.40. Verify the claims independently.",
-      "New model not yet placed: Gemini 4 Carbon high ($8.80, 53.5) is tracked but not yet reviewed for this row.",
-      "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.61, 46.26666667) is tracked but not yet reviewed for this row."
+      "Rule exception: Helium low scores 36.77 at $0.2093. Neon low gains 11.73 points for 4.86× cost, about 5.15 points per doubling. Use Neon for consequential records where the higher factual score matters. Verify primary sources.",
+      "New model not yet placed: Gemini 4 Carbon high ($8.75, 53.5) is tracked but not yet reviewed for this row.",
+      "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.74, 46.26666667) is tracked but not yet reviewed for this row.",
+      "Cheaper elsewhere: Anthropic Sonnet 5.6 low scores 56.2 vs 48.5 at $0.56 per task, 55% of the cost. API cost, not subscription usage."
      ]
     },
     "Local": {
@@ -237,8 +239,8 @@
      "upgrade": "n/a"
     },
     "xAI": {
-     "pick": "Grok 4.7 low ($4.28, 27.40 Omniscience)",
-     "upgrade": "High provides 30.00 at $11.31, 1.9 points per doubling. Verify names, records and consequential claims against primary sources.",
+     "pick": "Grok 4.7 low ($4.3779, 27.40 Omniscience).",
+     "upgrade": "High scores 30.00 at $13.1321, about 1.6 points per doubling. Verify primary sources.",
      "chart": {
       "recommended": "Grok 4.7 low"
      },
@@ -258,8 +260,8 @@
    "avoid_settings": [],
    "vendors": {
     "Anthropic": {
-     "pick": "Opus 5.5 low ($1.16, 46.89% AutomationBench-AA 1.5); comparable OSWorld score unmeasured.",
-     "upgrade": "Opus low is cheaper than Haiku xhigh on the current AA workload ($1.16 vs $1.33) and scores higher on AutomationBench (46.89% vs 42.04%), Index (31.77 vs 31.21) and Omniscience (39.03 vs 7.83). Historical vendor OSWorld scores for Haiku and Sonnet remain evidence; no comparative browser reliability inferred. Use Fable 5.2 low for branching tool work only after a failed task check."
+     "pick": "Sonnet 5.6 low ($0.5562, 73.59% AutomationBench-AA 1.5 proxy).",
+     "upgrade": "Use Opus 5.6 low after failed tool checks. The workflow proxy has no matched OSWorld score. Verify browser actions directly."
     },
     "OpenAI": {
      "pick": "GPT-6.1 Terra low ($0.0783, 52.90% AutomationBench-AA 1.5) for simpler checked browser workflows in Work/Codex/API. GPT-6.2 Sol medium ($0.4736, 64.73%) for consequential multi-step tool work.",
@@ -285,26 +287,26 @@
    "examples": "Multi-file changes, debugging and repository work",
    "bench": "tb",
    "best": "GPT-6.2 Sol high ($0.6483, 58.08% Terminal-Bench 4.1). Verify Work, Codex or API access.",
-   "avoid": "Use task-specific quality checks. Avoid GPT-6.3 Astra persistent for routine coding. Its current AA v5.1 aggregate Index and task cost are unavailable; the earlier dated benchmark is historical.",
+   "avoid": "Avoid GPT-6.3 Astra persistent for routine coding. At $30.53 it scores 63.64% on Terminal-Bench 4.1 versus 66.67% for xhigh at $3.38. Verify actual acceptance tests.",
    "avoid_settings": [
     "GPT-6.3 Astra persistent"
    ],
    "vendors": {
     "Anthropic": {
-     "pick": "Sonnet 5.5 max ($12.25, 65.15% Terminal-Bench 4.1) for broad multi-file work when the higher measured coding score matters.",
-     "upgrade": "Opus 5.5 high gives 56.06% at $4.17. Sonnet max adds 9.09 points for 2.94× cost (5.8 points per doubling). For narrow reproducible changes use the small-fix row.",
-     "budget": "Opus 5.5 xhigh ($7.40, 59.5959596%)",
+     "pick": "Opus 5.6 medium ($1.6224, 66.16% Terminal-Bench 4.1).",
+     "upgrade": "Opus 5.6 low reaches 64.65% at $1.4432. Medium gains 1.52 points for 1.12× cost. High adds 1.52 more for 1.36× cost. Escalate only after failed checks.",
+     "budget": "Opus 5.6 low ($1.44, 64.64646465%)",
      "chart": {
-      "recommended": "Sonnet 5.5 max",
-      "budget": "Opus 5.5 xhigh"
+      "recommended": "Opus 5.6 medium",
+      "budget": "Opus 5.6 low"
      },
      "callouts": [
-      "Cheaper elsewhere: OpenAI GPT-6.3 Astra xhigh scores 66.66666667% vs 65.15151515% at $3.37 per task, 27% of the cost. API cost, not subscription usage."
+      "New model not yet placed: Fable 5.2 xhigh ($18.22, 62.12121212%) is tracked but not yet reviewed for this row."
      ]
     },
     "OpenAI": {
      "pick": "GPT-6.2 Sol high ($0.6483, 58.08% Terminal-Bench 4.1). Verify Work, Codex or API access.",
-     "upgrade": "After a failed coding check or verified higher floor, GPT-6.3 Astra xhigh reaches 66.67% at $3.37 (3.62 points per cost doubling over Sol high). Sol max and Astra medium are intermediate options, each with a lower gain per cost doubling from Sol high.",
+     "upgrade": "After a failed coding check or a verified higher floor, GPT-6.3 Astra xhigh reaches 66.67% at $3.3755. Astra medium reaches 60.61% at $1.2046. Check the actual change before escalating.",
      "budget": "GPT-6.2 Sol low ($0.22, 37.87878788%)",
      "mid": "GPT-6.3 Astra low ($0.41, 48.48484848%)",
      "chart": {
@@ -314,19 +316,19 @@
      }
     },
     "Google": {
-     "pick": "Gemini 4 Neon high ($4.3887, 63.64% Terminal-Bench 4.1). Verify Gemini API or paid Antigravity access.",
-     "upgrade": "Neon xhigh adds 1.52 points for 1.71x cost, and Carbon high adds 2.53 points for 2.01x cost. Escalate only after a failed task check.",
+     "pick": "Gemini 4 Neon high ($4.3637, 63.64% Terminal-Bench 4.1).",
+     "upgrade": "Helium high scores 58.59% at $2.2512. Neon high gains 5.05 points for 1.94× cost, a close call. Use Neon for broad coding or a failed Helium check. Neon xhigh and Carbon high add only 1.52 and 3.03 points.",
      "budget": "Gemini Helium medium ($0.91, 39.39393939%)",
-     "mid": "Gemini Helium high ($2.28, 58.08080808%)",
+     "mid": "Gemini Helium high ($2.25, 58.58585859%)",
      "chart": {
       "recommended": "Gemini 4 Neon high",
       "budget": "Gemini Helium medium",
       "mid": "Gemini Helium high"
      },
      "callouts": [
-      "Reviewed: Gemini 4 Carbon high ($8.80, 66.16161616%). Chart all three Carbon efforts. Carbon high adds 2.53 Terminal-Bench 4.1 points over Neon high at $8.80 versus $4.39, about 2.52 points per cost doubling. Neon high also exceeds Carbon high on current Index and AutomationBench-AA, with lower cost. Argon API redirects to Carbon rates; use Carbon only when account access or a demonstrated task requirement justifies its premium.",
-      "New model not yet placed: Gemini 4 Hydrogen high ($2.17, 56.06060606%) is tracked but not yet reviewed for this row.",
-      "Cheaper elsewhere: OpenAI GPT-6.3 Astra high scores 64.14141414% vs 63.63636364% at $2.39 per task, 54% of the cost. API cost, not subscription usage."
+      "Reviewed: Gemini 4 Carbon high ($8.75, 66.66666667%). Carbon high gains 3.03 Terminal-Bench points over Neon high at $8.75 versus $4.36, about 3.0 per doubling. Use only for a demonstrated higher floor or specific access requirement. Argon now routes to Carbon.",
+      "New model not yet placed: Gemini 4 Hydrogen high ($2.19, 56.06060606%) is tracked but not yet reviewed for this row.",
+      "Cheaper elsewhere: Anthropic Opus 5.6 low scores 64.64646465% vs 63.63636364% at $1.44 per task, 33% of the cost. API cost, not subscription usage."
      ]
     },
     "Local": {
@@ -334,15 +336,15 @@
      "upgrade": "n/a"
     },
     "xAI": {
-     "pick": "Grok 4.7 high ($11.31, 24.75% Terminal-Bench 4.1).",
-     "upgrade": "Low gives 16.16% at $4.28; high adds 8.59 points for 2.65× cost (6.1 per doubling). Xhigh costs more and scores lower. Use the cheapest setting that passes the coding checks.",
-     "budget": "Grok 4.7 low ($4.28, 16.16161616%)",
+     "pick": "Grok 4.7 high ($13.1321, 25.76% Terminal-Bench 4.1).",
+     "upgrade": "Low scores 16.16% at $4.3779. High gains 9.60 points for 3× cost. Xhigh costs more and scores lower. Verify acceptance tests.",
+     "budget": "Grok 4.7 low ($4.38, 16.16161616%)",
      "chart": {
       "recommended": "Grok 4.7 high",
       "budget": "Grok 4.7 low"
      },
      "callouts": [
-      "Cheaper elsewhere: OpenAI GPT-6.1 Terra medium scores 31.81818182% vs 24.74747475% at $0.20 per task, 2% of the cost. API cost, not subscription usage."
+      "Cheaper elsewhere: OpenAI GPT-6.1 Terra medium scores 31.81818182% vs 25.75757576% at $0.20 per task, 2% of the cost. API cost, not subscription usage."
      ]
     }
    }
@@ -357,23 +359,23 @@
    "avoid_settings": [],
    "vendors": {
     "Anthropic": {
-     "pick": "Opus 5.5 high ($4.17, 56.06% Terminal-Bench 4.1).",
-     "upgrade": "Escalate to Sonnet 5.5 max on a failed acceptance check or when it becomes a broad multi-file change.",
-     "exception": "Sonnet max adds 9.09 Terminal-Bench points over Opus high ($12.25 versus $4.17, 5.8 points per doubling), a paying direct upgrade. For bounded fixes, a clear reproducer and deterministic acceptance checks constrain the risk. Opus high passes when those checks succeed; Sonnet max is justified by failure or broader task scope.",
-     "budget": "Sonnet 5.5 high ($1.98, 43.93939394%)",
+     "pick": "Opus 5.6 low ($1.4432, 64.65% Terminal-Bench 4.1).",
+     "upgrade": "Use Opus 5.6 medium after failed acceptance checks or for broader changes.",
+     "exception": "Medium gains 1.52 points for 1.12× cost, about 9 per doubling. For a small fix with a reproducible failure and deterministic acceptance test, start low and rerun the test before paying for a retry.",
+     "budget": "Sonnet 5.6 medium ($0.74, 52.02020202%)",
      "chart": {
-      "recommended": "Opus 5.5 high",
-      "budget": "Sonnet 5.5 high"
+      "recommended": "Opus 5.6 low",
+      "budget": "Sonnet 5.6 medium"
      },
      "callouts": [
-      "Rule exception: Sonnet max adds 9.09 Terminal-Bench points over Opus high ($12.25 versus $4.17, 5.8 points per doubling), a paying direct upgrade. For bounded fixes, a clear reproducer and deterministic acceptance checks constrain the risk. Opus high passes when those checks succeed; Sonnet max is justified by failure or broader task scope.",
-      "Cheaper elsewhere: OpenAI GPT-6.2 Sol high scores 58.08080808% vs 56.06060606% at $0.65 per task, 16% of the cost. API cost, not subscription usage."
+      "Rule exception: Medium gains 1.52 points for 1.12× cost, about 9 per doubling. For a small fix with a reproducible failure and deterministic acceptance test, start low and rerun the test before paying for a retry.",
+      "New model not yet placed: Fable 5.2 xhigh ($18.22, 62.12121212%) is tracked but not yet reviewed for this row."
      ]
     },
     "OpenAI": {
      "pick": "GPT-6.2 Sol medium ($0.4736, 53.54% Terminal-Bench 4.1). Use a narrow spec, clear reproducer and deterministic acceptance checks.",
      "upgrade": "Use GPT-6.2 Sol high if acceptance checks fail or the fix expands. Sol max and Astra medium/high/xhigh are available after specific higher-quality checks fail.",
-     "exception": "Sol high adds 4.55 TB points at 1.37× API task cost (10.04 points/doubling). Sol max and Astra medium/high/xhigh are close calls (4.54–5.25 points/doubling), including higher cost and no representative narrow-fix first-pass reliability evidence. Medium 4.54 versus high 6.33 minutes on the AA Index workload; start here for bounded, testable changes and escalate after failed checks.",
+     "exception": "Sol high gains 4.55 points at 1.37× cost, about 10 per doubling. Astra medium gains 7.07 at 2.54× cost, about 5.3 per doubling. Start medium on narrow fixes with a deterministic reproducer. Escalate on a failed check.",
      "budget": "GPT-6.2 Sol low ($0.22, 37.87878788%)",
      "mid": "GPT-6.1 Terra high ($0.31, 42.92929293%)",
      "chart": {
@@ -382,23 +384,23 @@
       "mid": "GPT-6.1 Terra high"
      },
      "callouts": [
-      "Rule exception: Sol high adds 4.55 TB points at 1.37× API task cost (10.04 points/doubling). Sol max and Astra medium/high/xhigh are close calls (4.54–5.25 points/doubling), including higher cost and no representative narrow-fix first-pass reliability evidence. Medium 4.54 versus high 6.33 minutes on the AA Index workload; start here for bounded, testable changes and escalate after failed checks."
+      "Rule exception: Sol high gains 4.55 points at 1.37× cost, about 10 per doubling. Astra medium gains 7.07 at 2.54× cost, about 5.3 per doubling. Start medium on narrow fixes with a deterministic reproducer. Escalate on a failed check."
      ]
     },
     "Google": {
-     "pick": "Gemini Helium high ($2.2802, 58.08% Terminal-Bench 4.1). Verify the scope and exact acceptance checks.",
+     "pick": "Gemini Helium high ($2.2512, 58.59% Terminal-Bench 4.1).",
      "upgrade": "Use Neon high after failed checks or expanding scope.",
-     "exception": "Helium high gains 18.69 points over medium ($0.9090) for 2.51x cost. Neon high adds 5.56 points for 1.92x cost (5.88 per doubling), while Helium xhigh adds 3.54 points for 1.67x cost (4.80 per doubling, close call). Use the cheaper high setting for narrow deterministic acceptance checks; higher settings are justified after a failed check.",
+     "exception": "Helium high gains 19.19 points over medium at $0.9090. Neon high adds 5.05 points for 1.94× cost, about 5.3 per doubling. For a narrow fix, use a deterministic check before escalating.",
      "budget": "Gemini Helium medium ($0.91, 39.39393939%)",
      "chart": {
       "recommended": "Gemini Helium high",
       "budget": "Gemini Helium medium"
      },
      "callouts": [
-      "Rule exception: Helium high gains 18.69 points over medium ($0.9090) for 2.51x cost. Neon high adds 5.56 points for 1.92x cost (5.88 per doubling), while Helium xhigh adds 3.54 points for 1.67x cost (4.80 per doubling, close call). Use the cheaper high setting for narrow deterministic acceptance checks; higher settings are justified after a failed check.",
-      "New model not yet placed: Gemini 4 Carbon high ($8.80, 66.16161616%) is tracked but not yet reviewed for this row.",
-      "New model not yet placed: Gemini 4 Hydrogen high ($2.17, 56.06060606%) is tracked but not yet reviewed for this row.",
-      "Cheaper elsewhere: OpenAI GPT-6.2 Sol high scores 58.08080808% vs 58.08080808% at $0.65 per task, 28% of the cost. API cost, not subscription usage."
+      "Rule exception: Helium high gains 19.19 points over medium at $0.9090. Neon high adds 5.05 points for 1.94× cost, about 5.3 per doubling. For a narrow fix, use a deterministic check before escalating.",
+      "New model not yet placed: Gemini 4 Carbon high ($8.75, 66.66666667%) is tracked but not yet reviewed for this row.",
+      "New model not yet placed: Gemini 4 Hydrogen high ($2.19, 56.06060606%) is tracked but not yet reviewed for this row.",
+      "Cheaper elsewhere: OpenAI GPT-6.2 Sol max scores 60.1010101% vs 58.58585859% at $1.14 per task, 51% of the cost. API cost, not subscription usage."
      ]
     },
     "Local": {
@@ -406,15 +408,15 @@
      "upgrade": "n/a"
     },
     "xAI": {
-     "pick": "Grok 4.7 high ($11.31, 24.75% Terminal-Bench 4.1).",
-     "upgrade": "Low at $4.28 scores 16.16%; start with low for a clearly bounded mechanical change only if deterministic checks can prove success. High improves 8.59 points (6.1 per doubling); xhigh is dominated.",
-     "budget": "Grok 4.7 low ($4.28, 16.16161616%)",
+     "pick": "Grok 4.7 high ($13.1321, 25.76% Terminal-Bench 4.1).",
+     "upgrade": "Low scores 16.16% at $4.3779. High gains 9.60 points for 3× cost. Xhigh costs more and scores lower. Verify acceptance tests.",
+     "budget": "Grok 4.7 low ($4.38, 16.16161616%)",
      "chart": {
       "recommended": "Grok 4.7 high",
       "budget": "Grok 4.7 low"
      },
      "callouts": [
-      "Cheaper elsewhere: OpenAI GPT-6.1 Terra medium scores 31.81818182% vs 24.74747475% at $0.20 per task, 2% of the cost. API cost, not subscription usage."
+      "Cheaper elsewhere: OpenAI GPT-6.1 Terra medium scores 31.81818182% vs 25.75757576% at $0.20 per task, 2% of the cost. API cost, not subscription usage."
      ]
     }
    }
@@ -424,7 +426,7 @@
    "task": "Research and reasoning",
    "examples": "Math and analysis with independently checked answers, no automatic factual claims",
    "bench": "hle",
-   "best": "GPT-6.1 Sol low ($0.13, 47% on historical HLE v4.3.2). Current comparable v5.1 evidence is unavailable for this model, so retain the historical label and date. Compare historical evidence only and verify current availability.",
+   "best": "GPT-6.1 Sol low ($0.13, 47% on historical HLE v4.3.2). Current comparable v5.1.1 evidence is unavailable for this model, so retain the historical label and date. Compare historical evidence only and verify current availability.",
    "avoid": "Do not infer subscription usage or real-workload success from API benchmark cost. Use the facts row when names, dates or money must be correct.",
    "avoid_settings": [],
    "vendors": {
@@ -443,7 +445,7 @@
      ]
     },
     "OpenAI": {
-     "pick": "GPT-6.1 Sol low ($0.13, 47% on historical HLE v4.3.2). Current comparable v5.1 evidence is unavailable for this model, so retain the historical label and date.",
+     "pick": "GPT-6.1 Sol low ($0.13, 47% on historical HLE v4.3.2). Current comparable v5.1.1 evidence is unavailable for this model, so retain the historical label and date.",
      "upgrade": "Use a higher effort only after a failed task check. For live model comparisons use the current general agentic judgment settings.",
      "budget": "GPT-6 Luna max ($0.07, 39%)",
      "chart": {
@@ -456,9 +458,10 @@
     },
     "Google": {
      "pick": "Not yet evaluated",
-     "upgrade": "Gemini 4 Argon high ($1.62, 57%). Historical no-tools HLE reference only. Its API model ID redirects to Carbon at Carbon rates from December 15, 2026. For current research, verify a task-specific result. Gemini 4 Neon medium has 63.60% HLE-Diamond and $2.18 per Index task on v5.1. This newer benchmark does not replace historical no-tools HLE.",
+     "upgrade": "Argon high was 57% on historical no-tools HLE at $1.62. Its API now routes to Carbon. Neon medium scores 63.60% on HLE-Diamond at $2.1793 per v5.1.1 Index task. Verify a task-specific result.",
      "callouts": [
-      "New model not yet placed: Gemini 3.8 Flash high ($3.49, 48%) is tracked but not yet reviewed for this row."
+      "New model not yet placed: Gemini 3.8 Flash high ($3.49, 48%) is tracked but not yet reviewed for this row.",
+      "New model not yet placed: Gemini 4 Argon high ($1.62, 57%) is tracked but not yet reviewed for this row."
      ]
     },
     "Local": {
@@ -486,22 +489,22 @@
    "task": "General agentic judgment",
    "examples": "Branching tool-assisted requests; tool-free writing and facts use their specific rows",
    "bench": "index",
-   "best": "GPT-6.2 Sol high ($0.6483, index 51.06). Verify Work/Codex/API access.",
-   "avoid": "Use task-specific quality and availability checks. GPT-6.2 Astra lacks current comparable v5.1 evidence. GPT-6.3 Astra high scores 57.64 versus Sol high 51.06 at 3.69 times the API cost, 3.50 Index points per doubling. Avoid GPT-6.3 Astra persistent for routine judgment because comparable v5.1 aggregate Index and cost are unavailable.",
+   "best": "GPT-6.2 Sol high ($0.6483, index 51.06) for Work/Codex/API. Opus 5.6 low ($1.4432, 58.71) gains 6.62 points per doubling for eligible Claude work requiring higher quality.",
+   "avoid": "Avoid GPT-6.3 Astra persistent for routine judgment. Max scores 61.46 at $8.71 versus persistent 60.75 at $30.53. GPT-6.2 Astra has only historical evidence. Choose an available model and verify the result.",
    "avoid_settings": [
     "GPT-6.3 Astra persistent"
    ],
    "vendors": {
     "Anthropic": {
-     "pick": "Fable 5.2 medium ($4.61, 53.54 Index v5.1) for complex branching judgment.",
-     "upgrade": "Fable low scores 50.64 at $3.74; medium adds 2.90 Index points for 1.23× cost (9.6 per doubling). Only escalate to higher effort when task quality or failed checks justify it.",
-     "budget": "Fable 5.2 low ($3.74, 50.64216457)",
+     "pick": "Opus 5.6 low ($1.4432, 58.71 Index v5.1.1).",
+     "upgrade": "Sonnet 5.6 low is a bounded option at $0.5562 and 45.92. Opus medium adds only 0.20 points at $1.6224. Escalate for a failed check or a verified higher floor.",
+     "budget": "Sonnet 5.6 medium ($0.74, 49.06573754)",
      "chart": {
-      "recommended": "Fable 5.2 medium",
-      "budget": "Fable 5.2 low"
+      "recommended": "Opus 5.6 low",
+      "budget": "Sonnet 5.6 medium"
      },
      "callouts": [
-      "Cheaper elsewhere: OpenAI GPT-6.2 Sol max scores 53.80894028 vs 53.53763999 at $1.14 per task, 25% of the cost. API cost, not subscription usage."
+      "New model not yet placed: Fable 5.2 max ($32.67, 61.88579928) is tracked but not yet reviewed for this row."
      ]
     },
     "OpenAI": {
@@ -514,8 +517,8 @@
      }
     },
     "Google": {
-     "pick": "Gemini 4 Neon high ($4.3887, Index 56.83). Verify Gemini API or paid Antigravity access.",
-     "upgrade": "Neon xhigh adds 2.27 Index points for 1.71x cost, below the upgrade guide. Escalate after a failed task check.",
+     "pick": "Gemini 4 Neon high ($4.3637, 56.83 Index v5.1.1).",
+     "upgrade": "Neon xhigh adds 2.56 points for 1.73× cost. Escalate after a failed check.",
      "budget": "Gemini Helium medium ($0.91, 39.92453518)",
      "mid": "Gemini 4 Neon medium ($2.18, 50.50785113)",
      "chart": {
@@ -524,9 +527,9 @@
       "mid": "Gemini 4 Neon medium"
      },
      "callouts": [
-      "New model not yet placed: Gemini 4 Carbon high ($8.80, 55.12249079) is tracked but not yet reviewed for this row.",
-      "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.61, 49.92860988) is tracked but not yet reviewed for this row.",
-      "Cheaper elsewhere: OpenAI GPT-6.3 Astra high scores 57.63996014 vs 56.83184634 at $2.39 per task, 54% of the cost. API cost, not subscription usage."
+      "New model not yet placed: Gemini 4 Carbon high ($8.75, 55.31585298) is tracked but not yet reviewed for this row.",
+      "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.74, 50.88676284) is tracked but not yet reviewed for this row.",
+      "Cheaper elsewhere: Anthropic Opus 5.6 low scores 58.70713044 vs 56.83184634 at $1.44 per task, 33% of the cost. API cost, not subscription usage."
      ]
     },
     "Local": {
@@ -534,13 +537,13 @@
      "upgrade": "n/a"
     },
     "xAI": {
-     "pick": "Grok 4.7 low ($4.28, 27.81 Index v5.1)",
-     "upgrade": "High gives 33.31 at $11.31, 3.9 points per doubling. Use a higher setting after failed task checks.",
+     "pick": "Grok 4.7 low ($4.3779, 27.88 Index v5.1.1).",
+     "upgrade": "High scores 33.69 at $13.1321, about 3.7 points per doubling. Escalate on a failed check.",
      "chart": {
       "recommended": "Grok 4.7 low"
      },
      "callouts": [
-      "Cheaper elsewhere: OpenAI GPT-6.1 Terra medium scores 33.69830987 vs 27.81334826 at $0.20 per task, 5% of the cost. API cost, not subscription usage."
+      "Cheaper elsewhere: OpenAI GPT-6.1 Terra medium scores 33.69830987 vs 27.88477683 at $0.20 per task, 5% of the cost. API cost, not subscription usage."
      ]
     }
    }
@@ -551,16 +554,16 @@
    "examples": "Prioritize inbox work, delegate to eligible workers, reconcile handoffs, verify evidence and completion, manage exceptions; scripts handle routine relays.",
    "bench": "omni",
    "best": "GPT-6.2 Sol medium ($0.4736 per AA Index task) for bounded coordination; GPT-6.2 Sol high for complex lead judgment or failed acceptance checks. Verify actual platform and account access.",
-   "avoid": "Small historical local status/inbox comparison: four exact model-effort settings, two runs each, same protocol and AA v5.0.2 benchmark snapshot. Spearman rank correlations: Omniscience and reasoning (HLE) +0.80 each, Intelligence Index +0.40, AutomationBench -0.20. GPQA science +0.89 involved only two tied score levels and is not task representative. This is suggestive, not a validated predictor. Use local same-protocol coordinator quality and effort tests first, fact reliability and reasoning for lead judgment, and AutomationBench for execution and relays. No API cost is a subscription usage estimate. A separate tuned four-setting v4c status/inbox comparison (two dual-scored runs each; AA v5.1) also had AutomationBench -0.89, Index 0.00, Omniscience -0.45 and Terminal-Bench +0.45; HLE and GDPval were incomplete. Scores were tightly clustered/tied and same-protocol settings were few, so no universal public metric won both groups. In the historical local v4 status/inbox test GPT-6.1 Terra low and GPT-6.1 Terra medium both failed both repetitions. Do not use them as coordinator budget recommendations without a new representative pass.",
+   "avoid": "Small historical local status/inbox comparison: four exact model-effort settings, two runs each, same protocol and AA v5.0.2 benchmark snapshot. Spearman rank correlations: Omniscience and reasoning (HLE) +0.80 each, Intelligence Index +0.40, AutomationBench -0.20. GPQA science +0.89 involved only two tied score levels and is not task representative. This is suggestive, not a validated predictor. Use local same-protocol coordinator quality and effort tests first, fact reliability and reasoning for lead judgment, and AutomationBench for execution and relays. No API cost is a subscription usage estimate. A separate tuned four-setting v4c status/inbox comparison (two dual-scored runs each; AA v5.1) also had AutomationBench -0.89, Index 0.00, Omniscience -0.45 and Terminal-Bench +0.45; HLE and GDPval were incomplete. Scores were tightly clustered/tied and same-protocol settings were few, so no universal public metric won both groups. In the historical local v4 status/inbox test GPT-6.1 Terra low and GPT-6.1 Terra medium both failed both repetitions. Do not use them as coordinator budget recommendations without a new representative pass. December 21–22 local coordinator trials used the same cases and blind scoring. Sonnet 5.6 low and Opus 5.6 low each passed three trials. The four-job comparison used fixed Sonnet low workers. Check the actual routing and recovery outcomes.",
    "avoid_settings": [
     "GPT-6.1 Terra low",
     "GPT-6.1 Terra medium"
    ],
    "vendors": {
     "OpenAI": {
-     "pick": "GPT-6.2 Sol medium ($0.4736 per AA Index task) as a bounded starting coordinator setting. Earlier local GPT-6.1 Sol v4b status/inbox Low mean 18.75/20 vs Medium 19.5/20 (2 each). Newer model unqualified on that exact local suite.",
-     "upgrade": "Sol high for complex lead judgment or when Medium fails evidence, routing, or recovery checks. Fact reliability and reasoning are useful lead checks, but neither was a consistently validated public proxy across the local groups. AutomationBench did not rank either group well. Use AutomationBench for tool-heavy relay work. GPT-6.3 Astra medium achieved 40/40 once on a solo four-job run; Low was void before submission. That is not evidence of a native team advantage or an effort upgrade. Budget tiers from public charts are candidates only; Terra low and medium failed the matched local v4 checks. Verify a new setting before treating it as eligible.",
-     "exception": "Local coordinator results take priority; none of the public metrics were consistently predictive across two small matched status/inbox comparisons. AutomationBench rank correlation was negative in both (-0.20 and -0.89); use it for tool execution rather than a universal lead ranking. GPT-6.3 Astra low is cheaper and higher on Omniscience than Sol medium, but its local coordinator test was void before submission. Compare it on the same validated coordinator protocol before adopting it.",
+     "pick": "GPT-6.2 Sol medium ($0.4736 per AA Index task). Two local status/inbox trials averaged 19.50/20. Check evidence, routing and recovery.",
+     "upgrade": "Use Sol high for complex lead judgment after a failed check. A four-job trial at high missed one job threshold, so verify the actual outputs. Use the relay row for tool-heavy execution.",
+     "exception": "Astra low scores 37.50 Omniscience at $0.4077 versus Sol medium 34.20 at $0.4736. Its local coordinator test was void before submission. Sol medium passed both matched status/inbox trials. Public scores alone do not qualify a coordinator. Sol high and xhigh improve Omniscience, but the higher-effort four-job trial missed a job threshold. Verify the full workflow before upgrading.",
      "budget": "GPT-6.2 Sol low ($0.22, 24.76666667)",
      "mid": "GPT-6.1 Terra high ($0.31, 27.76666667)",
      "chart": {
@@ -569,46 +572,47 @@
       "mid": "GPT-6.1 Terra high"
      },
      "callouts": [
-      "Rule exception: Local coordinator results take priority; none of the public metrics were consistently predictive across two small matched status/inbox comparisons. AutomationBench rank correlation was negative in both (-0.20 and -0.89); use it for tool execution rather than a universal lead ranking. GPT-6.3 Astra low is cheaper and higher on Omniscience than Sol medium, but its local coordinator test was void before submission. Compare it on the same validated coordinator protocol before adopting it.",
+      "Rule exception: Astra low scores 37.50 Omniscience at $0.4077 versus Sol medium 34.20 at $0.4736. Its local coordinator test was void before submission. Sol medium passed both matched status/inbox trials. Public scores alone do not qualify a coordinator. Sol high and xhigh improve Omniscience, but the higher-effort four-job trial missed a job threshold. Verify the full workflow before upgrading.",
       "Cheaper elsewhere: Google Gemini Helium low scores 36.76666667 vs 34.2 at $0.21 per task, 44% of the cost. API cost, not subscription usage."
      ]
     },
     "Anthropic": {
-     "pick": "Sonnet 5.5 low ($0.6284 per AA Index task) for checked coordination. Tuned local v4c status/inbox scores were 19.5/20 in both runs; Opus 5.5 low scored 19.75 and 19.25.",
-     "upgrade": "Opus 5.5 low for difficult review or Fable 5.2 medium when complex branching judgment needs a stronger setting, if actually available; require failed checks or a demonstrated quality floor. Local protocols differ and no premium is established. Use matched local coordinator tests first; fact reliability and reasoning inform lead judgment, and AutomationBench informs tool execution. No public benchmark reliably ranked the two small local groups.",
-     "exception": "Local coordinator results take priority; none of the public metrics were consistently predictive across two small matched status/inbox comparisons. AutomationBench rank correlation was negative in both (-0.20 and -0.89); use it for tool execution rather than a universal lead ranking. Opus 5.5 low scores higher on public Omniscience, but tuned local status/inbox means tied. Start Sonnet low for bounded work; test Opus when checks fail.",
+     "pick": "Sonnet 5.6 low ($0.5562 per AA Index task). In three local coordinator trials it averaged 19.75/20, 41.1 seconds and $0.101 list cost. All passed.",
+     "upgrade": "Opus 5.6 low after failed lead checks. In the same trials it averaged 19.92/20 at 43.6 seconds and $0.182. Keep worker effort fixed when testing a change.",
+     "exception": "Local coordinator checks take priority. Sonnet low passed all three trials, including one unmetered preview. Opus low gains 8.60 Omniscience points for 2.59× API cost, but the 0.17-point local mean difference is within the observed 0.75-point judging variation. Sonnet medium also passed at $0.120 and 53.2 seconds. These small samples do not establish subscription savings. Opus medium scored 19.75/20 at $0.191 and 49 seconds. Its additional public score does not improve the matched local mean.",
      "chart": {
-      "recommended": "Sonnet 5.5 low"
+      "recommended": "Sonnet 5.6 low"
      },
      "callouts": [
-      "Rule exception: Local coordinator results take priority; none of the public metrics were consistently predictive across two small matched status/inbox comparisons. AutomationBench rank correlation was negative in both (-0.20 and -0.89); use it for tool execution rather than a universal lead ranking. Opus 5.5 low scores higher on public Omniscience, but tuned local status/inbox means tied. Start Sonnet low for bounded work; test Opus when checks fail.",
-      "Cheaper elsewhere: Google Gemini Helium low scores 36.76666667 vs 20.26666667 at $0.21 per task, 33% of the cost. API cost, not subscription usage."
+      "Rule exception: Local coordinator checks take priority. Sonnet low passed all three trials, including one unmetered preview. Opus low gains 8.60 Omniscience points for 2.59× API cost, but the 0.17-point local mean difference is within the observed 0.75-point judging variation. Sonnet medium also passed at $0.120 and 53.2 seconds. These small samples do not establish subscription savings. Opus medium scored 19.75/20 at $0.191 and 49 seconds. Its additional public score does not improve the matched local mean.",
+      "New model not yet placed: Fable 5.2 max ($32.67, 66.76666667) is tracked but not yet reviewed for this row."
      ]
     },
     "Google": {
      "pick": "Gemini 4 Neon low ($1.0164 per AA Index task) with a checked worker route. Historical native Neon low/Hydrogen low plan-execute comparison passed all five four-job output trials, mean 39.4/40. Shared conversation roles were not isolated child workers.",
      "upgrade": "Test Neon medium with worker effort fixed after a demonstrated coordinator error; no higher-effort native pair was tested. Use the tool-workflow row for actual multi-app relays. Use matched local coordinator tests first; fact reliability and reasoning inform lead judgment, and AutomationBench informs tool execution. No public benchmark reliably ranked the two small local groups.",
-     "exception": "Local coordinator results take priority; none of the public metrics were consistently predictive across two small matched status/inbox comparisons. AutomationBench rank correlation was negative in both (-0.20 and -0.89); use it for tool execution rather than a universal lead ranking.",
+     "exception": "Helium low scores 36.77 at $0.2093 versus Neon low 48.50 at $1.0164, about 5.15 Omniscience points per doubling. The tested Neon low and Hydrogen low plan-execute pairing passed all five local trials. Requalify alternate pairings before switching.",
      "budget": "Gemini Helium low ($0.21, 36.76666667)",
      "chart": {
       "recommended": "Gemini 4 Neon low",
       "budget": "Gemini Helium low"
      },
      "callouts": [
-      "Rule exception: Local coordinator results take priority; none of the public metrics were consistently predictive across two small matched status/inbox comparisons. AutomationBench rank correlation was negative in both (-0.20 and -0.89); use it for tool execution rather than a universal lead ranking.",
-      "New model not yet placed: Gemini 4 Carbon high ($8.80, 53.5) is tracked but not yet reviewed for this row.",
-      "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.61, 46.26666667) is tracked but not yet reviewed for this row."
+      "Rule exception: Helium low scores 36.77 at $0.2093 versus Neon low 48.50 at $1.0164, about 5.15 Omniscience points per doubling. The tested Neon low and Hydrogen low plan-execute pairing passed all five local trials. Requalify alternate pairings before switching.",
+      "New model not yet placed: Gemini 4 Carbon high ($8.75, 53.5) is tracked but not yet reviewed for this row.",
+      "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.74, 46.26666667) is tracked but not yet reviewed for this row.",
+      "Cheaper elsewhere: Anthropic Sonnet 5.6 low scores 56.2 vs 48.5 at $0.56 per task, 55% of the cost. API cost, not subscription usage."
      ]
     },
     "xAI": {
-     "pick": "Grok 4.7 low ($4.28 per AA Index task); provisional general-judgment starting point, no matched local coordinator qualification.",
+     "pick": "Grok 4.7 low ($4.3779 per AA Index task). Provisional starting point pending a matched coordinator test.",
      "upgrade": "Increase effort only after failed verified coordinator acceptance checks; use fact/reasoning and workflow evidence for their respective responsibilities. Use matched local coordinator tests first; fact reliability and reasoning inform lead judgment, and AutomationBench informs tool execution. No public benchmark reliably ranked the two small local groups.",
-     "exception": "Local coordinator results take priority; none of the public metrics were consistently predictive across two small matched status/inbox comparisons. AutomationBench rank correlation was negative in both (-0.20 and -0.89); use it for tool execution rather than a universal lead ranking.",
+     "exception": "No matched local coordinator trial. Grok low costs $4.3779 at 27.40 Omniscience. High gains 2.60 for 3× cost. Check representative routing and recovery before use.",
      "chart": {
       "recommended": "Grok 4.7 low"
      },
      "callouts": [
-      "Rule exception: Local coordinator results take priority; none of the public metrics were consistently predictive across two small matched status/inbox comparisons. AutomationBench rank correlation was negative in both (-0.20 and -0.89); use it for tool execution rather than a universal lead ranking.",
+      "Rule exception: No matched local coordinator trial. Grok low costs $4.3779 at 27.40 Omniscience. High gains 2.60 for 3× cost. Check representative routing and recovery before use.",
       "Cheaper elsewhere: Google Gemini Helium low scores 36.76666667 vs 27.4 at $0.21 per task, 5% of the cost. API cost, not subscription usage."
      ]
     },
@@ -619,8 +623,8 @@
    }
   }
  ],
- "updated": "2026-12-19",
- "review_note": "Reviewed December 19 with AA v5.1. Historical GDPval, SciCode and no-tools HLE retain their historical cost basis; unavailable current scores retain dates. API workload cost is separate from subscription usage.",
+ "updated": "2026-12-26",
+ "review_note": "Reviewed December 26 with AA v5.1.1. Historical GDPval, SciCode and no-tools HLE keep their own cost basis. API benchmark costs and subscription allowances are separate.",
  "terra_guidance": {
   "heading": "When to use GPT-6.1 Terra",
   "intro": "Terra is available in Work, Codex and the API. Verify account access. API task costs are separate from subscription quotas.",
@@ -635,68 +639,90 @@
   "GPT-6 Astra": {
    "task": "facts",
    "outcome": "decision",
-   "reviewed": "2026-12-19",
+   "reviewed": "2026-12-26",
    "benchmark": "omni",
    "effort": "high",
    "version": "v5.0.2",
    "score": 44.566667,
    "cost": 3.238572,
-   "reason": "No comparable v5.1 record for this earlier Astra release; retain dated historical evidence and use current GPT-6.3 Astra low for verified facts workflows."
+   "reason": "No exact current v5.1.1 record after direct and comparison checks. Keep historical values and dates outside current recommendations."
   },
   "GPT-6.2 Astra": {
    "task": "facts",
    "outcome": "decision",
-   "reviewed": "2026-12-19",
+   "reviewed": "2026-12-26",
    "benchmark": "omni",
    "effort": "max",
    "version": "v5.0.2",
    "score": 50,
    "cost": 3.997906,
-   "reason": "No comparable v5.1 record for this earlier Astra release; retain dated historical evidence and use the measured GPT-6.3 and Sol alternatives for current settings."
+   "reason": "No exact current v5.1.1 record after direct and comparison checks. Keep historical values and dates outside current recommendations."
   },
   "Gemini 3.8 Flash": {
    "task": "mechanical",
    "outcome": "decision",
-   "reviewed": "2026-12-19",
+   "reviewed": "2026-12-26",
    "benchmark": "index",
    "effort": "high",
    "version": "v5.0.2",
    "score": 30.695297,
    "cost": 3.021723,
-   "reason": "Prior v5.0.2 benchmark only. No comparable v5.1 effort record was available. Preserve historical dates and chart history where applicable; Helium low is the verified v5.1 low-cost checked-transform pick. Do not imply a cross-version score comparison."
+   "reason": "No exact current v5.1.1 record after direct and comparison checks. Keep historical values and dates outside current recommendations."
   },
   "Gemini 4 Hydrogen": {
    "task": "relay",
    "outcome": "decision",
-   "reviewed": "2026-12-19",
+   "reviewed": "2026-12-26",
    "benchmark": "ab",
    "effort": "xhigh",
-   "version": "v5.1",
+   "version": "v5.1.1",
    "score": 85.35602334,
-   "cost": 3.60609186,
-   "reason": "Hydrogen xhigh scores 85.36% for $3.61, while Neon high scores 87.29% for $4.39, a paying 6.81 points per cost doubling. Helium low is the checked low-cost option at $0.2093 and 60.69%. Helium low also beats Hydrogen low on Index, AB, cost and measured time. Keep all four current Hydrogen efforts plotted and use task-specific checks."
+   "cost": 3.74093125,
+   "reason": "Hydrogen xhigh reaches 85.36% at $3.74. Neon high reaches 87.29% at $4.36, about 8.7 points per doubling. Keep all four Hydrogen efforts plotted. Helium low is the checked low-cost option."
   },
   "Gemini 4 Carbon": {
    "task": "coding",
    "outcome": "decision",
-   "reviewed": "2026-12-19",
+   "reviewed": "2026-12-26",
    "benchmark": "tb",
    "effort": "high",
-   "version": "v5.1",
-   "score": 66.16161616,
-   "cost": 8.79981101,
-   "reason": "Chart all three Carbon efforts. Carbon high adds 2.53 Terminal-Bench 4.1 points over Neon high at $8.80 versus $4.39, about 2.52 points per cost doubling. Neon high also exceeds Carbon high on current Index and AutomationBench-AA, with lower cost. Argon API redirects to Carbon rates; use Carbon only when account access or a demonstrated task requirement justifies its premium."
+   "version": "v5.1.1",
+   "score": 66.66666667,
+   "cost": 8.74613399,
+   "reason": "Carbon high gains 3.03 Terminal-Bench points over Neon high at $8.75 versus $4.36, about 3.0 per doubling. Use only for a demonstrated higher floor or specific access requirement. Argon now routes to Carbon."
   },
   "Fable 5.1": {
    "task": "coding",
    "outcome": "decision",
-   "reviewed": "2026-12-19",
+   "reviewed": "2026-12-26",
    "benchmark": "tb",
    "effort": "xhigh",
    "version": "v5.0.2",
    "score": 55.55555556,
    "cost": 10.847475,
-   "reason": "No exact v5.1 Fable 5.1 records after direct and comparator recovery. Retain historical evidence and dates, exclude this release from v5.1 current task comparison. No recommendation placement change."
+   "reason": "No exact current v5.1.1 record after direct and comparison checks. Keep historical values and dates outside current recommendations."
+  },
+  "Fable 5.2": {
+   "task": "facts",
+   "outcome": "decision",
+   "reviewed": "2026-12-26",
+   "benchmark": "omni",
+   "effort": "low",
+   "version": "v5.1.1",
+   "score": 62.93333333,
+   "cost": 3.74006872,
+   "reason": "Opus 5.6 low reaches 64.80 at $1.44 versus Fable low 62.93 at $3.74. Use Opus for verified factual work. Fable max adds 1.97 points over Opus low at $32.67."
+  },
+  "Gemini 4 Argon": {
+   "task": "judgment",
+   "outcome": "decision",
+   "reviewed": "2026-12-26",
+   "benchmark": "index",
+   "effort": "high",
+   "version": "v5.0.2",
+   "score": 50.513204,
+   "cost": 7.061649,
+   "reason": "Historical only. Argon routes to Carbon as of December 15. Use a current eligible setting and verify the result."
   }
  }
 }
