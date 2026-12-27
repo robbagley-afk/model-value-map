@@ -7484,6 +7484,15 @@
       ]
     }
   ],
+  "aa_time_references": {
+    "Local|Qwen4 35B-A3B|xhigh": {
+      "aa_version": "v5.1.1",
+      "index": 24,
+      "time": 49.2,
+      "src": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+      "checked": "2026-12-27"
+    }
+  },
   "time_source": {
     "src": "https://artificialanalysis.ai/models/<model>",
     "checked": "2026-12-26",
