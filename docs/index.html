@@ -87,7 +87,17 @@ button.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)
 .fgrp{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
 .fcap{flex:1 1 260px;font-size:13px;line-height:1.45;color:var(--ink-2)}
 .xmode{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.xmode .lab{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-right:2px}
+.xmode button{min-height:42px}
+.personality-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}
+.personality-grid a{display:grid;gap:5px;border:1px solid var(--grid);padding:14px;color:var(--ink);text-decoration:none}
+.personality-grid a:hover,.personality-grid a:focus-visible{border-color:var(--ink);outline:2px solid var(--accent)}
+.personality-grid strong{color:var(--lnk);text-decoration:underline}
+.personality-grid span{font-size:14px;line-height:1.45;color:var(--ink-2)}
+.personality-grid small{font-size:13px;font-weight:600}
+#personality h3{margin:0;font-size:21px}
+#personality p{margin:0;font-size:14px;line-height:1.5}
+#personality .meta{color:var(--ink-3)}
+#personality .links{display:flex;flex-wrap:wrap;gap:12px 22px;font-weight:600}
 button.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .chartbox{position:relative;width:100%;min-width:0}
 svg{display:block;width:100%;height:auto;font-family:var(--sans)}
@@ -273,15 +283,31 @@ header{gap:12px}
   </div>
 </aside>
 <div class="stage">
+<div class="xmode" id="xmodectl" role="group" aria-label="Artificial Analysis comparisons">
+  <button type="button" class="chip" data-xmode="cost" aria-pressed="true">Intelligence Index vs cost per task</button>
+  <button type="button" class="chip" data-xmode="time" aria-pressed="false">Intelligence Index vs time per task</button>
+  <button type="button" class="chip" id="personality-toggle" aria-pressed="false" aria-controls="personality">AA-PersonalityBench</button>
+</div>
+<section class="card" id="personality" hidden>
+  <h3>AA-PersonalityBench</h3>
+  <p>Compare how models communicate. Each index ranks a style from the 1st to the 100th percentile. Choose the traits that fit your audience. Lower Slop means less filler.</p>
+  <p class="links"><a href="https://artificialanalysis.ai/evaluations/aa-personalitybench#compare-model-personalities">Compare two models</a><a href="https://artificialanalysis.ai/methodology/aa-personalitybench">Methodology</a></p>
+  <div class="personality-grid">
+    <a href="https://artificialanalysis.ai/evaluations/aa-personalitybench/indexes/expressiveness"><strong>Expressiveness</strong><span>How varied and vivid is the writing?</span><small>Highest · Qwen4 Max</small></a>
+    <a href="https://artificialanalysis.ai/evaluations/aa-personalitybench/indexes/organization"><strong>Organization</strong><span>How easily can readers find the main point?</span><small>Highest · DeepSeek V4.1 Flash (Max)</small></a>
+    <a href="https://artificialanalysis.ai/evaluations/aa-personalitybench/indexes/informativeness"><strong>Informativeness</strong><span>How much evidence and practical detail does it offer?</span><small>Highest · Claude Opus 5 (Max)</small></a>
+    <a href="https://artificialanalysis.ai/evaluations/aa-personalitybench/indexes/transparency"><strong>Transparency</strong><span>How openly does it explain uncertainty and assumptions?</span><small>Highest · Qwen4 Max</small></a>
+    <a href="https://artificialanalysis.ai/evaluations/aa-personalitybench/indexes/warmth"><strong>Warmth</strong><span>How friendly and emotionally attentive is the response?</span><small>Highest · Tencent Hy4</small></a>
+    <a href="https://artificialanalysis.ai/evaluations/aa-personalitybench/indexes/conviction"><strong>Conviction</strong><span>How directly does it take a position or push back?</span><small>Highest · Claude Opus 5 (Max)</small></a>
+    <a href="https://artificialanalysis.ai/evaluations/aa-personalitybench/indexes/imagination"><strong>Imagination</strong><span>How readily does it explore original ideas?</span><small>Highest · Qwen4 Max</small></a>
+    <a href="https://artificialanalysis.ai/evaluations/aa-personalitybench/indexes/slop"><strong>Slop</strong><span>How often does it use filler or generic phrases?</span><small>Lowest · GPT-6.2 Astra (Medium)</small></a>
+  </div>
+  <p class="meta">Source: <a href="https://artificialanalysis.ai/evaluations/aa-personalitybench">Artificial Analysis</a> · 94 models · checked December 27, 2026. Select an index for the full leaderboard.</p>
+</section>
 <div class="tabs" role="tablist" id="tabs"></div>
-<section class="card" aria-live="polite">
+<section class="card" id="score-chart" aria-live="polite">
   <div class="cardhead"><h3 id="ctitle"></h3><span class="meta" id="cmeta">Score vs. cost</span><button type="button" id="chartSize" aria-pressed="false" aria-controls="chartbox">Full width</button></div>
   <p class="bench-explainer" id="bench-explainer"></p>
-  <div class="xmode" id="xmodectl" role="group" aria-label="Intelligence Index x axis" hidden>
-    <span class="lab">X axis</span>
-    <button type="button" class="chip" data-xmode="cost" aria-pressed="true">Cost per task</button>
-    <button type="button" class="chip" data-xmode="time" aria-pressed="false">Time per task</button>
-  </div>
   <div class="tier-key" id="tier-key" role="group" aria-label="Task picks on this chart" hidden></div>
   <div class="chartbox" id="chartbox"><svg id="chart" role="img" aria-labelledby="ctitle" aria-describedby="bench-explainer"></svg><div class="tip" id="tip" hidden></div></div>
   <div id="nearby" role="group" aria-label="Nearby points"></div><div class="legend" id="legend"></div>
@@ -690,7 +716,14 @@ sizeButton.onclick=()=>{
 function draw(){
   nearby.replaceChildren();
   Ladder.close();const b=BENCH[st.bench];const canTimeMode=b.src==="aa"&&st.bench==="index";const xMode=currentXMode();const isTime=xMode==="time";
-  if($("xmodectl")){$("xmodectl").hidden=!canTimeMode;document.querySelectorAll("#xmodectl [data-xmode]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.xmode===xMode)))}
+  const showPersonality = !$("personality").hidden;
+  $("score-chart").hidden = showPersonality;
+  $("tabs").hidden = showPersonality;
+  $("fctl").hidden = showPersonality;
+  $("personality-toggle").setAttribute("aria-pressed", String(showPersonality));
+  document.querySelectorAll("#xmodectl [data-xmode]").forEach(btn =>
+    btn.setAttribute("aria-pressed", String(!showPersonality && canTimeMode && btn.dataset.xmode === xMode)));
+  if (showPersonality) return;
   const rawAll=points();const every=rawAll.filter(p=>isPlottable(p,xMode));const raw=rawAll.filter(p=>st.vendors.has(p.vendor));const all=raw.filter(p=>isPlottable(p,xMode));
   const nocost=isTime?[]:raw.filter(p=>!isPlottable(p,"cost"));const notime=isTime?raw.filter(p=>!isPlottable(p,"time")):[];
   const ghosts=every.filter(p=>!st.vendors.has(p.vendor));
@@ -701,13 +734,21 @@ function draw(){
   const legacy=["gdp","sci","hle"].includes(st.bench);
   const withheld=b.src==="aa"&&!legacy?DATA.aa.filter(p=>st.vendors.has(p.vendor)&&DATA.aa_current_version_withheld?.rows.includes(`${p.vendor}|${p.model}|${p.effort}`)):[];
   const missing=b.src==="aa"?DATA.aa.filter(p=>st.vendors.has(p.vendor)&&!Number.isFinite(p[st.bench])&&!withheld.includes(p)):[];
-  $("ctitle").textContent=`${b.task}: ${b.name}`;
+  $("ctitle").textContent = canTimeMode
+    ? `Intelligence Index ${DATA.aa_index_version} vs ${isTime ? "time" : "cost"} per task`
+    : `${b.task}: ${b.name}`;
   const [measure, example] = BENCH_EXPLAINERS[b.explainer || b.key || st.bench];
   $("bench-explainer").textContent = isTime ? `${measure} Plotted against inference time in minutes per Intelligence Index task (higher score to upper left). Example: ${example}` : `${measure} Example: ${example}`;
   $("cmeta").textContent=isTime?"Artificial Analysis \u00b7 inference time in minutes per Intelligence Index task":b.src==="aa"?"Artificial Analysis \u00b7 "+(b.lower?"minutes per Index task, lower is better":"cost per Index task"):"Vendor chart, read from image \u00b7 cost per attempt";
+  if (canTimeMode) {
+    const source = document.createElement("a");
+    source.href = "https://artificialanalysis.ai/models";
+    source.textContent = "Artificial Analysis";
+    $("cmeta").firstChild.replaceWith(source, $("cmeta").textContent.slice(source.textContent.length));
+  }
   const svg=$("chart");svg.innerHTML="";const W=Math.max(240,$("chartbox").clientWidth),H=Math.round(Math.min(720,Math.max(360,W*0.62),Math.max(380,innerHeight-(draw._top=Math.round($("chartbox").getBoundingClientRect().top+scrollY))-14)));
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
-  const narrow=W<560;$("flabels").hidden=narrow;const m={l:narrow?44:56,r:narrow?16:120,t:16,b:46};
+  const narrow=W<560;$("flabels").hidden=narrow;const m={l:narrow?44:56,r:narrow?16:120,t:16,b:canTimeMode?64:46};
   const local=isTime?[]:every.filter(p=>p.cost===0),paid=isTime?all:all.filter(p=>p.cost>0);
   const speedEvery=(isTime&&canSpeed&&st.maxTime!=null)?every.filter(p=>p.time<=st.maxTime):every;
   const scaleP=isTime?(speedEvery.length?speedEvery:every):every.filter(p=>p.cost>0);
@@ -732,6 +773,10 @@ function draw(){
   const add=(tag,at,txt)=>{const e=document.createElementNS(ns,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;g.appendChild(e);return e};
   const addIn=(parent,tag,at)=>{const e=document.createElementNS(ns,tag);for(const k in at)e.setAttribute(k,at[k]);parent.appendChild(e);return e};
   const tipPts=[];
+  if (canTimeMode) {
+    const credit = `Source: Artificial Analysis · ${DATA.aa_index_version} · ${DATA.time_source.checked}`;
+    add("text", {x:W/2,y:H-8,"text-anchor":"middle",class:"axl"}, credit);
+  }
   for(let v=y0;v<=y1+1e-9;v+=step){add("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:css("--grid"),"stroke-width":1});add("text",{x:m.l-8,y:Y(v)+4,"text-anchor":"end",class:"tick"},v)}
   if(isTime){
     tx.ticks.forEach((t,i)=>{
@@ -741,12 +786,12 @@ function draw(){
       add("text",{x:px,y:H-m.b+18,"text-anchor":"middle",class:"tick"},formatTickTime(t));
     });
     add("line",{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:css("--ink-3"),"stroke-width":1});
-    add("text",{x:(m.l+W-m.r)/2,y:H-8,"text-anchor":"middle",class:"axl"},"Inference time per task, min (linear scale)");
+    add("text",{x:(m.l+W-m.r)/2,y:H-(canTimeMode?26:8),"text-anchor":"middle",class:"axl"},"Inference time per task, min (linear scale)");
   }else{
     const ticks=[0.001,0.002,0.005,0.01,0.02,0.05,0.1,0.2,0.5,1,2,5,10,20].filter(t=>Math.log10(t)>=tx.lx0-1e-9&&Math.log10(t)<=tx.lx1+1e-9);
     ticks.forEach((t,i)=>{if((narrow&&i%2)||X(t)<m.l+lane+12)return;add("text",{x:X(t),y:H-m.b+18,"text-anchor":"middle",class:"tick"},t<1?String(t).replace(/^0/,""):t)});
     add("line",{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:css("--ink-3"),"stroke-width":1});
-    add("text",{x:(m.l+lane+W-m.r)/2,y:H-8,"text-anchor":"middle",class:"axl"},"Cost per task, USD (log scale)");
+    add("text",{x:(m.l+lane+W-m.r)/2,y:H-(canTimeMode?26:8),"text-anchor":"middle",class:"axl"},"Cost per task, USD (log scale)");
     if(lane){add("rect",{x:m.l+2,y:m.t,width:lane-8,height:H-m.t-m.b,fill:css("--grid"),opacity:.6});add("text",{x:m.l+lane/2-2,y:H-m.b+18,"text-anchor":"middle",class:"tick"},"local $0")}
   }
   ghosts.forEach(p=>{if(isTime&&(p.time>tx.x1||(canSpeed&&st.maxTime!=null&&p.time>st.maxTime)))return;const x=isTime?X(p.time):(p.cost>0?X(p.cost):m.l+lane/2-2);const c=add("circle",{cx:x,cy:Y(p.score),r:4,fill:css("--grid"),stroke:css("--ink-3"),"stroke-width":1,opacity:.8});const ti=document.createElementNS(ns,"title");ti.textContent=isTime?`${p.model} ${p.effort}: ${p.score}${b.unit} in ${fmtMin(p.time)}${p.cost!=null?` (${fmt$(p.cost)})`:""} (filtered out)`:`${p.model} ${p.effort}: ${p.score}${b.unit} at ${fmt$(p.cost)} (filtered out)`;c.appendChild(ti)});
@@ -933,13 +978,19 @@ function fctl(){
     b.setAttribute("aria-pressed",st.maxTime===val);
     b.onclick=()=>{st.maxTime=val;document.querySelectorAll("#speedctl [data-max-time]").forEach(x=>x.setAttribute("aria-pressed",x===b));save();draw()};
   });
+  $("personality-toggle").onclick = () => {
+    $("personality").hidden = !$("personality").hidden;
+    draw();
+  };
   document.querySelectorAll("#xmodectl [data-xmode]").forEach(b=>{
-    b.setAttribute("aria-pressed",String(st.indexX===b.dataset.xmode));
     b.onclick=()=>{
       const next=b.dataset.xmode==="time"?"time":"cost";
-      if(st.indexX===next)return;
-      st.indexX=next;
-      document.querySelectorAll("#xmodectl [data-xmode]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+      $("personality").hidden = true;
+      st.src = "aa";
+      st.bench = "index";
+      st.task = null;
+      st.indexX = next;
+      ui();
       save();draw();
     };
   });
@@ -967,6 +1018,7 @@ function table(){
   $("dtable").querySelectorAll('[data-row]').forEach(el=>Ladder.bind(el,DATA.aa[+el.dataset.row],{src:'aa',key:BENCH[st.bench].src==='aa'?st.bench:'index',name:BENCH[st.bench].src==='aa'?BENCH[st.bench].name:'Intelligence Index',unit:BENCH[st.bench].src==='aa'?BENCH[st.bench].unit:''}));
 }
 function ui(){
+  $("personality").hidden = true;
   const pr=$("presets");pr.querySelectorAll("button").forEach(b=>b.remove());
   [["All companies",VENDORS],["Anthropic only",["Anthropic"]],["OpenAI only",["OpenAI"]],["Google only",["Google"]],["Grok (xAI) only",["xAI"]],["Cloud vs local",VENDORS]].forEach(([n,vs],i)=>{
     if(i===5)return;const b=document.createElement("button");b.className="chip";b.textContent=n;
