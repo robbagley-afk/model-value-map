@@ -11,6 +11,16 @@ class BenchmarkTests(unittest.TestCase):
         self.catalog=jread("benchmark_catalog.json")
         self.spots=jread("sweetspots.json")
         self.b=self.catalog["benchmarks"]; self.s=self.data["aa_index_version"]
+    def test_benchmark_unit_contract_and_ranges(self):
+        from refresh_public import validate_units,UNIT_CONTRACT
+        self.assertEqual(set(UNIT_CONTRACT),set(self.b))
+        self.assertEqual(validate_units(self.data,self.b),[])
+        for key,incorrect_unit in (("omni","%"),("index","%"),("briefcase","%"),("tb",""),("time","%")):
+            catalog=copy.deepcopy(self.b);catalog[key]["unit"]=incorrect_unit
+            self.assertTrue(validate_units(self.data,catalog),key)
+        for key,value in (("omni",-101),("tb",101),("time",-1),("index",101),("frontierphysics",-1)):
+            data=copy.deepcopy(self.data);data["aa"][0][key]=value
+            self.assertTrue(validate_units(data,self.b),key)
     def test_review_coverage(self):
         validate_sources(self.data,self.catalog,self.spots)
         for k in ("hlediamond","briefcase","frontiercode","gdppdf","frontierphysics","tb_science"):
@@ -65,6 +75,7 @@ class BenchmarkTests(unittest.TestCase):
             self.assertEqual((ROOT/path).read_text(),text,path)
         h=(ROOT/"docs/index.html").read_text()
         self.assertEqual(extract_js(h,"CATALOG"),self.catalog)
+        self.assertEqual(extract_js((ROOT/"docs/chatgpt-edu/index.html").read_text(),"METRICS"),self.b)
         self.assertEqual(extract_js(h,"DATA"),self.data)
         self.assertEqual(extract_js(h,"SPOTS"),self.spots)
         guide=jread("docs/guidance.json")

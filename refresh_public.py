@@ -22,6 +22,24 @@ def jread(name): return json.loads((ROOT/name).read_text())
 def jsdump(obj): return json.dumps(obj,ensure_ascii=False).replace("</","<\\/")
 def dump(obj): return json.dumps(obj,ensure_ascii=False,indent=2)+"\n"
 def finite(v): return isinstance(v,(float,int)) and not isinstance(v,bool) and math.isfinite(v)
+UNIT_CONTRACT={"index":"index-points","time":"minutes","tb":"percent","ab":"percent","briefcase":"elo","omni":"net-points","hlediamond":"percent","hlediamond_reasoning":"percent","frontiercode":"percent","gdppdf":"percent","frontierphysics":"percent","tb_science":"percent","gdp":"elo","hle":"percent","sci":"percent","osworld":"percent","v_gdpval":"elo","v_hle":"percent","v_terminal":"percent","v_ale":"percent"}
+UNIT_SPEC={"index-points":("",[0,100]),"minutes":(" min",[0,None]),"elo":(" Elo",[None,None]),"net-points":("",[-100,100]),"percent":("%",[0,100])}
+def validate_units(data,metrics):
+    errors=[]
+    for key,b in metrics.items():
+        kind=UNIT_CONTRACT.get(key)
+        if not kind or b.get("unitKind")!=kind or (b.get("unit"),b.get("range"))!=UNIT_SPEC[kind] or not b.get("metricLabel") or not b.get("metricDetail"):
+            errors.append(f"{key}: missing or incorrect metric unit contract")
+            continue
+        lo,hi=b["range"]
+        vals=[(row_id(r),r.get(key)) for r in data["aa"]] if b["src"]=="aa" else [(str(r[:3]),r[4]) for r in data["vendor_charts"][b.get("key",key)]["points"]]
+        for name,value in vals:
+            if value is not None and (not finite(value) or (lo is not None and value<lo) or (hi is not None and value>hi)):
+                errors.append(f"{key}: {name} score {value} outside {kind} range")
+    for r in data["aa"]:
+        if r.get("cost") is not None and (not finite(r["cost"]) or r["cost"]<0):errors.append(f"{row_id(r)}: invalid USD Index cost")
+    return errors
+
 def row_id(r): return "|".join(r[x] for x in ("vendor","model","effort"))
 
 def score(row,key,config,suite):
@@ -37,7 +55,7 @@ def evaluation_cost(row,key,config):
     return None
 
 def validate_sources(data,catalog,spots):
-    errors=[]; suite=data["aa_index_version"]; rows=data["aa"]; metrics=catalog["benchmarks"]
+    suite=data["aa_index_version"]; rows=data["aa"]; metrics=catalog["benchmarks"]; errors=validate_units(data,metrics)
     if suite!=catalog["suite_version"]: errors.append(f"AA suite mismatch: {suite} / {catalog['suite_version']}")
     if len(set(map(row_id,rows)))!=len(rows): errors.append("duplicate model/effort")
     for k,b in metrics.items():
@@ -95,7 +113,7 @@ def replace_js(text,name,obj):
     return text[:m.end()]+jsdump(obj)+text[m.end()+n:]
 
 def btext(b):
-    return f"{b['name']}"+(f" {b['version']}" if b.get("version") else "")+f" [{b['basis']}]"
+    return f"{b['name']}"+(f" {b['version']}" if b.get("version") else "")+(f" · {b['metric']}" if b.get("metric") else "")+f" [{b['basis']}]"
 
 def task_lines(rows,tasks,include_upgrade=True):
     out=[]
@@ -143,6 +161,12 @@ def build():
                 b={"name":"AA-Omniscience v1.1 Net Score","version":None,"basis":"signed net score, −100 to 100; any AA dollar value is composite Index cost unless explicitly stated otherwise"}
             elif t["bench"] in ("tb","ab","omni") or t["id"]=="computer":
                 if v!="Local":b["basis"]+="; any AA dollar value is composite Index cost unless explicitly stated otherwise" if "composite Index cost" not in b["basis"] else ""
+            if v!="Local":
+                metric=catalog["benchmarks"]["ab" if t["id"]=="computer" and v=="OpenAI" else t["bench"]]
+                # Computer-use entries may instead have a workflow proxy, or no verified comparator.
+                if t["id"]!="computer" or "OSWorld" in b["name"] or "AutomationBench" in b["name"]:
+                    if t["id"]=="computer" and "AutomationBench" in b["name"]:metric=catalog["benchmarks"]["ab"]
+                    b["metric"]=metric["metricLabel"]
             entry={"task":t["task"],"pick":st["pick"],"benchmark":b}
             entry.update({k:v for k,v in st.items() if k in ("upgrade","budget","mid","exception","callouts") and v!="n/a"})
             rebuilt.append(entry)
@@ -187,6 +211,7 @@ def build():
     if m:
         _,n=json.JSONDecoder().raw_decode(edu[m.end():]);edu=edu[:m.end()]+jsdump(spots)+edu[m.end()+n:]
     edu=re.sub(r'(?<=REVISION=")[0-9a-f]{64}',guide["revision"],edu)
+    edu=replace_js(edu,"METRICS",catalog["benchmarks"])
     out["docs/chatgpt-edu/index.html"]=edu
     return out
 

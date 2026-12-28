@@ -26,3 +26,9 @@ for(const [n,unit,expected] of [[37.5,'','37.50'],[64.8,'','64.80'],[56.76666667
  assert.equal(vm.runInContext('fmtScore('+n+','+JSON.stringify(unit)+')',context),expected);
 }
 console.log('Score display: six assertions passed.');
+
+vm.runInContext(script.match(/function metricHeader\([^\n]+/)[0],context);
+for(const [key,label] of [['index','Index points'],['omni','Net-score points'],['briefcase','Elo rating'],['ab','Completion score (%)'],['tb','Pass@1 (%)'],['hlediamond','Correct answers (%)'],['gdppdf','All-pass rate (%)'],['frontierphysics','Gated rubric score (%)'],['time','Minutes per Index task']]){
+ assert.ok(vm.runInContext('metricHeader(BENCH['+JSON.stringify(key)+'])',context).includes(label));
+}
+console.log('Metric headers: nine assertions passed.');

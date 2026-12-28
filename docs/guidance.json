@@ -474,7 +474,8 @@
         "benchmark": {
           "name": "Artificial Analysis Intelligence Index",
           "version": "5.1.1",
-          "basis": "benchmark"
+          "basis": "benchmark",
+          "metric": "Index points"
         },
         "upgrade": "Use a higher effort only after a failed task check or when the input stops fitting a fixed transform. Haiku 5.5 medium is the first bounded retry; for branching workflows move to the relay row.",
         "exception": "A fixed transform with schema and content checks can start at $0.1844. Sonnet 5.6 low gains 28.75 Index points at $0.5562, but that broad workload does not measure the checked transformation. Escalate on failed checks.",
@@ -490,7 +491,8 @@
         "benchmark": {
           "name": "AutomationBench-AA",
           "version": "1.5",
-          "basis": "AA v5.1.1 suite; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "AA v5.1.1 suite; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Completion score (%)"
         },
         "upgrade": "Opus 5.6 medium scores 82.10% at $1.6224, 5.51 points per doubling over Sonnet low. Use it for a failed workflow check or a verified higher floor. Sonnet medium adds only 0.51 points for 1.33× cost.",
         "callouts": [
@@ -503,7 +505,8 @@
         "benchmark": {
           "name": "AA-Briefcase v1.1",
           "version": null,
-          "basis": "score only; quoted Index cost is composite proxy; evaluation cost unverified"
+          "basis": "score only; quoted Index cost is composite proxy; evaluation cost unverified",
+          "metric": "Elo rating"
         },
         "upgrade": "Opus 5.6 low reaches 1614.54 Elo; use for broader or failed document checks.",
         "budget": "Haiku 5.5 medium ($0.4626 / composite Index task; 1360.86 Elo (AA-Briefcase v1.1))"
@@ -514,7 +517,8 @@
         "benchmark": {
           "name": "AA-Omniscience v1.1 Net Score",
           "version": null,
-          "basis": "signed net score, −100 to 100; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "signed net score, −100 to 100; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Net-score points (−100 to 100)"
         },
         "budget": "Sonnet 5.6 low ($0.5562 / composite Index task; 56.20 AA-Omniscience v1.1 Net Score)",
         "callouts": [
@@ -529,7 +533,8 @@
         "benchmark": {
           "name": "AutomationBench-AA",
           "version": "1.5",
-          "basis": "proxy for browser use; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "proxy for browser use; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Completion score (%)"
         },
         "upgrade": "Use Opus 5.6 low after failed tool checks. The workflow proxy has no matched OSWorld score. Verify browser actions directly."
       },
@@ -539,7 +544,8 @@
         "benchmark": {
           "name": "Terminal-Bench",
           "version": "4.1",
-          "basis": "benchmark; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "benchmark; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Pass@1 (%)"
         },
         "upgrade": "Opus 5.6 low reaches 64.65% at $1.4432. Medium gains 1.52 points for 1.12× cost. High adds 1.52 more for 1.36× cost. Escalate only after failed checks.",
         "budget": "Opus 5.6 low ($1.4432 / composite Index task; 64.65% Terminal-Bench 4.1)",
@@ -553,7 +559,8 @@
         "benchmark": {
           "name": "Terminal-Bench",
           "version": "4.1",
-          "basis": "benchmark; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "benchmark; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Pass@1 (%)"
         },
         "upgrade": "Use Opus 5.6 medium after failed acceptance checks or for broader changes.",
         "exception": "Medium gains 1.52 points for 1.12× cost, about 9 per doubling. For a small fix with a reproducible failure and deterministic acceptance test, start low and rerun the test before paying for a retry.",
@@ -569,7 +576,8 @@
         "benchmark": {
           "name": "HLE-Diamond (overall)",
           "version": null,
-          "basis": "score only; quoted Index cost is composite proxy; evaluation cost unverified"
+          "basis": "score only; quoted Index cost is composite proxy; evaluation cost unverified",
+          "metric": "Correct answers (%)"
         },
         "upgrade": "Sonnet medium reaches 53.8% overall, Opus 5.6 low 68.6%. Escalate after a failed check.",
         "budget": "Haiku 5.5 medium ($0.4626 / composite Index task; 16.80% HLE-Diamond (overall))"
@@ -580,7 +588,8 @@
         "benchmark": {
           "name": "Artificial Analysis Intelligence Index",
           "version": "5.1.1",
-          "basis": "benchmark"
+          "basis": "benchmark",
+          "metric": "Index points"
         },
         "upgrade": "Sonnet 5.6 low is a bounded option at $0.5562 and 45.92. Opus medium adds only 0.20 points at $1.6224. Escalate for a failed check or a verified higher floor.",
         "budget": "Sonnet 5.6 medium ($0.7410 / composite Index task; 49.07 Intelligence Index v5.1.1)",
@@ -594,7 +603,8 @@
         "benchmark": {
           "name": "AA-Omniscience v1.1 Net Score",
           "version": null,
-          "basis": "signed net score, −100 to 100; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "signed net score, −100 to 100; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Net-score points (−100 to 100)"
         },
         "upgrade": "Opus 5.6 low after failed lead checks. In the same trials it averaged 19.92/20 at 43.6 seconds and $0.182. Keep worker effort fixed when testing a change. New adaptive trial: both lead settings scored 100/100 quality; estimated list costs including workers $0.582 Sonnet vs $0.812 Opus, not subscription usage.",
         "exception": "Local coordinator checks take priority. Sonnet low passed all three trials, including one unmetered preview. Opus low gains 8.60 Omniscience points for 2.59× API cost, but the 0.17-point local mean difference is within the observed 0.75-point judging variation. Sonnet medium also passed at $0.120 and 53.2 seconds. These small samples do not establish subscription savings. Opus medium scored 19.75/20 at $0.191 and 49 seconds. Its additional public score does not improve the matched local mean.",
@@ -611,7 +621,8 @@
         "benchmark": {
           "name": "Artificial Analysis Intelligence Index",
           "version": "5.1.1",
-          "basis": "benchmark"
+          "basis": "benchmark",
+          "metric": "Index points"
         },
         "upgrade": "Use GPT-6.1 Terra low after a failed transformation check or when more independent reasoning is required. Use the relay settings for branching tool work.",
         "exception": "Luna low costs $0.0048 on the Index workload. Sol medium adds 38.97 Index points at $0.4736, about 5.9 per doubling. The mixed benchmark does not establish added reliability for a fixed transformation with deterministic checks. Escalate after failure.",
@@ -625,7 +636,8 @@
         "benchmark": {
           "name": "AutomationBench-AA",
           "version": "1.5",
-          "basis": "AA v5.1.1 suite; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "AA v5.1.1 suite; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Completion score (%)"
         },
         "upgrade": "GPT-6.1 Terra low ($0.0783, 52.90%) for deterministic scripts with reliable checks, GPT-6.2 Sol high or medium for bounded work that passes checks. For a verified higher reliability floor, GPT-6.3 Astra high reaches 77.68% at $2.39.",
         "exception": "Sol xhigh gains 1.17 points over high for 1.13× cost. Astra medium adds 2.69 points for 1.64× cost, about 3.75 per doubling. Astra high adds 9.10 for 3.27× cost, about 5.3 per doubling. Use Astra only for a demonstrated higher floor or failed task checks.",
@@ -640,7 +652,8 @@
         "benchmark": {
           "name": "AA-Briefcase v1.1",
           "version": null,
-          "basis": "score only; quoted Index cost is composite proxy; evaluation cost unverified"
+          "basis": "score only; quoted Index cost is composite proxy; evaluation cost unverified",
+          "metric": "Elo rating"
         },
         "upgrade": "Sol high reaches 1539.13 Elo; use after failed acceptance checks.",
         "budget": "GPT-6 Luna max ($0.2740 / composite Index task; 1334.19 Elo (AA-Briefcase v1.1))"
@@ -651,7 +664,8 @@
         "benchmark": {
           "name": "AA-Omniscience v1.1 Net Score",
           "version": null,
-          "basis": "signed net score, −100 to 100; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "signed net score, −100 to 100; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Net-score points (−100 to 100)"
         },
         "upgrade": "Use GPT-6.3 Astra medium ($1.2046 / composite Index task; 40.63 AA-Omniscience v1.1 Net Score) for a second pass only when a consequential source check fails or a verified quality requirement warrants the premium.",
         "budget": "GPT-6.1 Terra medium ($0.2037 / composite Index task; 26.60 AA-Omniscience v1.1 Net Score)"
@@ -662,7 +676,8 @@
         "benchmark": {
           "name": "AutomationBench-AA",
           "version": "1.5",
-          "basis": "proxy for browser use; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "proxy for browser use; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Completion score (%)"
         },
         "upgrade": "GPT-6.2 Sol xhigh or GPT-6.3 Astra low after failed tool checks. The independent AA tool workflow score differs from vendor-reported OSWorld and does not establish browser first-pass completion."
       },
@@ -672,7 +687,8 @@
         "benchmark": {
           "name": "Terminal-Bench",
           "version": "4.1",
-          "basis": "benchmark; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "benchmark; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Pass@1 (%)"
         },
         "upgrade": "After a failed coding check or a verified higher floor, GPT-6.3 Astra xhigh reaches 66.67% at $3.3755. Astra medium reaches 60.61% at $1.2046. Check the actual change before escalating.",
         "budget": "GPT-6.2 Sol low ($0.2201 / composite Index task; 37.88% Terminal-Bench 4.1)",
@@ -684,7 +700,8 @@
         "benchmark": {
           "name": "Terminal-Bench",
           "version": "4.1",
-          "basis": "benchmark; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "benchmark; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Pass@1 (%)"
         },
         "upgrade": "Use GPT-6.2 Sol high if acceptance checks fail or the fix expands. Sol max and Astra medium/high/xhigh are available after specific higher-quality checks fail.",
         "exception": "Sol high gains 4.55 points at 1.37× cost, about 10 per doubling. Astra medium gains 7.07 at 2.54× cost, about 5.3 per doubling. Start medium on narrow fixes with a deterministic reproducer. Escalate on a failed check.",
@@ -700,7 +717,8 @@
         "benchmark": {
           "name": "HLE-Diamond (overall)",
           "version": null,
-          "basis": "score only; quoted Index cost is composite proxy; evaluation cost unverified"
+          "basis": "score only; quoted Index cost is composite proxy; evaluation cost unverified",
+          "metric": "Correct answers (%)"
         },
         "upgrade": "Sol high reaches 58.3% overall; xhigh 61.8%. Escalate on failed problem checks.",
         "budget": "GPT-6.1 Terra medium ($0.2037 / composite Index task; 31.30% HLE-Diamond (overall))"
@@ -711,7 +729,8 @@
         "benchmark": {
           "name": "Artificial Analysis Intelligence Index",
           "version": "5.1.1",
-          "basis": "benchmark"
+          "basis": "benchmark",
+          "metric": "Index points"
         },
         "upgrade": "Sol medium ($0.4736, 47.89) for bounded work that passes checks. Escalate to Sol xhigh or max, or GPT-6.3 Astra high, after failed checks or when verified quality floors warrant that premium.",
         "budget": "GPT-6.2 Sol low ($0.2201 / composite Index task; 35.91 Intelligence Index v5.1.1)"
@@ -722,7 +741,8 @@
         "benchmark": {
           "name": "AA-Omniscience v1.1 Net Score",
           "version": null,
-          "basis": "signed net score, −100 to 100; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "signed net score, −100 to 100; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Net-score points (−100 to 100)"
         },
         "upgrade": "Use Sol high for complex lead judgment after a failed check. A four-job trial at high missed one job threshold, so verify the actual outputs. Use the relay row for tool-heavy execution. Sol 6.1 Low was the fastest setting in a newer 10-trial matched synthetic comparison; requalify before switching production workflows.",
         "exception": "Astra low scores 37.50 Omniscience at $0.4077 versus Sol medium 34.20 at $0.4736. Its local coordinator test was void before submission. Sol medium passed both matched status/inbox trials. Public scores alone do not qualify a coordinator. Sol high and xhigh improve Omniscience, but the higher-effort four-job trial missed a job threshold. Verify the full workflow before upgrading.",
@@ -741,7 +761,8 @@
         "benchmark": {
           "name": "Artificial Analysis Intelligence Index",
           "version": "5.1.1",
-          "basis": "benchmark"
+          "basis": "benchmark",
+          "metric": "Index points"
         },
         "upgrade": "Use Helium medium for a failed check, or the relay row for tool workflows.",
         "exception": "Helium low gains 4.23 points over minimal for 1.40× cost. Medium adds 14.82 points for 4.34× cost, about 7.0 per doubling. Start low for fixed inputs with deterministic checks. Escalate for failure or expanded scope.",
@@ -758,7 +779,8 @@
         "benchmark": {
           "name": "AutomationBench-AA",
           "version": "1.5",
-          "basis": "AA v5.1.1 suite; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "AA v5.1.1 suite; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Completion score (%)"
         },
         "upgrade": "Helium low ($0.2093, 60.69%) for checked reversible scripts. Neon xhigh adds 1.96 points for 1.73× cost. Escalate after a failed check.",
         "budget": "Gemini 4 Neon low ($1.0164 / composite Index task; 70.42% AutomationBench-AA 1.5)",
@@ -774,7 +796,8 @@
         "benchmark": {
           "name": "AA-Briefcase v1.1",
           "version": null,
-          "basis": "score only; quoted Index cost is composite proxy; evaluation cost unverified"
+          "basis": "score only; quoted Index cost is composite proxy; evaluation cost unverified",
+          "metric": "Elo rating"
         },
         "upgrade": "Helium high reaches 1652.92 Elo; use for broader or failed checks.",
         "budget": "Gemini Helium low ($0.2093 / composite Index task; 1198.05 Elo (AA-Briefcase v1.1))"
@@ -785,7 +808,8 @@
         "benchmark": {
           "name": "AA-Omniscience v1.1 Net Score",
           "version": null,
-          "basis": "signed net score, −100 to 100; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "signed net score, −100 to 100; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Net-score points (−100 to 100)"
         },
         "upgrade": "Neon medium adds 2.60 net-score points for 2.14× composite Index cost. Upgrade after a failed source check.",
         "exception": "Helium low scores 36.77 at $0.2093. Neon low gains 11.73 points for 4.86× cost, about 5.15 points per doubling. Use Neon for consequential records where the higher factual score matters. Verify primary sources.",
@@ -803,7 +827,8 @@
         "benchmark": {
           "name": "OSWorld",
           "version": "2.1",
-          "basis": "unmeasured; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "unmeasured; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Task success (%)"
         },
         "upgrade": "No verified comparable Google OSWorld measurement. Use the AutomationBench-AA relay guidance for tool workflows, with task-specific checks."
       },
@@ -813,7 +838,8 @@
         "benchmark": {
           "name": "Terminal-Bench",
           "version": "4.1",
-          "basis": "benchmark; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "benchmark; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Pass@1 (%)"
         },
         "upgrade": "Helium high scores 58.59% at $2.2512. Neon high gains 5.05 points for 1.94× cost, a close call. Use Neon for broad coding or a failed Helium check. Neon xhigh and Carbon high add only 1.52 and 3.03 points.",
         "budget": "Gemini Helium medium ($0.9090 / composite Index task; 39.39% Terminal-Bench 4.1)",
@@ -830,7 +856,8 @@
         "benchmark": {
           "name": "Terminal-Bench",
           "version": "4.1",
-          "basis": "benchmark; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "benchmark; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Pass@1 (%)"
         },
         "upgrade": "Use Neon high after failed checks or expanding scope.",
         "exception": "Helium high gains 19.19 points over medium at $0.9090. Neon high adds 5.05 points for 1.94× cost, about 5.3 per doubling. For a narrow fix, use a deterministic check before escalating.",
@@ -848,7 +875,8 @@
         "benchmark": {
           "name": "HLE-Diamond (overall)",
           "version": null,
-          "basis": "score only; quoted Index cost is composite proxy; evaluation cost unverified"
+          "basis": "score only; quoted Index cost is composite proxy; evaluation cost unverified",
+          "metric": "Correct answers (%)"
         },
         "upgrade": "Neon medium reaches 63.6% overall. Helium low is suitable for narrow checked problems.",
         "budget": "Gemini Helium low ($0.2093 / composite Index task; 33.70% HLE-Diamond (overall))"
@@ -859,7 +887,8 @@
         "benchmark": {
           "name": "Artificial Analysis Intelligence Index",
           "version": "5.1.1",
-          "basis": "benchmark"
+          "basis": "benchmark",
+          "metric": "Index points"
         },
         "upgrade": "Neon xhigh adds 2.56 points for 1.73× cost. Escalate after a failed check.",
         "budget": "Gemini Helium medium ($0.9090 / composite Index task; 39.92 Intelligence Index v5.1.1)",
@@ -876,7 +905,8 @@
         "benchmark": {
           "name": "AA-Omniscience v1.1 Net Score",
           "version": null,
-          "basis": "signed net score, −100 to 100; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "signed net score, −100 to 100; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Net-score points (−100 to 100)"
         },
         "upgrade": "Test Neon medium with worker effort fixed after a demonstrated coordinator error; no higher-effort native pair was tested. Use the tool-workflow row for actual multi-app relays. Use matched local coordinator tests first; fact reliability and reasoning inform lead judgment, and AutomationBench informs tool execution. No public benchmark reliably ranked the two small local groups.",
         "exception": "Helium low scores 36.77 at $0.2093 versus Neon low 48.50 at $1.0164, about 5.15 Omniscience points per doubling. The tested Neon low and Hydrogen low plan-execute pairing passed all five local trials. Requalify alternate pairings before switching.",
@@ -896,7 +926,8 @@
         "benchmark": {
           "name": "Artificial Analysis Intelligence Index",
           "version": "5.1.1",
-          "basis": "benchmark"
+          "basis": "benchmark",
+          "metric": "Index points"
         },
         "upgrade": "High scores 33.69 at $13.1321, about 3.7 points per doubling. Escalate on a failed check.",
         "callouts": [
@@ -909,7 +940,8 @@
         "benchmark": {
           "name": "AutomationBench-AA",
           "version": "1.5",
-          "basis": "AA v5.1.1 suite; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "AA v5.1.1 suite; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Completion score (%)"
         },
         "upgrade": "High scores 65.13% at $13.1321. Xhigh adds 3.54 points for 1.22× cost. Use low ($4.3779, 50.20%) for fixed verified inputs.",
         "budget": "Grok 4.7 low ($4.3779 / composite Index task; 50.20% AutomationBench-AA 1.5)",
@@ -923,7 +955,8 @@
         "benchmark": {
           "name": "AA-Briefcase v1.1",
           "version": null,
-          "basis": "score only; quoted Index cost is composite proxy; evaluation cost unverified"
+          "basis": "score only; quoted Index cost is composite proxy; evaluation cost unverified",
+          "metric": "Elo rating"
         },
         "upgrade": "High reaches 1623.81 Elo; reconsider only after failed document checks."
       },
@@ -933,7 +966,8 @@
         "benchmark": {
           "name": "AA-Omniscience v1.1 Net Score",
           "version": null,
-          "basis": "signed net score, −100 to 100; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "signed net score, −100 to 100; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Net-score points (−100 to 100)"
         },
         "upgrade": "Use Grok 4.7 high ($13.1321 / composite Index task; 30.00 AA-Omniscience v1.1 Net Score) after a failed check; about 1.6 net-score points per doubling. Verify primary sources.",
         "callouts": [
@@ -946,7 +980,8 @@
         "benchmark": {
           "name": "OSWorld",
           "version": "2.1",
-          "basis": "unmeasured; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "unmeasured; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Task success (%)"
         },
         "upgrade": "No comparable exact OSWorld result verified for Grok 4.7; use representative checked task evidence to assess eligibility."
       },
@@ -956,7 +991,8 @@
         "benchmark": {
           "name": "Terminal-Bench",
           "version": "4.1",
-          "basis": "benchmark; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "benchmark; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Pass@1 (%)"
         },
         "upgrade": "Low scores 16.16% at $4.3779. High gains 9.60 points for 3× cost. Xhigh costs more and scores lower. Verify acceptance tests.",
         "budget": "Grok 4.7 low ($4.3779 / composite Index task; 16.16% Terminal-Bench 4.1)",
@@ -970,7 +1006,8 @@
         "benchmark": {
           "name": "Terminal-Bench",
           "version": "4.1",
-          "basis": "benchmark; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "benchmark; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Pass@1 (%)"
         },
         "upgrade": "Low scores 16.16% at $4.3779. High gains 9.60 points for 3× cost. Xhigh costs more and scores lower. Verify acceptance tests.",
         "budget": "Grok 4.7 low ($4.3779 / composite Index task; 16.16% Terminal-Bench 4.1)",
@@ -984,7 +1021,8 @@
         "benchmark": {
           "name": "HLE-Diamond (overall)",
           "version": null,
-          "basis": "score only; quoted Index cost is composite proxy; evaluation cost unverified"
+          "basis": "score only; quoted Index cost is composite proxy; evaluation cost unverified",
+          "metric": "Correct answers (%)"
         },
         "upgrade": "High reaches 23.6% overall. Check the answer independently; consider an eligible alternative for difficult reasoning."
       },
@@ -994,7 +1032,8 @@
         "benchmark": {
           "name": "Artificial Analysis Intelligence Index",
           "version": "5.1.1",
-          "basis": "benchmark"
+          "basis": "benchmark",
+          "metric": "Index points"
         },
         "upgrade": "High scores 33.69 at $13.1321, about 3.7 points per doubling. Escalate on a failed check.",
         "callouts": [
@@ -1007,7 +1046,8 @@
         "benchmark": {
           "name": "AA-Omniscience v1.1 Net Score",
           "version": null,
-          "basis": "signed net score, −100 to 100; any AA dollar value is composite Index cost unless explicitly stated otherwise"
+          "basis": "signed net score, −100 to 100; any AA dollar value is composite Index cost unless explicitly stated otherwise",
+          "metric": "Net-score points (−100 to 100)"
         },
         "upgrade": "Increase effort only after failed verified coordinator acceptance checks; use fact/reasoning and workflow evidence for their respective responsibilities. Use matched local coordinator tests first; fact reliability and reasoning inform lead judgment, and AutomationBench informs tool execution. No public benchmark reliably ranked the two small local groups.",
         "exception": "No matched local coordinator trial. Grok low costs $4.3779 at 27.40 Omniscience. High gains 2.60 for 3× cost. Check representative routing and recovery before use.",
@@ -1189,7 +1229,14 @@
         "version": "v5.1.1",
         "costBasis": "index",
         "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-        "minimumCoverage": 72
+        "minimumCoverage": 72,
+        "metricLabel": "Index points",
+        "metricDetail": "Weighted composite score; not percent correct. 0–100 index scale.",
+        "unitKind": "index-points",
+        "range": [
+          0,
+          100
+        ]
       },
       "time": {
         "name": "Time per Task",
@@ -1201,7 +1248,14 @@
         "version": "v5.1.1",
         "costBasis": "index",
         "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-        "minimumCoverage": 72
+        "minimumCoverage": 72,
+        "metricLabel": "Minutes per Index task",
+        "metricDetail": "Estimated inference minutes; excludes tool and judge runtime.",
+        "unitKind": "minutes",
+        "range": [
+          0,
+          null
+        ]
       },
       "tb": {
         "name": "Terminal-Bench 4.1",
@@ -1212,7 +1266,14 @@
         "version": "4.1",
         "costBasis": "index-proxy",
         "url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-        "minimumCoverage": 72
+        "minimumCoverage": 72,
+        "metricLabel": "Pass@1 (%)",
+        "metricDetail": "Percent of attempts passing the task verification tests; averaged over repeats.",
+        "unitKind": "percent",
+        "range": [
+          0,
+          100
+        ]
       },
       "ab": {
         "name": "AutomationBench-AA 1.5",
@@ -1223,7 +1284,14 @@
         "version": "1.5",
         "costBasis": "index-proxy",
         "url": "https://artificialanalysis.ai/evaluations/automationbench-aa",
-        "minimumCoverage": 72
+        "minimumCoverage": 72,
+        "metricLabel": "Completion score (%)",
+        "metricDetail": "Mean percentage of objectives met, with zero credit for any guardrail violation or error. Not a whole-task success rate.",
+        "unitKind": "percent",
+        "range": [
+          0,
+          100
+        ]
       },
       "briefcase": {
         "name": "AA-Briefcase v1.1",
@@ -1234,7 +1302,14 @@
         "version": "1.1",
         "costBasis": "evaluation-only",
         "url": "https://artificialanalysis.ai/evaluations/aa-briefcase",
-        "minimumCoverage": 72
+        "minimumCoverage": 72,
+        "metricLabel": "Elo rating",
+        "metricDetail": "Combined Elo for analytical quality, presentation and rubric performance; not a percentage.",
+        "unitKind": "elo",
+        "range": [
+          null,
+          null
+        ]
       },
       "omni": {
         "name": "AA-Omniscience v1.1 Net Score",
@@ -1245,7 +1320,14 @@
         "version": "1.1",
         "costBasis": "index-proxy",
         "url": "https://artificialanalysis.ai/evaluations/omniscience",
-        "minimumCoverage": 72
+        "minimumCoverage": 72,
+        "metricLabel": "Net-score points (−100 to 100)",
+        "metricDetail": "Correct answers earn credit, wrong answers subtract credit, abstention is neutral. Not accuracy.",
+        "unitKind": "net-points",
+        "range": [
+          -100,
+          100
+        ]
       },
       "hlediamond": {
         "name": "HLE-Diamond (overall)",
@@ -1256,7 +1338,14 @@
         "version": "HLE-Diamond",
         "costBasis": "evaluation-only",
         "url": "https://artificialanalysis.ai/evaluations/hle-diamond",
-        "minimumCoverage": 72
+        "minimumCoverage": 72,
+        "metricLabel": "Correct answers (%)",
+        "metricDetail": "Percent of 1,000 expert questions answered correctly, without tools.",
+        "unitKind": "percent",
+        "range": [
+          0,
+          100
+        ]
       },
       "hlediamond_reasoning": {
         "name": "HLE-Diamond (reasoning partition)",
@@ -1267,7 +1356,14 @@
         "costBasis": "evaluation-only",
         "url": "https://artificialanalysis.ai/evaluations/hle-diamond",
         "minimumCoverage": 0,
-        "missingNote": "Exact reasoning-partition values are not yet stored; the overall score is not a substitute."
+        "missingNote": "Exact reasoning-partition values are not yet stored; the overall score is not a substitute.",
+        "metricLabel": "Correct answers (%)",
+        "metricDetail": "Percent correct on the 500-question reasoning subset only.",
+        "unitKind": "percent",
+        "range": [
+          0,
+          100
+        ]
       },
       "frontiercode": {
         "name": "FrontierCode-AA 2.0",
@@ -1277,7 +1373,14 @@
         "version": "2.0",
         "costBasis": "evaluation-only",
         "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-        "minimumCoverage": 72
+        "minimumCoverage": 72,
+        "metricLabel": "Gated rubric score (%)",
+        "metricDetail": "Mean weighted rubric score, zero for blocking failures or solution lookup. Not a merge/pass rate.",
+        "unitKind": "percent",
+        "range": [
+          0,
+          100
+        ]
       },
       "gdppdf": {
         "name": "GDP.pdf v1.1",
@@ -1287,7 +1390,14 @@
         "version": "1.1",
         "costBasis": "evaluation-only",
         "url": "https://artificialanalysis.ai/evaluations/gdp-pdf",
-        "minimumCoverage": 72
+        "minimumCoverage": 72,
+        "metricLabel": "All-pass rate (%)",
+        "metricDetail": "Percent of attempts satisfying every criterion, not the mean criterion pass rate.",
+        "unitKind": "percent",
+        "range": [
+          0,
+          100
+        ]
       },
       "frontierphysics": {
         "name": "FrontierPhysics",
@@ -1297,7 +1407,14 @@
         "version": "FrontierPhysics",
         "costBasis": "evaluation-only",
         "url": "https://artificialanalysis.ai/evaluations/frontierphysics",
-        "minimumCoverage": 72
+        "minimumCoverage": 72,
+        "metricLabel": "Gated rubric score (%)",
+        "metricDetail": "Average rubric quality; failed verifier or blocking criterion yields zero. Not pass@1.",
+        "unitKind": "percent",
+        "range": [
+          0,
+          100
+        ]
       },
       "tb_science": {
         "name": "Terminal-Bench-Science 0.1",
@@ -1307,7 +1424,14 @@
         "version": "0.1",
         "costBasis": "evaluation-only",
         "url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
-        "minimumCoverage": 72
+        "minimumCoverage": 72,
+        "metricLabel": "Pass@1 (%)",
+        "metricDetail": "Percent of attempts passing all scientific task tests, averaged across repetitions.",
+        "unitKind": "percent",
+        "range": [
+          0,
+          100
+        ]
       },
       "gdp": {
         "name": "GDPval-AA v2.1 (historical)",
@@ -1317,7 +1441,14 @@
         "archive": true,
         "version": "v4.3.2",
         "costBasis": "historical-score",
-        "url": "https://artificialanalysis.ai/evaluations/gdpval-aa"
+        "url": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+        "metricLabel": "Elo rating",
+        "metricDetail": "Historical head-to-head deliverable rating, not comparable to Briefcase Elo.",
+        "unitKind": "elo",
+        "range": [
+          null,
+          null
+        ]
       },
       "hle": {
         "name": "Humanity’s Last Exam (legacy, no tools)",
@@ -1327,7 +1458,14 @@
         "archive": true,
         "version": "v4.3.2",
         "costBasis": "historical-score",
-        "url": "https://artificialanalysis.ai/evaluations/humanitys-last-exam"
+        "url": "https://artificialanalysis.ai/evaluations/humanitys-last-exam",
+        "metricLabel": "Correct answers (%)",
+        "metricDetail": "Historical no-tools question accuracy.",
+        "unitKind": "percent",
+        "range": [
+          0,
+          100
+        ]
       },
       "sci": {
         "name": "SciCode (legacy)",
@@ -1337,25 +1475,46 @@
         "archive": true,
         "version": "v4.3.2",
         "costBasis": "historical-score",
-        "url": "https://artificialanalysis.ai/evaluations/scicode"
+        "url": "https://artificialanalysis.ai/evaluations/scicode",
+        "metricLabel": "Pass rate (%)",
+        "metricDetail": "Historical scientific coding subproblem pass rate.",
+        "unitKind": "percent",
+        "range": [
+          0,
+          100
+        ]
       },
       "osworld": {
-        "name": "OSWorld 2.1 (vendor snapshot)",
+        "name": "OSWorld 2.1 offline subset (vendor snapshot)",
         "task": "Computer use",
         "unit": "%",
         "src": "vendor",
         "version": "2.1",
-        "costBasis": "vendor"
+        "costBasis": "vendor",
+        "metricLabel": "Task success (%)",
+        "metricDetail": "Historical vendor-reported computer-task success on the offline subset.",
+        "unitKind": "percent",
+        "range": [
+          0,
+          100
+        ]
       },
       "v_gdpval": {
-        "name": "GDPval-AA (historical Anthropic chart)",
+        "name": "GDPval-AA v2.1 (historical Anthropic chart)",
         "task": "Knowledge work",
         "unit": " Elo",
         "src": "vendor",
         "key": "gdpval",
         "explainer": "gdp",
-        "version": "historical",
-        "costBasis": "vendor"
+        "version": "2.1",
+        "costBasis": "vendor",
+        "metricLabel": "Elo rating",
+        "metricDetail": "Historical vendor-reported GDPval-AA v2.1 rating.",
+        "unitKind": "elo",
+        "range": [
+          null,
+          null
+        ]
       },
       "v_hle": {
         "name": "HLE (historical Anthropic chart)",
@@ -1364,17 +1523,31 @@
         "src": "vendor",
         "key": "hle",
         "version": "historical",
-        "costBasis": "vendor"
+        "costBasis": "vendor",
+        "metricLabel": "Correct answers (%)",
+        "metricDetail": "Historical vendor-reported no-tools HLE accuracy.",
+        "unitKind": "percent",
+        "range": [
+          0,
+          100
+        ]
       },
       "v_terminal": {
-        "name": "Terminal-Bench (historical Anthropic chart)",
+        "name": "Terminal-Bench 4.0 (historical Anthropic chart)",
         "task": "Agentic coding",
         "unit": "%",
         "src": "vendor",
         "key": "terminal",
         "explainer": "tb",
-        "version": "historical",
-        "costBasis": "vendor"
+        "version": "4.0",
+        "costBasis": "vendor",
+        "metricLabel": "Pass rate (%)",
+        "metricDetail": "Historical vendor-reported terminal task success, version 4.0.",
+        "unitKind": "percent",
+        "range": [
+          0,
+          100
+        ]
       },
       "v_ale": {
         "name": "Agents’ Last Exam (third-party copy of vendor chart)",
@@ -1383,7 +1556,14 @@
         "src": "vendor",
         "key": "ale",
         "version": "historical",
-        "costBasis": "vendor"
+        "costBasis": "vendor",
+        "metricLabel": "Vendor score (%)",
+        "metricDetail": "Historical vendor-reported agentic work score; see original source.",
+        "unitKind": "percent",
+        "range": [
+          0,
+          100
+        ]
       }
     },
     "additional": [
@@ -1458,5 +1638,5 @@
       "source": "https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5"
     }
   ],
-  "revision": "c5e4b6f980d64112df94f96160fdede5b9eac7cbf8d0ba57c932bf8ef93c298f"
+  "revision": "9af4d5a4fa3332d11abb95849fa3b5427208647da1aeb9bfedb5241c82699b69"
 }

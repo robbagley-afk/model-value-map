@@ -14,7 +14,14 @@
       "version": "v5.1.1",
       "costBasis": "index",
       "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-      "minimumCoverage": 72
+      "minimumCoverage": 72,
+      "metricLabel": "Index points",
+      "metricDetail": "Weighted composite score; not percent correct. 0–100 index scale.",
+      "unitKind": "index-points",
+      "range": [
+        0,
+        100
+      ]
     },
     "time": {
       "name": "Time per Task",
@@ -26,7 +33,14 @@
       "version": "v5.1.1",
       "costBasis": "index",
       "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-      "minimumCoverage": 72
+      "minimumCoverage": 72,
+      "metricLabel": "Minutes per Index task",
+      "metricDetail": "Estimated inference minutes; excludes tool and judge runtime.",
+      "unitKind": "minutes",
+      "range": [
+        0,
+        null
+      ]
     },
     "tb": {
       "name": "Terminal-Bench 4.1",
@@ -37,7 +51,14 @@
       "version": "4.1",
       "costBasis": "index-proxy",
       "url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-      "minimumCoverage": 72
+      "minimumCoverage": 72,
+      "metricLabel": "Pass@1 (%)",
+      "metricDetail": "Percent of attempts passing the task verification tests; averaged over repeats.",
+      "unitKind": "percent",
+      "range": [
+        0,
+        100
+      ]
     },
     "ab": {
       "name": "AutomationBench-AA 1.5",
@@ -48,7 +69,14 @@
       "version": "1.5",
       "costBasis": "index-proxy",
       "url": "https://artificialanalysis.ai/evaluations/automationbench-aa",
-      "minimumCoverage": 72
+      "minimumCoverage": 72,
+      "metricLabel": "Completion score (%)",
+      "metricDetail": "Mean percentage of objectives met, with zero credit for any guardrail violation or error. Not a whole-task success rate.",
+      "unitKind": "percent",
+      "range": [
+        0,
+        100
+      ]
     },
     "briefcase": {
       "name": "AA-Briefcase v1.1",
@@ -59,7 +87,14 @@
       "version": "1.1",
       "costBasis": "evaluation-only",
       "url": "https://artificialanalysis.ai/evaluations/aa-briefcase",
-      "minimumCoverage": 72
+      "minimumCoverage": 72,
+      "metricLabel": "Elo rating",
+      "metricDetail": "Combined Elo for analytical quality, presentation and rubric performance; not a percentage.",
+      "unitKind": "elo",
+      "range": [
+        null,
+        null
+      ]
     },
     "omni": {
       "name": "AA-Omniscience v1.1 Net Score",
@@ -70,7 +105,14 @@
       "version": "1.1",
       "costBasis": "index-proxy",
       "url": "https://artificialanalysis.ai/evaluations/omniscience",
-      "minimumCoverage": 72
+      "minimumCoverage": 72,
+      "metricLabel": "Net-score points (−100 to 100)",
+      "metricDetail": "Correct answers earn credit, wrong answers subtract credit, abstention is neutral. Not accuracy.",
+      "unitKind": "net-points",
+      "range": [
+        -100,
+        100
+      ]
     },
     "hlediamond": {
       "name": "HLE-Diamond (overall)",
@@ -81,7 +123,14 @@
       "version": "HLE-Diamond",
       "costBasis": "evaluation-only",
       "url": "https://artificialanalysis.ai/evaluations/hle-diamond",
-      "minimumCoverage": 72
+      "minimumCoverage": 72,
+      "metricLabel": "Correct answers (%)",
+      "metricDetail": "Percent of 1,000 expert questions answered correctly, without tools.",
+      "unitKind": "percent",
+      "range": [
+        0,
+        100
+      ]
     },
     "hlediamond_reasoning": {
       "name": "HLE-Diamond (reasoning partition)",
@@ -92,7 +141,14 @@
       "costBasis": "evaluation-only",
       "url": "https://artificialanalysis.ai/evaluations/hle-diamond",
       "minimumCoverage": 0,
-      "missingNote": "Exact reasoning-partition values are not yet stored; the overall score is not a substitute."
+      "missingNote": "Exact reasoning-partition values are not yet stored; the overall score is not a substitute.",
+      "metricLabel": "Correct answers (%)",
+      "metricDetail": "Percent correct on the 500-question reasoning subset only.",
+      "unitKind": "percent",
+      "range": [
+        0,
+        100
+      ]
     },
     "frontiercode": {
       "name": "FrontierCode-AA 2.0",
@@ -102,7 +158,14 @@
       "version": "2.0",
       "costBasis": "evaluation-only",
       "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-      "minimumCoverage": 72
+      "minimumCoverage": 72,
+      "metricLabel": "Gated rubric score (%)",
+      "metricDetail": "Mean weighted rubric score, zero for blocking failures or solution lookup. Not a merge/pass rate.",
+      "unitKind": "percent",
+      "range": [
+        0,
+        100
+      ]
     },
     "gdppdf": {
       "name": "GDP.pdf v1.1",
@@ -112,7 +175,14 @@
       "version": "1.1",
       "costBasis": "evaluation-only",
       "url": "https://artificialanalysis.ai/evaluations/gdp-pdf",
-      "minimumCoverage": 72
+      "minimumCoverage": 72,
+      "metricLabel": "All-pass rate (%)",
+      "metricDetail": "Percent of attempts satisfying every criterion, not the mean criterion pass rate.",
+      "unitKind": "percent",
+      "range": [
+        0,
+        100
+      ]
     },
     "frontierphysics": {
       "name": "FrontierPhysics",
@@ -122,7 +192,14 @@
       "version": "FrontierPhysics",
       "costBasis": "evaluation-only",
       "url": "https://artificialanalysis.ai/evaluations/frontierphysics",
-      "minimumCoverage": 72
+      "minimumCoverage": 72,
+      "metricLabel": "Gated rubric score (%)",
+      "metricDetail": "Average rubric quality; failed verifier or blocking criterion yields zero. Not pass@1.",
+      "unitKind": "percent",
+      "range": [
+        0,
+        100
+      ]
     },
     "tb_science": {
       "name": "Terminal-Bench-Science 0.1",
@@ -132,7 +209,14 @@
       "version": "0.1",
       "costBasis": "evaluation-only",
       "url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
-      "minimumCoverage": 72
+      "minimumCoverage": 72,
+      "metricLabel": "Pass@1 (%)",
+      "metricDetail": "Percent of attempts passing all scientific task tests, averaged across repetitions.",
+      "unitKind": "percent",
+      "range": [
+        0,
+        100
+      ]
     },
     "gdp": {
       "name": "GDPval-AA v2.1 (historical)",
@@ -142,7 +226,14 @@
       "archive": true,
       "version": "v4.3.2",
       "costBasis": "historical-score",
-      "url": "https://artificialanalysis.ai/evaluations/gdpval-aa"
+      "url": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "metricLabel": "Elo rating",
+      "metricDetail": "Historical head-to-head deliverable rating, not comparable to Briefcase Elo.",
+      "unitKind": "elo",
+      "range": [
+        null,
+        null
+      ]
     },
     "hle": {
       "name": "Humanity’s Last Exam (legacy, no tools)",
@@ -152,7 +243,14 @@
       "archive": true,
       "version": "v4.3.2",
       "costBasis": "historical-score",
-      "url": "https://artificialanalysis.ai/evaluations/humanitys-last-exam"
+      "url": "https://artificialanalysis.ai/evaluations/humanitys-last-exam",
+      "metricLabel": "Correct answers (%)",
+      "metricDetail": "Historical no-tools question accuracy.",
+      "unitKind": "percent",
+      "range": [
+        0,
+        100
+      ]
     },
     "sci": {
       "name": "SciCode (legacy)",
@@ -162,25 +260,46 @@
       "archive": true,
       "version": "v4.3.2",
       "costBasis": "historical-score",
-      "url": "https://artificialanalysis.ai/evaluations/scicode"
+      "url": "https://artificialanalysis.ai/evaluations/scicode",
+      "metricLabel": "Pass rate (%)",
+      "metricDetail": "Historical scientific coding subproblem pass rate.",
+      "unitKind": "percent",
+      "range": [
+        0,
+        100
+      ]
     },
     "osworld": {
-      "name": "OSWorld 2.1 (vendor snapshot)",
+      "name": "OSWorld 2.1 offline subset (vendor snapshot)",
       "task": "Computer use",
       "unit": "%",
       "src": "vendor",
       "version": "2.1",
-      "costBasis": "vendor"
+      "costBasis": "vendor",
+      "metricLabel": "Task success (%)",
+      "metricDetail": "Historical vendor-reported computer-task success on the offline subset.",
+      "unitKind": "percent",
+      "range": [
+        0,
+        100
+      ]
     },
     "v_gdpval": {
-      "name": "GDPval-AA (historical Anthropic chart)",
+      "name": "GDPval-AA v2.1 (historical Anthropic chart)",
       "task": "Knowledge work",
       "unit": " Elo",
       "src": "vendor",
       "key": "gdpval",
       "explainer": "gdp",
-      "version": "historical",
-      "costBasis": "vendor"
+      "version": "2.1",
+      "costBasis": "vendor",
+      "metricLabel": "Elo rating",
+      "metricDetail": "Historical vendor-reported GDPval-AA v2.1 rating.",
+      "unitKind": "elo",
+      "range": [
+        null,
+        null
+      ]
     },
     "v_hle": {
       "name": "HLE (historical Anthropic chart)",
@@ -189,17 +308,31 @@
       "src": "vendor",
       "key": "hle",
       "version": "historical",
-      "costBasis": "vendor"
+      "costBasis": "vendor",
+      "metricLabel": "Correct answers (%)",
+      "metricDetail": "Historical vendor-reported no-tools HLE accuracy.",
+      "unitKind": "percent",
+      "range": [
+        0,
+        100
+      ]
     },
     "v_terminal": {
-      "name": "Terminal-Bench (historical Anthropic chart)",
+      "name": "Terminal-Bench 4.0 (historical Anthropic chart)",
       "task": "Agentic coding",
       "unit": "%",
       "src": "vendor",
       "key": "terminal",
       "explainer": "tb",
-      "version": "historical",
-      "costBasis": "vendor"
+      "version": "4.0",
+      "costBasis": "vendor",
+      "metricLabel": "Pass rate (%)",
+      "metricDetail": "Historical vendor-reported terminal task success, version 4.0.",
+      "unitKind": "percent",
+      "range": [
+        0,
+        100
+      ]
     },
     "v_ale": {
       "name": "Agents’ Last Exam (third-party copy of vendor chart)",
@@ -208,7 +341,14 @@
       "src": "vendor",
       "key": "ale",
       "version": "historical",
-      "costBasis": "vendor"
+      "costBasis": "vendor",
+      "metricLabel": "Vendor score (%)",
+      "metricDetail": "Historical vendor-reported agentic work score; see original source.",
+      "unitKind": "percent",
+      "range": [
+        0,
+        100
+      ]
     }
   },
   "additional": [

@@ -6954,7 +6954,7 @@
       "GPQA Diamond": "82.3%",
       "AIME 2026 no tools": "88.3%",
       "LiveCodeBench v6": "77.1%",
-      "Codeforces Elo": "1718",
+      "Codeforces Elo": "1718 Elo",
       "Tau2 tool use": "68.2%",
       "HLE no tools": "8.7%",
       "HLE with search": "17.2%",
@@ -7164,13 +7164,13 @@
     }
   ],
   "qwen_vendor_card": {
-    "src": "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct",
-    "note": "Alibaba Qwen team published benchmarks for Qwen2.5 14B Instruct, the previous generation. These are not Qwen3 14B scores",
+    "src": "https://qwenlm.github.io/blog/qwen2.5-llm/",
+    "note": "Historical Qwen2.5 14B results; MMLU is for the base variant, MATH, HumanEval and GSM8K for Instruct. Not Qwen3 14B scores",
     "scores": {
-      "MMLU": "79.7%",
       "MATH": "80.0%",
       "HumanEval": "83.5%",
-      "GSM8K": "94.8%"
+      "GSM8K": "94.8%",
+      "MMLU (base variant)": "79.7%"
     }
   },
   "api_credit_benefits": [
@@ -7496,17 +7496,17 @@
   "time_source": {
     "src": "https://artificialanalysis.ai/models/<model>",
     "checked": "2026-12-26",
-    "note": "AA Intelligence Index inference time per task in minutes, converted from the published model record in seconds."
+    "note": "Estimated AA Intelligence Index inference minutes per task, converted from source seconds; excludes tool and judge runtime and is not end-to-end workflow duration."
   },
   "local_compare": {
     "title": "Qwen3.6 vs Gemma 4 on Artificial Analysis (full precision, not our 4-bit runs)",
-    "note": "Artificial Analysis publishes no Intelligence Index score for either model under v5.0.1, the version this map uses. These are earlier snapshots, so they are not on the same scale as the rest of the map and index versions differ between snapshots.",
+    "note": "Historical AA Index snapshots, not current v5.1.1. The snapshot versions differ; the values below must not be compared on the current scale.",
     "src": "https://artificialanalysis.ai/models/comparisons/qwen3-6-27b-vs-gemma-4-26b-a4b",
     "rows": {
-      "Qwen3.6 27B (reasoning), AA head-to-head snapshot": "37",
-      "Gemma 4 26B-A4B (reasoning), same snapshot": "26",
-      "Gemma 4 26B-A4B, AA small-model list, v4.3.2": "17",
-      "Our blind rating, Gemma 6-bit vs Qwen3.6": "4.19 vs 3.96",
+      "Qwen3.6 27B (reasoning), AA head-to-head snapshot": "37 Index points",
+      "Gemma 4 26B-A4B (reasoning), same snapshot": "26 Index points",
+      "Gemma 4 26B-A4B, AA small-model list, v4.3.2": "17 Index points",
+      "Our blind rating, Gemma 6-bit vs Qwen3.6": "4.19 vs 3.96 rating points (scale not recorded here)",
       "What we run": "Gemma 4 26B-A4B QAT 4-bit, thinking off"
     },
     "caveat": "AA scores full-precision models with thinking on. We run 4-bit with thinking off, so use this as direction only. Qwen leads on AA; in our blind rating of career-service tasks Gemma led, and Gemma was faster and smaller."
