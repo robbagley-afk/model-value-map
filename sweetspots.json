@@ -19,8 +19,8 @@
           },
           "callouts": [
             "Rule exception: A fixed transform with schema and content checks can start at $0.1844. Sonnet 5.6 low gains 28.75 Index points at $0.5562, but that broad workload does not measure the checked transformation. Escalate on failed checks.",
-            "New model not yet placed: Fable 5.2 max ($32.67, 61.88579928) is tracked but not yet reviewed for this row.",
-            "Cheaper elsewhere: OpenAI GPT-6.1 Terra low scores 25.02421799 vs 17.16956168 at $0.08 per task, 42% of the cost. API cost, not subscription usage."
+            "New model not yet placed: Fable 5.2 max ($32.67, 61.89) is tracked but not yet reviewed for this row.",
+            "Cheaper elsewhere: OpenAI GPT-6.1 Terra low scores 25.02 vs 17.17 at $0.08 per task, 42% of the cost. API cost, not subscription usage."
           ]
         },
         "OpenAI": {
@@ -38,15 +38,15 @@
           "pick": "Gemini Helium low ($0.2093, Index 25.11). Narrow supplied-input transformations with deterministic schema and content checks. Verify Gemini API or eligible Antigravity access.",
           "upgrade": "Use Helium medium for a failed check, or the relay row for tool workflows.",
           "exception": "Helium low gains 4.23 points over minimal for 1.40× cost. Medium adds 14.82 points for 4.34× cost, about 7.0 per doubling. Start low for fixed inputs with deterministic checks. Escalate for failure or expanded scope.",
-          "budget": "Gemini Helium minimal ($0.15, 20.8786486)",
+          "budget": "Gemini Helium minimal ($0.1499 / composite Index task; 20.88 Intelligence Index v5.1.1)",
           "chart": {
             "recommended": "Gemini Helium low",
             "budget": "Gemini Helium minimal"
           },
           "callouts": [
             "Rule exception: Helium low gains 4.23 points over minimal for 1.40× cost. Medium adds 14.82 points for 4.34× cost, about 7.0 per doubling. Start low for fixed inputs with deterministic checks. Escalate for failure or expanded scope.",
-            "New model not yet placed: Gemini 4 Carbon high ($8.75, 55.31585298) is tracked but not yet reviewed for this row.",
-            "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.74, 50.88676284) is tracked but not yet reviewed for this row."
+            "New model not yet placed: Gemini 4 Carbon high ($8.75, 55.32) is tracked but not yet reviewed for this row.",
+            "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.74, 50.89) is tracked but not yet reviewed for this row."
           ]
         },
         "Local": {
@@ -60,7 +60,7 @@
             "recommended": "Grok 4.7 low"
           },
           "callouts": [
-            "Cheaper elsewhere: OpenAI GPT-6.1 Terra medium scores 33.69830987 vs 27.88477683 at $0.20 per task, 5% of the cost. API cost, not subscription usage."
+            "Cheaper elsewhere: OpenAI GPT-6.1 Terra medium scores 33.70 vs 27.88 at $0.20 per task, 5% of the cost. API cost, not subscription usage."
           ]
         }
       }
@@ -81,14 +81,14 @@
             "recommended": "Sonnet 5.6 low"
           },
           "callouts": [
-            "New model not yet placed: Fable 5.2 max ($32.67, 81.30891276%) is tracked but not yet reviewed for this row."
+            "New model not yet placed: Fable 5.2 max ($32.67, 81.31%) is tracked but not yet reviewed for this row."
           ]
         },
         "OpenAI": {
           "pick": "GPT-6.2 Sol xhigh ($0.7326, 68.58% AutomationBench-AA 1.5). Verify Work/Codex/API account access.",
           "upgrade": "GPT-6.1 Terra low ($0.0783, 52.90%) for deterministic scripts with reliable checks, GPT-6.2 Sol high or medium for bounded work that passes checks. For a verified higher reliability floor, GPT-6.3 Astra high reaches 77.68% at $2.39.",
           "exception": "Sol xhigh gains 1.17 points over high for 1.13× cost. Astra medium adds 2.69 points for 1.64× cost, about 3.75 per doubling. Astra high adds 9.10 for 3.27× cost, about 5.3 per doubling. Use Astra only for a demonstrated higher floor or failed task checks.",
-          "budget": "GPT-6.1 Terra low ($0.08, 52.90420232%)",
+          "budget": "GPT-6.1 Terra low ($0.0783 / composite Index task; 52.90% AutomationBench-AA 1.5)",
           "chart": {
             "recommended": "GPT-6.2 Sol xhigh",
             "budget": "GPT-6.1 Terra low"
@@ -100,16 +100,16 @@
         "Google": {
           "pick": "Gemini 4 Neon high ($4.3637, 87.29% AutomationBench-AA 1.5).",
           "upgrade": "Helium low ($0.2093, 60.69%) for checked reversible scripts. Neon xhigh adds 1.96 points for 1.73× cost. Escalate after a failed check.",
-          "budget": "Gemini 4 Neon low ($1.02, 70.42087258%)",
-          "mid": "Gemini Helium high ($2.25, 80.5240575%)",
+          "budget": "Gemini 4 Neon low ($1.0164 / composite Index task; 70.42% AutomationBench-AA 1.5)",
+          "mid": "Gemini Helium high ($2.2512 / composite Index task; 80.52% AutomationBench-AA 1.5)",
           "chart": {
             "recommended": "Gemini 4 Neon high",
             "budget": "Gemini 4 Neon low",
             "mid": "Gemini Helium high"
           },
           "callouts": [
-            "New model not yet placed: Gemini 4 Carbon high ($8.75, 77.50735202%) is tracked but not yet reviewed for this row.",
-            "Reviewed: Gemini 4 Hydrogen xhigh ($3.74, 85.35602334%). Hydrogen xhigh reaches 85.36% at $3.74. Neon high reaches 87.29% at $4.36, about 8.7 points per doubling. Keep all four Hydrogen efforts plotted. Helium low is the checked low-cost option."
+            "New model not yet placed: Gemini 4 Carbon high ($8.75, 77.51%) is tracked but not yet reviewed for this row.",
+            "Reviewed: Gemini 4 Hydrogen xhigh ($3.74, 85.36%). Hydrogen xhigh reaches 85.36% at $3.74. Neon high reaches 87.29% at $4.36, about 8.7 points per doubling. Keep all four Hydrogen efforts plotted. Helium low is the checked low-cost option."
           ]
         },
         "Local": {
@@ -119,13 +119,13 @@
         "xAI": {
           "pick": "Grok 4.7 xhigh ($16.0742, 68.67% AutomationBench-AA 1.5).",
           "upgrade": "High scores 65.13% at $13.1321. Xhigh adds 3.54 points for 1.22× cost. Use low ($4.3779, 50.20%) for fixed verified inputs.",
-          "budget": "Grok 4.7 low ($4.38, 50.20000242%)",
+          "budget": "Grok 4.7 low ($4.3779 / composite Index task; 50.20% AutomationBench-AA 1.5)",
           "chart": {
             "recommended": "Grok 4.7 xhigh",
             "budget": "Grok 4.7 low"
           },
           "callouts": [
-            "Cheaper elsewhere: Anthropic Sonnet 5.6 low scores 73.58751656% vs 68.674875% at $0.56 per task, 3% of the cost. API cost, not subscription usage."
+            "Cheaper elsewhere: Anthropic Sonnet 5.6 low scores 73.59% vs 68.67% at $0.56 per task, 3% of the cost. API cost, not subscription usage."
           ]
         }
       }
@@ -146,7 +146,7 @@
             "recommended": "Sonnet 5.6 medium",
             "budget": "Haiku 5.5 medium"
           },
-          "budget": "Haiku 5.5 medium (1360.86 Elo; $0.4626 composite Index cost only)"
+          "budget": "Haiku 5.5 medium ($0.4626 / composite Index task; 1360.86 Elo (AA-Briefcase v1.1))"
         },
         "OpenAI": {
           "pick": "GPT-6.2 Sol medium (1490.71 Elo; $0.4736 per composite AA Index task, not this evaluation's cost). Provisional quality-based starting point; verify task fit.",
@@ -155,7 +155,7 @@
             "recommended": "GPT-6.2 Sol medium",
             "budget": "GPT-6 Luna max"
           },
-          "budget": "GPT-6 Luna max (1334.19 Elo; $0.2740 composite Index cost only)"
+          "budget": "GPT-6 Luna max ($0.2740 / composite Index task; 1334.19 Elo (AA-Briefcase v1.1))"
         },
         "Google": {
           "pick": "Gemini Helium medium (1517.86 Elo; $0.9090 per composite AA Index task, not this evaluation's cost). Provisional quality-based starting point; verify task fit.",
@@ -164,7 +164,7 @@
             "recommended": "Gemini Helium medium",
             "budget": "Gemini Helium low"
           },
-          "budget": "Gemini Helium low (1198.05 Elo; $0.2093 composite Index cost only)"
+          "budget": "Gemini Helium low ($0.2093 / composite Index task; 1198.05 Elo (AA-Briefcase v1.1))"
         },
         "xAI": {
           "pick": "Grok 4.7 low (1488.64 Elo; $4.3779 per composite AA Index task, not this evaluation's cost). Provisional quality-based starting point; verify task fit.",
@@ -184,59 +184,61 @@
       "task": "People, messages, money, records",
       "examples": "Names, messages, payments and records checked against sources",
       "bench": "omni",
-      "best": "Opus 5.6 low ($1.4432, +64.80 Omniscience v1.1) for consequential checks on eligible Claude work. GPT-6.3 Astra low ($0.4077, +37.50) for OpenAI. Cross-check names, amounts and records against primary sources.",
+      "best": "Opus 5.6 low ($1.4432 / composite Index task; 64.80 AA-Omniscience v1.1 Net Score) for consequential checks on eligible Claude work. GPT-6.3 Astra low ($0.4077 / composite Index task; 37.50 AA-Omniscience v1.1 Net Score) for OpenAI. Cross-check names, amounts and records against primary sources.",
       "avoid": "Do not infer subscription usage or real-workload success from API benchmark cost. Use the facts row when names, dates or money must be correct.",
       "avoid_settings": [],
       "vendors": {
         "Anthropic": {
-          "pick": "Opus 5.6 low ($1.4432, 64.80 Omniscience).",
-          "upgrade": "Sonnet 5.6 low ($0.5562, 56.20) for routine checks. Opus gains 8.60 points, about 6.26 per doubling. Verify names and amounts against primary sources.",
-          "budget": "Sonnet 5.6 medium ($0.74, 56.76666667)",
+          "pick": "Opus 5.6 low ($1.4432 / composite Index task; 64.80 AA-Omniscience v1.1 Net Score). Verify names and amounts against primary sources.",
+          "upgrade": "n/a",
+          "budget": "Sonnet 5.6 low ($0.5562 / composite Index task; 56.20 AA-Omniscience v1.1 Net Score)",
           "chart": {
             "recommended": "Opus 5.6 low",
-            "budget": "Sonnet 5.6 medium"
+            "budget": "Sonnet 5.6 low"
           },
           "callouts": [
-            "Reviewed: Fable 5.2 max ($32.67, 66.76666667). Opus 5.6 low reaches 64.80 at $1.44 versus Fable low 62.93 at $3.74. Use Opus for verified factual work. Fable max adds 1.97 points over Opus low at $32.67."
-          ]
+            "Sonnet 5.6 low is the routine-check budget choice; Opus gains 8.60 net-score points, about 6.26 per doubling of composite Index cost. Verify primary sources.",
+            "Reviewed: Fable 5.2 max ($32.67 / composite Index task; 66.77 AA-Omniscience v1.1 Net Score). Opus 5.6 low reaches 64.80 at $1.44 versus Fable low 62.93 at $3.74. Use Opus for verified factual work. Fable max adds 1.97 points over Opus low at $32.67."
+          ],
+          "exception": "Sonnet 5.6 low is the routine-check budget choice; Opus gains 8.60 net-score points, about 6.26 per doubling of composite Index cost. Verify primary sources."
         },
         "OpenAI": {
-          "pick": "GPT-6.3 Astra low ($0.4077, +37.50 Omniscience v1.1). Cross-check names, amounts and records against primary sources.",
-          "upgrade": "Use GPT-6.3 Astra medium ($1.2046, +40.63) for a second pass only when a consequential source check fails or a verified quality requirement warrants the premium.",
-          "budget": "GPT-6.1 Terra medium ($0.20, 26.6)",
+          "pick": "GPT-6.3 Astra low ($0.4077 / composite Index task; 37.50 AA-Omniscience v1.1 Net Score). Cross-check names, amounts and records against primary sources.",
+          "upgrade": "Use GPT-6.3 Astra medium ($1.2046 / composite Index task; 40.63 AA-Omniscience v1.1 Net Score) for a second pass only when a consequential source check fails or a verified quality requirement warrants the premium.",
+          "budget": "GPT-6.1 Terra medium ($0.2037 / composite Index task; 26.60 AA-Omniscience v1.1 Net Score)",
           "chart": {
             "recommended": "GPT-6.3 Astra low",
             "budget": "GPT-6.1 Terra medium"
           }
         },
         "Google": {
-          "pick": "Gemini 4 Neon low ($1.0164, AA-Omniscience 48.50). Verify Gemini API or paid Antigravity access. Independently verify consequential claims.",
-          "upgrade": "Neon medium adds 2.60 points for 2.14× cost. Upgrade after a failed source check.",
+          "pick": "Gemini 4 Neon low ($1.0164 / composite Index task; 48.50 AA-Omniscience v1.1 Net Score). Verify Gemini API or paid Antigravity access. Independently verify consequential claims.",
+          "upgrade": "Neon medium adds 2.60 net-score points for 2.14× composite Index cost. Upgrade after a failed source check.",
           "exception": "Helium low scores 36.77 at $0.2093. Neon low gains 11.73 points for 4.86× cost, about 5.15 points per doubling. Use Neon for consequential records where the higher factual score matters. Verify primary sources.",
-          "budget": "Gemini Helium low ($0.21, 36.76666667)",
+          "budget": "Gemini Helium low ($0.2093 / composite Index task; 36.77 AA-Omniscience v1.1 Net Score)",
           "chart": {
             "recommended": "Gemini 4 Neon low",
             "budget": "Gemini Helium low"
           },
           "callouts": [
             "Rule exception: Helium low scores 36.77 at $0.2093. Neon low gains 11.73 points for 4.86× cost, about 5.15 points per doubling. Use Neon for consequential records where the higher factual score matters. Verify primary sources.",
-            "New model not yet placed: Gemini 4 Carbon high ($8.75, 53.5) is tracked but not yet reviewed for this row.",
-            "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.74, 46.26666667) is tracked but not yet reviewed for this row.",
-            "Cheaper elsewhere: Anthropic Sonnet 5.6 low scores 56.2 vs 48.5 at $0.56 per task, 55% of the cost. API cost, not subscription usage."
+            "New model not yet placed: Gemini 4 Carbon high ($8.75 / composite Index task; 53.50 AA-Omniscience v1.1 Net Score) is tracked but not yet reviewed for this row.",
+            "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.74 / composite Index task; 46.27 AA-Omniscience v1.1 Net Score) is tracked but not yet reviewed for this row.",
+            "Cheaper elsewhere: Anthropic Sonnet 5.6 low scores 56.20 vs 48.50 AA-Omniscience v1.1 Net Score at $0.56 per composite Index task, 55% of the cost. API cost, not subscription usage."
           ]
         },
         "Local": {
-          "pick": "Never for recall. AA-Omniscience -51. It did answer UNKNOWN to 8/8 made-up facts when offered that option",
+          "pick": "Never for recall. AA-Omniscience net score -51.00 (historical local result). It did answer UNKNOWN to 8/8 made-up facts when offered that option",
           "upgrade": "n/a"
         },
         "xAI": {
-          "pick": "Grok 4.7 low ($4.3779, 27.40 Omniscience).",
-          "upgrade": "High scores 30.00 at $13.1321, about 1.6 points per doubling. Verify primary sources.",
+          "pick": "Grok 4.7 low ($4.3779 / composite Index task; 27.40 AA-Omniscience v1.1 Net Score).",
+          "upgrade": "Use Grok 4.7 high ($13.1321 / composite Index task; 30.00 AA-Omniscience v1.1 Net Score) after a failed check; about 1.6 net-score points per doubling. Verify primary sources.",
           "chart": {
             "recommended": "Grok 4.7 low"
           },
           "callouts": [
-            "Cheaper elsewhere: Google Gemini Helium low scores 36.76666667 vs 27.4 at $0.21 per task, 5% of the cost. API cost, not subscription usage."
+            "Cheaper elsewhere: Google Gemini Helium low scores 36.77 vs 27.40 AA-Omniscience v1.1 Net Score at $0.21 per composite Index task, 5% of the cost. API cost, not subscription usage."
           ]
         }
       }
@@ -286,20 +288,20 @@
         "Anthropic": {
           "pick": "Opus 5.6 medium ($1.6224, 66.16% Terminal-Bench 4.1).",
           "upgrade": "Opus 5.6 low reaches 64.65% at $1.4432. Medium gains 1.52 points for 1.12× cost. High adds 1.52 more for 1.36× cost. Escalate only after failed checks.",
-          "budget": "Opus 5.6 low ($1.44, 64.64646465%)",
+          "budget": "Opus 5.6 low ($1.4432 / composite Index task; 64.65% Terminal-Bench 4.1)",
           "chart": {
             "recommended": "Opus 5.6 medium",
             "budget": "Opus 5.6 low"
           },
           "callouts": [
-            "New model not yet placed: Fable 5.2 xhigh ($18.22, 62.12121212%) is tracked but not yet reviewed for this row."
+            "New model not yet placed: Fable 5.2 xhigh ($18.22, 62.12%) is tracked but not yet reviewed for this row."
           ]
         },
         "OpenAI": {
           "pick": "GPT-6.2 Sol high ($0.6483, 58.08% Terminal-Bench 4.1). Verify Work, Codex or API access.",
           "upgrade": "After a failed coding check or a verified higher floor, GPT-6.3 Astra xhigh reaches 66.67% at $3.3755. Astra medium reaches 60.61% at $1.2046. Check the actual change before escalating.",
-          "budget": "GPT-6.2 Sol low ($0.22, 37.87878788%)",
-          "mid": "GPT-6.3 Astra low ($0.41, 48.48484848%)",
+          "budget": "GPT-6.2 Sol low ($0.2201 / composite Index task; 37.88% Terminal-Bench 4.1)",
+          "mid": "GPT-6.3 Astra low ($0.4077 / composite Index task; 48.48% Terminal-Bench 4.1)",
           "chart": {
             "recommended": "GPT-6.2 Sol high",
             "budget": "GPT-6.2 Sol low",
@@ -309,17 +311,17 @@
         "Google": {
           "pick": "Gemini 4 Neon high ($4.3637, 63.64% Terminal-Bench 4.1).",
           "upgrade": "Helium high scores 58.59% at $2.2512. Neon high gains 5.05 points for 1.94× cost, a close call. Use Neon for broad coding or a failed Helium check. Neon xhigh and Carbon high add only 1.52 and 3.03 points.",
-          "budget": "Gemini Helium medium ($0.91, 39.39393939%)",
-          "mid": "Gemini Helium high ($2.25, 58.58585859%)",
+          "budget": "Gemini Helium medium ($0.9090 / composite Index task; 39.39% Terminal-Bench 4.1)",
+          "mid": "Gemini Helium high ($2.2512 / composite Index task; 58.59% Terminal-Bench 4.1)",
           "chart": {
             "recommended": "Gemini 4 Neon high",
             "budget": "Gemini Helium medium",
             "mid": "Gemini Helium high"
           },
           "callouts": [
-            "Reviewed: Gemini 4 Carbon high ($8.75, 66.66666667%). Carbon high gains 3.03 Terminal-Bench points over Neon high at $8.75 versus $4.36, about 3.0 per doubling. Use only for a demonstrated higher floor or specific access requirement. Argon now routes to Carbon.",
-            "New model not yet placed: Gemini 4 Hydrogen high ($2.19, 56.06060606%) is tracked but not yet reviewed for this row.",
-            "Cheaper elsewhere: Anthropic Opus 5.6 low scores 64.64646465% vs 63.63636364% at $1.44 per task, 33% of the cost. API cost, not subscription usage."
+            "Reviewed: Gemini 4 Carbon high ($8.75, 66.67%). Carbon high gains 3.03 Terminal-Bench points over Neon high at $8.75 versus $4.36, about 3.0 per doubling. Use only for a demonstrated higher floor or specific access requirement. Argon now routes to Carbon.",
+            "New model not yet placed: Gemini 4 Hydrogen high ($2.19, 56.06%) is tracked but not yet reviewed for this row.",
+            "Cheaper elsewhere: Anthropic Opus 5.6 low scores 64.65% vs 63.64% at $1.44 per task, 33% of the cost. API cost, not subscription usage."
           ]
         },
         "Local": {
@@ -329,13 +331,13 @@
         "xAI": {
           "pick": "Grok 4.7 high ($13.1321, 25.76% Terminal-Bench 4.1).",
           "upgrade": "Low scores 16.16% at $4.3779. High gains 9.60 points for 3× cost. Xhigh costs more and scores lower. Verify acceptance tests.",
-          "budget": "Grok 4.7 low ($4.38, 16.16161616%)",
+          "budget": "Grok 4.7 low ($4.3779 / composite Index task; 16.16% Terminal-Bench 4.1)",
           "chart": {
             "recommended": "Grok 4.7 high",
             "budget": "Grok 4.7 low"
           },
           "callouts": [
-            "Cheaper elsewhere: OpenAI GPT-6.1 Terra medium scores 31.81818182% vs 25.75757576% at $0.20 per task, 2% of the cost. API cost, not subscription usage."
+            "Cheaper elsewhere: OpenAI GPT-6.1 Terra medium scores 31.82% vs 25.76% at $0.20 per task, 2% of the cost. API cost, not subscription usage."
           ]
         }
       }
@@ -353,22 +355,22 @@
           "pick": "Opus 5.6 low ($1.4432, 64.65% Terminal-Bench 4.1).",
           "upgrade": "Use Opus 5.6 medium after failed acceptance checks or for broader changes.",
           "exception": "Medium gains 1.52 points for 1.12× cost, about 9 per doubling. For a small fix with a reproducible failure and deterministic acceptance test, start low and rerun the test before paying for a retry.",
-          "budget": "Sonnet 5.6 medium ($0.74, 52.02020202%)",
+          "budget": "Sonnet 5.6 medium ($0.7410 / composite Index task; 52.02% Terminal-Bench 4.1)",
           "chart": {
             "recommended": "Opus 5.6 low",
             "budget": "Sonnet 5.6 medium"
           },
           "callouts": [
             "Rule exception: Medium gains 1.52 points for 1.12× cost, about 9 per doubling. For a small fix with a reproducible failure and deterministic acceptance test, start low and rerun the test before paying for a retry.",
-            "New model not yet placed: Fable 5.2 xhigh ($18.22, 62.12121212%) is tracked but not yet reviewed for this row."
+            "New model not yet placed: Fable 5.2 xhigh ($18.22, 62.12%) is tracked but not yet reviewed for this row."
           ]
         },
         "OpenAI": {
           "pick": "GPT-6.2 Sol medium ($0.4736, 53.54% Terminal-Bench 4.1). Use a narrow spec, clear reproducer and deterministic acceptance checks.",
           "upgrade": "Use GPT-6.2 Sol high if acceptance checks fail or the fix expands. Sol max and Astra medium/high/xhigh are available after specific higher-quality checks fail.",
           "exception": "Sol high gains 4.55 points at 1.37× cost, about 10 per doubling. Astra medium gains 7.07 at 2.54× cost, about 5.3 per doubling. Start medium on narrow fixes with a deterministic reproducer. Escalate on a failed check.",
-          "budget": "GPT-6.2 Sol low ($0.22, 37.87878788%)",
-          "mid": "GPT-6.1 Terra high ($0.31, 42.92929293%)",
+          "budget": "GPT-6.2 Sol low ($0.2201 / composite Index task; 37.88% Terminal-Bench 4.1)",
+          "mid": "GPT-6.1 Terra high ($0.3121 / composite Index task; 42.93% Terminal-Bench 4.1)",
           "chart": {
             "recommended": "GPT-6.2 Sol medium",
             "budget": "GPT-6.2 Sol low",
@@ -382,16 +384,16 @@
           "pick": "Gemini Helium high ($2.2512, 58.59% Terminal-Bench 4.1).",
           "upgrade": "Use Neon high after failed checks or expanding scope.",
           "exception": "Helium high gains 19.19 points over medium at $0.9090. Neon high adds 5.05 points for 1.94× cost, about 5.3 per doubling. For a narrow fix, use a deterministic check before escalating.",
-          "budget": "Gemini Helium medium ($0.91, 39.39393939%)",
+          "budget": "Gemini Helium medium ($0.9090 / composite Index task; 39.39% Terminal-Bench 4.1)",
           "chart": {
             "recommended": "Gemini Helium high",
             "budget": "Gemini Helium medium"
           },
           "callouts": [
             "Rule exception: Helium high gains 19.19 points over medium at $0.9090. Neon high adds 5.05 points for 1.94× cost, about 5.3 per doubling. For a narrow fix, use a deterministic check before escalating.",
-            "New model not yet placed: Gemini 4 Carbon high ($8.75, 66.66666667%) is tracked but not yet reviewed for this row.",
-            "New model not yet placed: Gemini 4 Hydrogen high ($2.19, 56.06060606%) is tracked but not yet reviewed for this row.",
-            "Cheaper elsewhere: OpenAI GPT-6.2 Sol max scores 60.1010101% vs 58.58585859% at $1.14 per task, 51% of the cost. API cost, not subscription usage."
+            "New model not yet placed: Gemini 4 Carbon high ($8.75, 66.67%) is tracked but not yet reviewed for this row.",
+            "New model not yet placed: Gemini 4 Hydrogen high ($2.19, 56.06%) is tracked but not yet reviewed for this row.",
+            "Cheaper elsewhere: OpenAI GPT-6.2 Sol max scores 60.10% vs 58.59% at $1.14 per task, 51% of the cost. API cost, not subscription usage."
           ]
         },
         "Local": {
@@ -401,13 +403,13 @@
         "xAI": {
           "pick": "Grok 4.7 high ($13.1321, 25.76% Terminal-Bench 4.1).",
           "upgrade": "Low scores 16.16% at $4.3779. High gains 9.60 points for 3× cost. Xhigh costs more and scores lower. Verify acceptance tests.",
-          "budget": "Grok 4.7 low ($4.38, 16.16161616%)",
+          "budget": "Grok 4.7 low ($4.3779 / composite Index task; 16.16% Terminal-Bench 4.1)",
           "chart": {
             "recommended": "Grok 4.7 high",
             "budget": "Grok 4.7 low"
           },
           "callouts": [
-            "Cheaper elsewhere: OpenAI GPT-6.1 Terra medium scores 31.81818182% vs 25.75757576% at $0.20 per task, 2% of the cost. API cost, not subscription usage."
+            "Cheaper elsewhere: OpenAI GPT-6.1 Terra medium scores 31.82% vs 25.76% at $0.20 per task, 2% of the cost. API cost, not subscription usage."
           ]
         }
       }
@@ -426,9 +428,9 @@
           "upgrade": "Sonnet medium reaches 53.8% overall, Opus 5.6 low 68.6%. Escalate after a failed check.",
           "chart": {
             "recommended": "Sonnet 5.6 low",
-            "budget": "Haiku 5.5 high"
+            "budget": "Haiku 5.5 medium"
           },
-          "budget": "Haiku 5.5 high (23.70% overall; $0.8365 composite Index cost only)"
+          "budget": "Haiku 5.5 medium ($0.4626 / composite Index task; 16.80% HLE-Diamond (overall))"
         },
         "OpenAI": {
           "pick": "GPT-6.2 Sol medium (50.7% overall; $0.4736 per composite AA Index task, not this evaluation's cost). Provisional quality-based starting point; verify task fit.",
@@ -437,7 +439,7 @@
             "recommended": "GPT-6.2 Sol medium",
             "budget": "GPT-6.1 Terra medium"
           },
-          "budget": "GPT-6.1 Terra medium (31.30% overall; $0.2037 composite Index cost only)"
+          "budget": "GPT-6.1 Terra medium ($0.2037 / composite Index task; 31.30% HLE-Diamond (overall))"
         },
         "Google": {
           "pick": "Gemini 4 Neon low (54.2% overall; $1.0164 per composite AA Index task, not this evaluation's cost). Provisional quality-based starting point; verify task fit.",
@@ -446,7 +448,7 @@
             "recommended": "Gemini 4 Neon low",
             "budget": "Gemini Helium low"
           },
-          "budget": "Gemini Helium low (33.70% overall; $0.2093 composite Index cost only)"
+          "budget": "Gemini Helium low ($0.2093 / composite Index task; 33.70% HLE-Diamond (overall))"
         },
         "xAI": {
           "pick": "Grok 4.7 low (18.5% overall; $4.3779 per composite AA Index task, not this evaluation's cost). Provisional quality-based starting point; verify task fit.",
@@ -475,19 +477,19 @@
         "Anthropic": {
           "pick": "Opus 5.6 low ($1.4432, 58.71 Index v5.1.1).",
           "upgrade": "Sonnet 5.6 low is a bounded option at $0.5562 and 45.92. Opus medium adds only 0.20 points at $1.6224. Escalate for a failed check or a verified higher floor.",
-          "budget": "Sonnet 5.6 medium ($0.74, 49.06573754)",
+          "budget": "Sonnet 5.6 medium ($0.7410 / composite Index task; 49.07 Intelligence Index v5.1.1)",
           "chart": {
             "recommended": "Opus 5.6 low",
             "budget": "Sonnet 5.6 medium"
           },
           "callouts": [
-            "New model not yet placed: Fable 5.2 max ($32.67, 61.88579928) is tracked but not yet reviewed for this row."
+            "New model not yet placed: Fable 5.2 max ($32.67, 61.89) is tracked but not yet reviewed for this row."
           ]
         },
         "OpenAI": {
           "pick": "GPT-6.2 Sol high ($0.6483, index 51.06). Verify Work/Codex/API access.",
           "upgrade": "Sol medium ($0.4736, 47.89) for bounded work that passes checks. Escalate to Sol xhigh or max, or GPT-6.3 Astra high, after failed checks or when verified quality floors warrant that premium.",
-          "budget": "GPT-6.2 Sol low ($0.22, 35.91256445)",
+          "budget": "GPT-6.2 Sol low ($0.2201 / composite Index task; 35.91 Intelligence Index v5.1.1)",
           "chart": {
             "recommended": "GPT-6.2 Sol high",
             "budget": "GPT-6.2 Sol low"
@@ -496,17 +498,17 @@
         "Google": {
           "pick": "Gemini 4 Neon high ($4.3637, 56.83 Index v5.1.1).",
           "upgrade": "Neon xhigh adds 2.56 points for 1.73× cost. Escalate after a failed check.",
-          "budget": "Gemini Helium medium ($0.91, 39.92453518)",
-          "mid": "Gemini 4 Neon medium ($2.18, 50.50785113)",
+          "budget": "Gemini Helium medium ($0.9090 / composite Index task; 39.92 Intelligence Index v5.1.1)",
+          "mid": "Gemini 4 Neon medium ($2.1793 / composite Index task; 50.51 Intelligence Index v5.1.1)",
           "chart": {
             "recommended": "Gemini 4 Neon high",
             "budget": "Gemini Helium medium",
             "mid": "Gemini 4 Neon medium"
           },
           "callouts": [
-            "New model not yet placed: Gemini 4 Carbon high ($8.75, 55.31585298) is tracked but not yet reviewed for this row.",
-            "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.74, 50.88676284) is tracked but not yet reviewed for this row.",
-            "Cheaper elsewhere: Anthropic Opus 5.6 low scores 58.70713044 vs 56.83184634 at $1.44 per task, 33% of the cost. API cost, not subscription usage."
+            "New model not yet placed: Gemini 4 Carbon high ($8.75, 55.32) is tracked but not yet reviewed for this row.",
+            "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.74, 50.89) is tracked but not yet reviewed for this row.",
+            "Cheaper elsewhere: Anthropic Opus 5.6 low scores 58.71 vs 56.83 at $1.44 per task, 33% of the cost. API cost, not subscription usage."
           ]
         },
         "Local": {
@@ -520,7 +522,7 @@
             "recommended": "Grok 4.7 low"
           },
           "callouts": [
-            "Cheaper elsewhere: OpenAI GPT-6.1 Terra medium scores 33.69830987 vs 27.88477683 at $0.20 per task, 5% of the cost. API cost, not subscription usage."
+            "Cheaper elsewhere: OpenAI GPT-6.1 Terra medium scores 33.70 vs 27.88 at $0.20 per task, 5% of the cost. API cost, not subscription usage."
           ]
         }
       }
@@ -541,8 +543,8 @@
           "pick": "GPT-6.2 Sol medium ($0.4736 per AA Index task). Two local status/inbox trials averaged 19.50/20. Check evidence, routing and recovery.",
           "upgrade": "Use Sol high for complex lead judgment after a failed check. A four-job trial at high missed one job threshold, so verify the actual outputs. Use the relay row for tool-heavy execution. Sol 6.1 Low was the fastest setting in a newer 10-trial matched synthetic comparison; requalify before switching production workflows.",
           "exception": "Astra low scores 37.50 Omniscience at $0.4077 versus Sol medium 34.20 at $0.4736. Its local coordinator test was void before submission. Sol medium passed both matched status/inbox trials. Public scores alone do not qualify a coordinator. Sol high and xhigh improve Omniscience, but the higher-effort four-job trial missed a job threshold. Verify the full workflow before upgrading.",
-          "budget": "GPT-6.2 Sol low ($0.22, 24.76666667)",
-          "mid": "GPT-6.1 Terra high ($0.31, 27.76666667)",
+          "budget": "GPT-6.2 Sol low ($0.2201 / composite Index task; 24.77 AA-Omniscience v1.1 Net Score)",
+          "mid": "GPT-6.1 Terra high ($0.3121 / composite Index task; 27.77 AA-Omniscience v1.1 Net Score)",
           "chart": {
             "recommended": "GPT-6.2 Sol medium",
             "budget": "GPT-6.2 Sol low",
@@ -550,7 +552,7 @@
           },
           "callouts": [
             "Rule exception: Astra low scores 37.50 Omniscience at $0.4077 versus Sol medium 34.20 at $0.4736. Its local coordinator test was void before submission. Sol medium passed both matched status/inbox trials. Public scores alone do not qualify a coordinator. Sol high and xhigh improve Omniscience, but the higher-effort four-job trial missed a job threshold. Verify the full workflow before upgrading.",
-            "Cheaper elsewhere: Google Gemini Helium low scores 36.76666667 vs 34.2 at $0.21 per task, 44% of the cost. API cost, not subscription usage."
+            "Cheaper elsewhere: Google Gemini Helium low scores 36.77 vs 34.20 AA-Omniscience v1.1 Net Score at $0.21 per composite Index task, 44% of the cost. API cost, not subscription usage."
           ]
         },
         "Anthropic": {
@@ -562,23 +564,23 @@
           },
           "callouts": [
             "Rule exception: Local coordinator checks take priority. Sonnet low passed all three trials, including one unmetered preview. Opus low gains 8.60 Omniscience points for 2.59× API cost, but the 0.17-point local mean difference is within the observed 0.75-point judging variation. Sonnet medium also passed at $0.120 and 53.2 seconds. These small samples do not establish subscription savings. Opus medium scored 19.75/20 at $0.191 and 49 seconds. Its additional public score does not improve the matched local mean.",
-            "New model not yet placed: Fable 5.2 max ($32.67, 66.76666667) is tracked but not yet reviewed for this row."
+            "New model not yet placed: Fable 5.2 max ($32.67 / composite Index task; 66.77 AA-Omniscience v1.1 Net Score) is tracked but not yet reviewed for this row."
           ]
         },
         "Google": {
           "pick": "Gemini 4 Neon low ($1.0164 per AA Index task) with a checked worker route. Historical native Neon low/Hydrogen low plan-execute comparison passed all five four-job output trials, mean 39.4/40. Shared conversation roles were not isolated child workers.",
           "upgrade": "Test Neon medium with worker effort fixed after a demonstrated coordinator error; no higher-effort native pair was tested. Use the tool-workflow row for actual multi-app relays. Use matched local coordinator tests first; fact reliability and reasoning inform lead judgment, and AutomationBench informs tool execution. No public benchmark reliably ranked the two small local groups.",
           "exception": "Helium low scores 36.77 at $0.2093 versus Neon low 48.50 at $1.0164, about 5.15 Omniscience points per doubling. The tested Neon low and Hydrogen low plan-execute pairing passed all five local trials. Requalify alternate pairings before switching.",
-          "budget": "Gemini Helium low ($0.21, 36.76666667)",
+          "budget": "Gemini Helium low ($0.2093 / composite Index task; 36.77 AA-Omniscience v1.1 Net Score)",
           "chart": {
             "recommended": "Gemini 4 Neon low",
             "budget": "Gemini Helium low"
           },
           "callouts": [
             "Rule exception: Helium low scores 36.77 at $0.2093 versus Neon low 48.50 at $1.0164, about 5.15 Omniscience points per doubling. The tested Neon low and Hydrogen low plan-execute pairing passed all five local trials. Requalify alternate pairings before switching.",
-            "New model not yet placed: Gemini 4 Carbon high ($8.75, 53.5) is tracked but not yet reviewed for this row.",
-            "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.74, 46.26666667) is tracked but not yet reviewed for this row.",
-            "Cheaper elsewhere: Anthropic Sonnet 5.6 low scores 56.2 vs 48.5 at $0.56 per task, 55% of the cost. API cost, not subscription usage."
+            "New model not yet placed: Gemini 4 Carbon high ($8.75 / composite Index task; 53.50 AA-Omniscience v1.1 Net Score) is tracked but not yet reviewed for this row.",
+            "New model not yet placed: Gemini 4 Hydrogen xhigh ($3.74 / composite Index task; 46.27 AA-Omniscience v1.1 Net Score) is tracked but not yet reviewed for this row.",
+            "Cheaper elsewhere: Anthropic Sonnet 5.6 low scores 56.20 vs 48.50 AA-Omniscience v1.1 Net Score at $0.56 per composite Index task, 55% of the cost. API cost, not subscription usage."
           ]
         },
         "xAI": {
@@ -590,7 +592,7 @@
           },
           "callouts": [
             "Rule exception: No matched local coordinator trial. Grok low costs $4.3779 at 27.40 Omniscience. High gains 2.60 for 3× cost. Check representative routing and recovery before use.",
-            "Cheaper elsewhere: Google Gemini Helium low scores 36.76666667 vs 27.4 at $0.21 per task, 5% of the cost. API cost, not subscription usage."
+            "Cheaper elsewhere: Google Gemini Helium low scores 36.77 vs 27.40 AA-Omniscience v1.1 Net Score at $0.21 per composite Index task, 5% of the cost. API cost, not subscription usage."
           ]
         },
         "Local": {

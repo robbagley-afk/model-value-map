@@ -63,6 +63,21 @@ def validate_sources(data,catalog,spots):
             for v,setting in t["vendors"].items():
                 for pick in setting.get("chart",{}).values():
                     if not any(r["vendor"]==v and r["model"]+" "+r["effort"]==pick and score(r,t["bench"],b,suite) is not None for r in rows):errors.append(f"Unverified {t['id']} chart pick: {pick}")
+    for t in spots["tasks"]:
+        for vendor,setting in t["vendors"].items():
+            choices=setting.get("chart",{})
+            def find(label):
+                return next((r for r in rows if r["vendor"]==vendor and r["model"]+" "+r["effort"]==choices.get(label) and r.get("aa_version")==suite),None)
+            rec=find("recommended")
+            for label in ("budget","mid"):
+                alt=find(label)
+                if rec and alt and finite(rec.get("cost")) and finite(alt.get("cost")) and alt["cost"]>=rec["cost"]:
+                    errors.append(f"{t['id']} {vendor}: {label} costs at least as much as recommendation")
+            for field in ("pick","upgrade","budget","mid","exception","callouts"):
+                val=setting.get(field,"")
+                for value in val if isinstance(val,list) else [val]:
+                    if re.search(r"(?<![\w.$])\d+\.\d{5,}(?!\d)",value):
+                        errors.append(f"{t['id']} {vendor}: unrounded display number in {field}")
     # Keep component coverage explicit: fail if suite refresh introduces an unclassified score field.
     suite_fields={"index","time","tb","ab","briefcase","omni","hlediamond","frontiercode","gdppdf","frontierphysics","tb_science"}
     if not suite_fields.issubset(metrics):errors.append("Missing current suite chart definitions")
@@ -88,7 +103,9 @@ def task_lines(rows,tasks,include_upgrade=True):
         text=f"- **{r['task']}** ({t['examples']}): {r['pick'].rstrip('.')}."
         text+=f" Benchmark: {btext(r['benchmark'])}."
         if include_upgrade and r.get("upgrade") not in (None,"n/a",""):
-            text+=f" Upgrade: {r['upgrade'].rstrip('.')}."
+            text+=f" When to switch: {r['upgrade'].rstrip('.')}."
+        for key,label in (("mid","Mid-value"),("budget","Budget choice")):
+            if r.get(key):text+=f" {label}: {r[key].rstrip(chr(46))}."
         out.append(text)
     return "\n".join(out)
 
@@ -122,6 +139,8 @@ def build():
             if t["id"] in ("knowledge","reasoning"):
                 cb=catalog["benchmarks"][t["bench"]]
                 b={"name":cb["name"],"version":None,"basis":"unmeasured local configuration" if v=="Local" else "score only; quoted Index cost is composite proxy; evaluation cost unverified"}
+            elif t["bench"]=="omni" and v!="Local":
+                b={"name":"AA-Omniscience v1.1 Net Score","version":None,"basis":"signed net score, −100 to 100; any AA dollar value is composite Index cost unless explicitly stated otherwise"}
             elif t["bench"] in ("tb","ab","omni") or t["id"]=="computer":
                 if v!="Local":b["basis"]+="; any AA dollar value is composite Index cost unless explicitly stated otherwise" if "composite Index cost" not in b["basis"] else ""
             entry={"task":t["task"],"pick":st["pick"],"benchmark":b}
@@ -145,7 +164,7 @@ def build():
     for title,platform in HTML_HEADINGS.items():
         lines=[]
         for r in guide["platforms"][platform]:
-            lines.extend([f"<p>{html.escape(r['task']+' | '+r['pick']+' | '+r.get('upgrade',''))}</p>",f"<p>Benchmark: {html.escape(btext(r['benchmark']))}.</p>"])
+            lines.extend([f"<p>{html.escape(r['task']+' | '+r['pick']+' | '+r.get('upgrade','')+(' | Budget choice: '+r['budget'] if r.get('budget') else '')+(' | Mid-value: '+r['mid'] if r.get('mid') else ''))}</p>",f"<p>Benchmark: {html.escape(btext(r['benchmark']))}.</p>"])
         text=re.sub(r"(?s)(<h2>"+re.escape(title)+r"</h2>\n)(?:<p>.*?</p>\n){20}",lambda m:m[1]+"\n".join(lines)+"\n",text,count=1)
     out["docs/guidance.html"]=text
     text=(ROOT/"docs/index.html").read_text()
@@ -167,6 +186,7 @@ def build():
     m=re.search(r"\bSPOTS\s*=\s*",edu)
     if m:
         _,n=json.JSONDecoder().raw_decode(edu[m.end():]);edu=edu[:m.end()]+jsdump(spots)+edu[m.end()+n:]
+    edu=re.sub(r'(?<=REVISION=")[0-9a-f]{64}',guide["revision"],edu)
     out["docs/chatgpt-edu/index.html"]=edu
     return out
 

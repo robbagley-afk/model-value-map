@@ -19,3 +19,10 @@ assert.equal(vm.runInContext("st.bench='tb';points().length",context),72);
 assert.equal(vm.runInContext("st.bench='index';points().length",context),72);
 assert.equal(vm.runInContext("st.bench='hle';points().length>0",context),true);
 console.log('Embedded chart logic: all 12 assertions passed.');
+
+const formatting=script.match(/function fmtScore\([^\n]+/)[0];
+vm.runInContext(formatting,context);
+for(const [n,unit,expected] of [[37.5,'','37.50'],[64.8,'','64.80'],[56.76666667,'','56.77'],[-51,'','-51.00'],[68.6,'%','68.60%'],[1490.71,' Elo','1490.71 Elo']]){
+ assert.equal(vm.runInContext('fmtScore('+n+','+JSON.stringify(unit)+')',context),expected);
+}
+console.log('Score display: six assertions passed.');

@@ -41,6 +41,24 @@ class BenchmarkTests(unittest.TestCase):
         next(t for t in s["tasks"] if t["id"]=="knowledge")["bench"]="gdp"
         with self.assertRaisesRegex(ValueError,"Retired benchmark"):
             validate_sources(self.data,self.catalog,s)
+    def test_consistent_fact_display_and_budget(self):
+        t=next(t for t in self.spots["tasks"] if t["id"]=="facts")
+        a=t["vendors"]["Anthropic"]; o=t["vendors"]["OpenAI"]
+        self.assertIn("64.80 AA-Omniscience v1.1 Net Score",a["pick"])
+        self.assertIn("37.50 AA-Omniscience v1.1 Net Score",o["pick"])
+        self.assertNotIn("+37.50",o["pick"])
+        self.assertEqual(a["chart"]["budget"],"Sonnet 5.6 low")
+        self.assertIn("56.20 AA-Omniscience v1.1 Net Score",a["budget"])
+        self.assertIn("66.77 AA-Omniscience v1.1 Net Score",a["callouts"][1])
+        self.assertEqual(a["upgrade"],"n/a")
+        s=copy.deepcopy(self.spots)
+        next(t for t in s["tasks"] if t["id"]=="reasoning")["vendors"]["Anthropic"]["chart"]["budget"]="Haiku 5.5 high"
+        with self.assertRaisesRegex(ValueError,"budget costs"):
+            validate_sources(self.data,self.catalog,s)
+        s=copy.deepcopy(self.spots)
+        next(t for t in s["tasks"] if t["id"]=="facts")["vendors"]["Anthropic"]["budget"]="56.76666667"
+        with self.assertRaisesRegex(ValueError,"unrounded display"):
+            validate_sources(self.data,self.catalog,s)
     def test_generated_guidance_and_charts(self):
         from refresh_public import ROOT
         for path,text in build().items():
