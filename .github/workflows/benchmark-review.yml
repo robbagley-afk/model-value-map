@@ -1,0 +1,24 @@
+name: Benchmark chart and guidance validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '15 16 * * 1'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate current metric selection, coverage, missing costs and generated artifacts
+        run: |
+          python3 -m unittest discover -s tests -v
+          node tests/test_chart.js
+          python3 refresh_public.py --check
+      - name: Alert when source and chart review is due
+        if: github.event_name == 'schedule'
+        run: python3 refresh_public.py --check --freshness

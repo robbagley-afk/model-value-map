@@ -1,0 +1,21 @@
+// Exercise the actual chart data selection logic embedded in the public page.
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('docs/index.html','utf8');
+const script=html.match(/<script>\s*(const DATA = .*?)<\/script>/s)[1];
+const data=script.match(/const DATA = (.*);\n/)[1],catalog=script.match(/const CATALOG = (.*);\n/)[1];
+const logic=script.slice(script.indexOf('function matchingEvaluationCost'),script.indexOf('// A model missing'));
+const context={console};vm.createContext(context);
+vm.runInContext(`const DATA=${data}; const CATALOG=${catalog};const BENCH=CATALOG.benchmarks;let st={bench:'hlediamond'};function currentXMode(){return 'cost'};${logic};`,context);
+assert.equal(vm.runInContext('points().length',context),72);
+assert.equal(vm.runInContext('points().filter(p=>p.cost!==null).length',context),0);
+assert.equal(vm.runInContext("st.bench='hlediamond_reasoning';points().length",context),0);
+assert.equal(vm.runInContext("st.bench='briefcase';points().length",context),72);
+assert.equal(vm.runInContext('points().filter(p=>p.cost!==null).length',context),0);
+assert.equal(vm.runInContext("observation({aa_version:'v5.1.1',hlediamond:70},'hlediamond_reasoning')",context),null);
+assert.equal(vm.runInContext("observation({aa_version:'v5.1.1',briefcase:1500,cost:0.5},'briefcase').cost",context),null);
+assert.equal(vm.runInContext("observation({aa_version:'v5.1.1',briefcase:1500,cost:0.5,evaluation_costs:{briefcase:{version:'1.1',usd_per_task:0.21,checked:'2026-12-28',source:'https://artificialanalysis.ai/evaluations/aa-briefcase'}}},'briefcase').cost",context),.21);
+assert.equal(vm.runInContext("observation({aa_version:'v5.0.2',hlediamond:90},'hlediamond')",context),null);
+assert.equal(vm.runInContext("st.bench='tb';points().length",context),72);
+assert.equal(vm.runInContext("st.bench='index';points().length",context),72);
+assert.equal(vm.runInContext("st.bench='hle';points().length>0",context),true);
+console.log('Embedded chart logic: all 12 assertions passed.');

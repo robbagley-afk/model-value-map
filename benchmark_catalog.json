@@ -1,0 +1,236 @@
+{
+  "reviewed": "2026-12-28",
+  "suite_version": "v5.1.1",
+  "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+  "review_interval_days": 7,
+  "benchmarks": {
+    "index": {
+      "name": "Intelligence Index v5.1.1",
+      "task": "General",
+      "unit": "",
+      "src": "aa",
+      "fn": 1,
+      "defaultTask": "judgment",
+      "version": "v5.1.1",
+      "costBasis": "index",
+      "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+      "minimumCoverage": 72
+    },
+    "time": {
+      "name": "Time per Task",
+      "task": "Speed",
+      "unit": " min",
+      "src": "aa",
+      "fn": 2,
+      "lower": true,
+      "version": "v5.1.1",
+      "costBasis": "index",
+      "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+      "minimumCoverage": 72
+    },
+    "tb": {
+      "name": "Terminal-Bench 4.1",
+      "task": "Agentic coding",
+      "unit": "%",
+      "src": "aa",
+      "fn": 3,
+      "version": "4.1",
+      "costBasis": "index-proxy",
+      "url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+      "minimumCoverage": 72
+    },
+    "ab": {
+      "name": "AutomationBench-AA 1.5",
+      "task": "Tool workflows",
+      "unit": "%",
+      "src": "aa",
+      "fn": 4,
+      "version": "1.5",
+      "costBasis": "index-proxy",
+      "url": "https://artificialanalysis.ai/evaluations/automationbench-aa",
+      "minimumCoverage": 72
+    },
+    "briefcase": {
+      "name": "AA-Briefcase v1.1",
+      "task": "Knowledge work",
+      "unit": " Elo",
+      "src": "aa",
+      "fn": 5,
+      "version": "1.1",
+      "costBasis": "evaluation-only",
+      "url": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+      "minimumCoverage": 72
+    },
+    "omni": {
+      "name": "AA-Omniscience v1.1 Net Score",
+      "task": "Fact reliability",
+      "unit": "",
+      "src": "aa",
+      "fn": 6,
+      "version": "1.1",
+      "costBasis": "index-proxy",
+      "url": "https://artificialanalysis.ai/evaluations/omniscience",
+      "minimumCoverage": 72
+    },
+    "hlediamond": {
+      "name": "HLE-Diamond (overall)",
+      "task": "Reasoning",
+      "unit": "%",
+      "src": "aa",
+      "fn": 7,
+      "version": "HLE-Diamond",
+      "costBasis": "evaluation-only",
+      "url": "https://artificialanalysis.ai/evaluations/hle-diamond",
+      "minimumCoverage": 72
+    },
+    "hlediamond_reasoning": {
+      "name": "HLE-Diamond (reasoning partition)",
+      "task": "Reasoning only",
+      "unit": "%",
+      "src": "aa",
+      "version": "HLE-Diamond-reasoning",
+      "costBasis": "evaluation-only",
+      "url": "https://artificialanalysis.ai/evaluations/hle-diamond",
+      "minimumCoverage": 0,
+      "missingNote": "Exact reasoning-partition values are not yet stored; the overall score is not a substitute."
+    },
+    "frontiercode": {
+      "name": "FrontierCode-AA 2.0",
+      "task": "Repository coding",
+      "unit": "%",
+      "src": "aa",
+      "version": "2.0",
+      "costBasis": "evaluation-only",
+      "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "minimumCoverage": 72
+    },
+    "gdppdf": {
+      "name": "GDP.pdf v1.1",
+      "task": "PDF work",
+      "unit": "%",
+      "src": "aa",
+      "version": "1.1",
+      "costBasis": "evaluation-only",
+      "url": "https://artificialanalysis.ai/evaluations/gdp-pdf",
+      "minimumCoverage": 72
+    },
+    "frontierphysics": {
+      "name": "FrontierPhysics",
+      "task": "Physics research",
+      "unit": "%",
+      "src": "aa",
+      "version": "FrontierPhysics",
+      "costBasis": "evaluation-only",
+      "url": "https://artificialanalysis.ai/evaluations/frontierphysics",
+      "minimumCoverage": 72
+    },
+    "tb_science": {
+      "name": "Terminal-Bench-Science 0.1",
+      "task": "Science workflows",
+      "unit": "%",
+      "src": "aa",
+      "version": "0.1",
+      "costBasis": "evaluation-only",
+      "url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+      "minimumCoverage": 72
+    },
+    "gdp": {
+      "name": "GDPval-AA v2.1 (historical)",
+      "task": "Legacy knowledge work",
+      "unit": " Elo",
+      "src": "aa",
+      "archive": true,
+      "version": "v4.3.2",
+      "costBasis": "historical-score",
+      "url": "https://artificialanalysis.ai/evaluations/gdpval-aa"
+    },
+    "hle": {
+      "name": "Humanity’s Last Exam (legacy, no tools)",
+      "task": "Legacy reasoning",
+      "unit": "%",
+      "src": "aa",
+      "archive": true,
+      "version": "v4.3.2",
+      "costBasis": "historical-score",
+      "url": "https://artificialanalysis.ai/evaluations/humanitys-last-exam"
+    },
+    "sci": {
+      "name": "SciCode (legacy)",
+      "task": "Legacy science",
+      "unit": "%",
+      "src": "aa",
+      "archive": true,
+      "version": "v4.3.2",
+      "costBasis": "historical-score",
+      "url": "https://artificialanalysis.ai/evaluations/scicode"
+    },
+    "osworld": {
+      "name": "OSWorld 2.1 (vendor snapshot)",
+      "task": "Computer use",
+      "unit": "%",
+      "src": "vendor",
+      "version": "2.1",
+      "costBasis": "vendor"
+    },
+    "v_gdpval": {
+      "name": "GDPval-AA (historical Anthropic chart)",
+      "task": "Knowledge work",
+      "unit": " Elo",
+      "src": "vendor",
+      "key": "gdpval",
+      "explainer": "gdp",
+      "version": "historical",
+      "costBasis": "vendor"
+    },
+    "v_hle": {
+      "name": "HLE (historical Anthropic chart)",
+      "task": "Reasoning",
+      "unit": "%",
+      "src": "vendor",
+      "key": "hle",
+      "version": "historical",
+      "costBasis": "vendor"
+    },
+    "v_terminal": {
+      "name": "Terminal-Bench (historical Anthropic chart)",
+      "task": "Agentic coding",
+      "unit": "%",
+      "src": "vendor",
+      "key": "terminal",
+      "explainer": "tb",
+      "version": "historical",
+      "costBasis": "vendor"
+    },
+    "v_ale": {
+      "name": "Agents’ Last Exam (third-party copy of vendor chart)",
+      "task": "Agentic tasks",
+      "unit": "%",
+      "src": "vendor",
+      "key": "ale",
+      "version": "historical",
+      "costBasis": "vendor"
+    }
+  },
+  "additional": [
+    {
+      "name": "Coding Agent Index v2.1",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "use": "Real coding agents and harnesses; benchmark-specific task cost, runtime and reliability."
+    },
+    {
+      "name": "AA-CalendarBench",
+      "url": "https://artificialanalysis.ai/evaluations/aa-calendarbench",
+      "use": "Assistant scheduling reliability across repeated scenarios."
+    },
+    {
+      "name": "AA-InboxBench",
+      "url": "https://artificialanalysis.ai/evaluations/aa-inboxbench",
+      "use": "Multichannel triage, approvals, deadlines, scam avoidance and repeated passes."
+    },
+    {
+      "name": "Browser office tasks (52 tasks)",
+      "url": "https://artificialanalysis.ai/articles/ai-agents-office-work-browser",
+      "use": "Browser editing versus code tools for office documents; separate study and costs."
+    }
+  ]
+}
